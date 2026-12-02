@@ -1,0 +1,18 @@
+# Protección básica de la web (27-11-2026, Ciberseguridad). Cloudflare Pages lee este archivo al publicar.
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Content-Security-Policy: frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'
+
+# Las fotos +18 del club no salen en los buscadores
+/img/club/*
+  X-Robots-Tag: noindex, noimageindex
+/img/minijuegos/*
+  X-Robots-Tag: noimageindex
+/img/tienda/vice_girls.jpg
+  X-Robots-Tag: noimageindex
+/fotos/*
+  X-Robots-Tag: noimageindex

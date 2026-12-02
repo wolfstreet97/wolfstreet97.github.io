@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /img/club/
+Disallow: /img/minijuegos/
+
+Sitemap: https://wolfstreet97-gta.pages.dev/sitemap.xml
