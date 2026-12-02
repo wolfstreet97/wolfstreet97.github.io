@@ -2,5 +2,8 @@ User-agent: *
 Allow: /
 Disallow: /img/club/
 Disallow: /img/minijuegos/
+Disallow: /fotos/
+Disallow: /img/tienda/vice_girls.jpg
+Disallow: /img/tienda/lobas_de_neon.jpg
 
 Sitemap: https://wolfstreet97-gta.pages.dev/sitemap.xml
