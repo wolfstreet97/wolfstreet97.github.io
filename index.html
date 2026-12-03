@@ -472,6 +472,7 @@ try { if (localStorage.getItem("vista") === "pc") document.getElementById("vp").
   }
   /* (1-12, Wolf) contador de visitas */
   .contador{display:inline-flex;align-items:center;gap:6px;margin-top:16px;padding:6px 14px;border-radius:999px;background:rgba(12,7,20,.65);border:1px solid rgba(255,61,139,.45);font-size:.9rem;color:#fff;box-shadow:0 0 14px rgba(255,61,139,.35)}
+  .contador[hidden]{display:none}
   .contador b{font-family:"Bebas Neue",sans-serif;font-weight:400;font-size:1.25rem;letter-spacing:1px;background:linear-gradient(90deg,#ffaa3c,#ff3d8b,#aa5aff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
   #vf-grid{grid-template-columns:repeat(3,minmax(0,1fr)) !important}
   @media(max-width:900px){#vf-grid{grid-template-columns:repeat(2,minmax(0,1fr)) !important}}
@@ -1961,6 +1962,7 @@ function humoBola(){
 }
 // (1-12, Wolf) CONTADOR DE VISITAS (2-12: suma cada visita nueva, una por sesión del navegador; sin cookies ni datos personales)
 (function(){ const caja = document.getElementById("contador"), n = document.getElementById("contador-n"); if (!caja) return;
+  if (location.hostname.endsWith("github.io")) { caja.remove(); return; }   // (3-12, Wolf) en la copia de GitHub no hay contador
   let nueva = false; try { nueva = !sessionStorage.getItem("ws_sesion"); } catch(e){}
   fetch("/api/visitas" + (nueva ? "?nueva=1" : ""), {cache: "no-store"}).then(r => r.ok ? r.json() : null).then(j => {
     if (!j || typeof j.total !== "number") return;
