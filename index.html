@@ -1492,7 +1492,7 @@ try { if (localStorage.getItem("vista") === "pc") document.getElementById("vp").
 
 <footer>
   <div class="titulo grad" data-i18n="foot_h">Únete a la manada</div>
-  <p><span data-i18n="foot_act">Actualizado el</span> <span id="actualizado">02-12-2026</span> · WolfStreet97 · <span data-i18n="foot_legal">Canal de fans, sin relación oficial con Rockstar Games ni Take-Two. GTA y Grand Theft Auto son marcas de Take-Two Interactive.</span> · <span data-i18n="foot_ia">Algunas imágenes, vídeos y personajes de esta web están creados con inteligencia artificial y son ficticios.</span> · © 2026 WolfStreet97</p>
+  <p><span data-i18n="foot_act">Actualizado el</span> <span id="actualizado">03-12-2026</span> · WolfStreet97 · <span data-i18n="foot_legal">Canal de fans, sin relación oficial con Rockstar Games ni Take-Two. GTA y Grand Theft Auto son marcas de Take-Two Interactive.</span> · <span data-i18n="foot_ia">Algunas imágenes, vídeos y personajes de esta web están creados con inteligencia artificial y son ficticios.</span> · © 2026 WolfStreet97</p>
   <p style="margin-top:10px"><button class="btn sec" id="cambia-vista" type="button" style="padding:8px 14px;font-size:.85rem"></button></p>
   <p style="margin-top:8px;font-size:.85rem"><a href="legal/aviso-legal.html">Aviso legal</a> · <a href="legal/privacidad.html">Privacidad</a> · <a href="legal/cookies.html">Cookies</a> · <a href="#" onclick="avisoCookies(true);return false">🍪 Cambiar mis cookies</a></p>
 </footer>
@@ -1504,7 +1504,7 @@ try { if (localStorage.getItem("vista") === "pc") document.getElementById("vp").
    - NOTICIAS: solo cosas COMPROBADAS y con fuente. Los rumores, con cat:"rumor".
    - Cada texto lleva "es" y "en". Los demás idiomas usan el inglés si falta su traducción.
    ===================================================================== */
-const ACTUALIZADO = "02-12-2026";
+const ACTUALIZADO = "03-12-2026";
 let ULTIMO_VIDEO = "27TUEEoh1B8"; // código del último vídeo de YouTube (lo que va después de youtu.be/)
 let ULTIMO = {
   es:{t:'Jason y Lucía: <span class="grad">amor en el caos</span>', d:"Un amor nacido en el caos de Vice City. El nuevo vídeo de la manada, recién salido."},
@@ -1514,6 +1514,15 @@ const LANZAMIENTO = new Date(2026, 10, 19, 0, 0, 0);
 const ALFACHEF_CANAL = ""; // enlace del canal de YouTube de Alfa Chef cuando Wolf lo cree
 
 const NOTICIAS = [ // lo más nuevo primero
+  {f:"03-12", cat:"noticia", url:"https://vandal.elespanol.com/noticia/2026337016/gta-6-tendra-un-lanzamiento-comercial-en-pc-confirma-taketwo/", fuente:"Vandal",
+   es:{t:"Take-Two lo deja por escrito: GTA 6 tendrá versión de PC", d:"En sus avisos para retirar de GitHub versiones no oficiales de PC, Take-Two habla por primera vez del «lanzamiento comercial» del juego en PC. Todavía no hay fecha: la prensa apunta al año que viene. GTA V tardó 19 meses en pasar de consola a PC."},
+   en:{t:"Take-Two puts it in writing: GTA 6 is coming to PC", d:"In notices to remove unofficial PC builds from GitHub, Take-Two refers for the first time to the game's PC “commercial release”. No date yet: the press points to next year. GTA V took 19 months to go from console to PC."}},
+  {f:"03-12", cat:"noticia", url:"https://vandal.elespanol.com/noticia/2026337036/rockstar-lo-confirma-gta-6-tiene-mas-de-1000-edificios-en-los-que-puedes-entrar-y-mas-de-100-bares-unicos/", fuente:"Vandal · The Washington Post",
+   es:{t:"Oficial: más de 1.000 edificios abiertos y más de 100 bares", d:"Rob Nelson, director de GTA 6, ha contado a The Washington Post que en Leonida se puede entrar en más de 1.000 edificios y que hay más de 100 bares distintos. Podrían haber sido más: dejaron de añadir sitios un año antes del lanzamiento para pulir el juego."},
+   en:{t:"Official: over 1,000 enterable buildings and 100+ bars", d:"GTA 6 director Rob Nelson told The Washington Post you can enter more than 1,000 buildings in Leonida and there are over 100 unique bars. It could have been more: they stopped adding locations a year before launch to polish the game."}},
+  {f:"03-12", cat:"noticia", url:"https://vandal.elespanol.com/noticia/2026337021/gta-6-es-el-mayor-lanzamiento-en-formato-fisico-desde-zelda-tears-of-the-kingdom-pese-a-no-incluir-un-disco/", fuente:"Vandal · Circana",
+   es:{t:"En EE. UU., el mayor estreno en caja desde Zelda", d:"Según Mat Piscatella (Circana), GTA 6 ya es el juego físico más vendido de 2026 en Estados Unidos tras una sola semana, y el mayor estreno en caja desde Zelda: Tears of the Kingdom. Y eso que la caja solo trae un código de descarga."},
+   en:{t:"In the US, the biggest boxed launch since Zelda", d:"According to Circana's Mat Piscatella, GTA 6 is already 2026's best-selling physical game in the US after one week, and the biggest boxed launch since Zelda: Tears of the Kingdom. And the box only holds a download code."}},
   {f:"02-12", cat:"noticia", url:"https://vandal.elespanol.com/noticia/2026336003/no-gta-6-no-ha-sufrido-downgrade-grafico-tras-sus-actualizaciones-digital-foundry-explica-que-esta-pasando/", fuente:"Vandal · Digital Foundry",
    es:{t:"No, los parches no han empeorado los gráficos", d:"Digital Foundry ha comparado la versión de lanzamiento con la 1.002.002 en PS5, PS5 Pro y Series X: mismas sombras, texturas, iluminación y peatones, y mismo rendimiento. Lo que cambió fue el clima: ahora hay más nubes al principio y eso cambia la luz y los colores."},
    en:{t:"No, the patches didn't downgrade the graphics", d:"Digital Foundry compared the launch build with 1.002.002 on PS5, PS5 Pro and Series X: same shadows, textures, lighting, crowds and performance. What changed is the weather: more clouds early on, which shifts light and colours."}},
@@ -1722,8 +1731,8 @@ const VERIFICADOR = [
    src:[["Variety","https://variety.com/2026/gaming/news/gta-6-sales-billions-first-day-1236954198/"]]},
   {e:"sinconf", f:"24-11-2026", es:{b:"«GTA 6 Online saldrá en 2027»", r:"Sin confirmar. Lo publicó Bloomberg citando fuentes, pero Rockstar no ha anunciado ninguna fecha, y lo de «finales de 2027» es una suposición de otros medios."}, en:{b:"“GTA 6 Online is coming in 2027”", r:"Unconfirmed. Bloomberg reported it citing sources; Rockstar hasn't announced a date."},
    src:[["Beebom (vía Bloomberg)","https://beebom.com/rockstar-has-gta-6-online-mode-planned-for-2027/"]]},
-  {e:"sinconf", f:"24-11-2026", es:{b:"«GTA 6 llegará a PC en 2027»", r:"Sin confirmar. Rockstar solo ha dicho que habrá versión de PC más adelante. Las fechas de 2027 o 2028 son cálculos de la prensa a partir de lo que tardó GTA V."}, en:{b:"“GTA 6 is coming to PC in 2027”", r:"Unconfirmed. Rockstar only said a PC version will come later; 2027/2028 are press estimates."},
-   src:[["PC Gamer","https://pcgamer.com/games/grand-theft-auto/gta-6-pc-release-date/"]]},
+  {e:"sinconf", f:"03-12-2026", es:{b:"«GTA 6 llegará a PC en 2027»", r:"Sin confirmar. Take-Two ya habla por escrito de un «lanzamiento comercial» en PC (en sus avisos para retirar versiones no oficiales), pero no hay fecha. Lo de 2027 o 2028 son cálculos de la prensa a partir de lo que tardó GTA V."}, en:{b:"“GTA 6 is coming to PC in 2027”", r:"Unconfirmed. Take-Two now refers in writing to a PC “commercial release” (in takedown notices against unofficial builds), but there's no date. 2027/2028 are press estimates."},
+   src:[["PC Gamer","https://pcgamer.com/games/grand-theft-auto/gta-6-pc-release-date/"],["Vandal","https://vandal.elespanol.com/noticia/2026337016/gta-6-tendra-un-lanzamiento-comercial-en-pc-confirma-taketwo/"]]},
   {e:"sinconf", f:"24-11-2026", es:{b:"«Lanzar un huevo desde una torre desbloquea una escena secreta»", r:"Sin confirmar. Lo cuenta un jugador y se ha hecho viral, pero no hay una comprobación independiente de dónde está la torre ni de cómo se activa. Lo seguimos de cerca."}, en:{b:"“Throwing an egg from a tower unlocks a secret cutscene”", r:"Unconfirmed. A viral player claim with no independent verification yet."},
    src:[["IBTimes UK","https://www.ibtimes.co.uk/gta-6-player-discovers-literal-easter-egg-leonida-1833342"]]},
 ];
