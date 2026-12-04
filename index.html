@@ -1525,6 +1525,21 @@ const LANZAMIENTO = new Date(2026, 10, 19, 0, 0, 0);
 const ALFACHEF_CANAL = ""; // enlace del canal de YouTube de Alfa Chef cuando Wolf lo cree
 
 const NOTICIAS = [ // lo más nuevo primero
+  {f:"04-12", cat:"noticia", url:"https://www.3djuegos.com/juegos/grand-theft-auto-vi/noticias/estos-mejores-videojuegos-ano-todos-galardonados-premios-3djuegos-lenovo-2026", fuente:"3DJuegos",
+   es:{t:"Triplete en los Premios 3DJuegos 2026", d:"GTA 6 se lleva el Juego del Año de 3DJuegos, el GOTY de los lectores (con el 38,3 % de los votos) y Mejores Gráficos. La gala fue en Madrid."},
+   en:{t:"A hat-trick at the 3DJuegos Awards 2026", d:"GTA 6 wins 3DJuegos' Game of the Year, the readers' GOTY (38.3% of the vote) and Best Graphics. The gala was held in Madrid."}},
+  {f:"04-12", cat:"noticia", url:"https://www.que.es/2026/12/04/justice-gta-vi-canciones-banda-sonora/", fuente:"Qué!",
+   es:{t:"Justice estrena dos temas de la banda sonora", d:"Ya se pueden escuchar «Ambulance Ride» y «Speedboat Sunset», dos instrumentales de la música original de GTA 6. El álbum completo, con 30 temas y colaboraciones de Gesaffelstein y Michael McDonald, sale el 11 de diciembre."},
+   en:{t:"Justice drops two tracks from the score", d:"“Ambulance Ride” and “Speedboat Sunset”, two instrumentals from GTA 6's original score, are out now. The full album, with 30 tracks and features from Gesaffelstein and Michael McDonald, lands December 11."}},
+  {f:"04-12", cat:"tendencia", url:"https://newsable.asianetnews.com/world/gta-6-drops-crime-drops-robberies-fights-fell-after-game-release-in-us-city-articleshow-gubyzd2", fuente:"Asianet Newsable",
+   es:{t:"¿El «efecto GTA 6»? Una ciudad de EE. UU. ve bajar los delitos", d:"La policía de Greensboro (Carolina del Norte) cuenta que, tras el estreno, los atracos y las peleas bajaron un 50 % y los robos de coches un 33 %. Eso sí: dice que no puede confirmar que sea por el juego, aunque le parece «muy sospechoso»."},
+   en:{t:"The “GTA 6 effect”? A US city sees crime drop", d:"Greensboro (North Carolina) police say robberies and fights fell 50% and car thefts 33% after launch. They add they can't confirm the game is the cause, though it's “awfully suspicious”."}},
+  {f:"02-12", cat:"noticia", url:"https://www.3djuegos.com/juegos/grand-theft-auto-vi/noticias/revista-time-elige-su-goty-2026-no-hay-sorpresas-ganador-muchos-juegazos-se-han-quedado-fuera-top-10", fuente:"3DJuegos · TIME",
+   es:{t:"La revista TIME elige GTA 6 como el mejor juego de 2026", d:"Encabeza su top 10, por delante de 007 First Light y Cairn. El siguiente gran examen es The Game Awards, el 10 de diciembre."},
+   en:{t:"TIME names GTA 6 the best game of 2026", d:"It tops TIME's top 10, ahead of 007 First Light and Cairn. Next big test: The Game Awards on December 10."}},
+  {f:"02-12", cat:"noticia", url:"https://www.3djuegos.com/juegos/grand-theft-auto-vi/noticias/lanzamiento-gta-6-ha-sido-grande-que-su-efecto-se-ha-notado-steam-eso-que-mundo-abierto-rockstar-no-esta-pc", fuente:"3DJuegos · Alinea Analytics",
+   es:{t:"GTA 6 se nota hasta en Steam, sin estar en PC", d:"Según Alinea Analytics, Steam ingresó unos 1.590 millones de dólares en noviembre, un 2,7 % menos que hace un año: su primera bajada en un noviembre. La prensa lo achaca a que media comunidad se fue a PS5 y Xbox a jugar a GTA 6."},
+   en:{t:"GTA 6 is felt even on Steam, without a PC version", d:"Per Alinea Analytics, Steam made about $1.59B in November, 2.7% less than a year ago: its first November drop. Press blames players moving to PS5 and Xbox for GTA 6."}},
   {f:"04-12", cat:"noticia", url:"https://vandal.elespanol.com/noticia/2026338011/gta-6-arraso-en-su-mes-de-estreno-fue-el-juego-mas-vendido-en-game-espana-durante-noviembre/", fuente:"Vandal",
    es:{t:"GTA 6, el juego más vendido de noviembre en GAME España", d:"Según Vandal, GTA 6 fue el número uno en ventas de GAME España en su mes de estreno, por delante de Zelda. En España también arrasa."},
    en:{t:"GTA 6 was November's best-seller at GAME Spain", d:"According to Vandal, GTA 6 was GAME Spain's number one seller in its launch month, ahead of Zelda."}},
@@ -1731,6 +1746,9 @@ const VIDEOS_GTA = [
 ];
 // VERIFICADOR: e = falso | verdad | sinconf | enganoso. f = fecha de la última comprobación. Lo más nuevo primero.
 const VERIFICADOR = [
+  {e:"enganoso", f:"04-12-2026", es:{b:"«GTA 6 ha bajado el crimen un 50 % en una ciudad de EE. UU.»", r:"Engañoso. La policía de Greensboro dio bajadas solo en algunos delitos (atracos y peleas −50 %, robos de coches −33 %, vandalismo −25 %), no del crimen en general, y aclaró que no puede confirmar que la causa sea el juego."},
+   en:{b:"“GTA 6 cut crime by 50% in a US city”", r:"Misleading. Greensboro police reported drops only in some categories (robberies and fights −50%, car thefts −33%, vandalism −25%), not overall crime, and said they can't confirm the game is the cause."},
+   src:[["Asianet Newsable","https://newsable.asianetnews.com/world/gta-6-drops-crime-drops-robberies-fights-fell-after-game-release-in-us-city-articleshow-gubyzd2"]]},
   {e:"verdad", f:"04-12-2026", es:{b:"«GTA 6 tiene más de 33.000 NPC únicos»", r:"Verdadero. Lo dijo Rob Nelson, de Rockstar North, en una entrevista con The Washington Post (3-12-2026), junto a los más de 1.000 edificios abiertos y más de 100 bares."},
    en:{b:"“GTA 6 has over 33,000 unique NPCs”", r:"True. Rockstar North's Rob Nelson said so in a Washington Post interview (Dec 3, 2026), along with 1,000+ enterable buildings and 100+ bars."},
    src:[["VGTimes · The Washington Post","https://vgtimes.com/gaming-news/176646-gta-6-has-more-than-33000-npcs-over-1000-enterable-buildings-and-more-than-100-bars-rockstar-says.html"]]},
