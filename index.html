@@ -1503,7 +1503,7 @@ try { if (localStorage.getItem("vista") === "pc") document.getElementById("vp").
 
 <footer>
   <div class="titulo grad" data-i18n="foot_h">Únete a la manada</div>
-  <p><span data-i18n="foot_act">Actualizado el</span> <span id="actualizado">03-12-2026</span> · WolfStreet97 · <span data-i18n="foot_legal">Canal de fans, sin relación oficial con Rockstar Games ni Take-Two. GTA y Grand Theft Auto son marcas de Take-Two Interactive.</span> · <span data-i18n="foot_ia">Algunas imágenes, vídeos y personajes de esta web están creados con inteligencia artificial y son ficticios.</span> · © 2026 WolfStreet97</p>
+  <p><span data-i18n="foot_act">Actualizado el</span> <span id="actualizado">04-12-2026</span> · WolfStreet97 · <span data-i18n="foot_legal">Canal de fans, sin relación oficial con Rockstar Games ni Take-Two. GTA y Grand Theft Auto son marcas de Take-Two Interactive.</span> · <span data-i18n="foot_ia">Algunas imágenes, vídeos y personajes de esta web están creados con inteligencia artificial y son ficticios.</span> · © 2026 WolfStreet97</p>
   <p style="margin-top:10px"><button class="btn sec" id="cambia-vista" type="button" style="padding:8px 14px;font-size:.85rem"></button></p>
   <p style="margin-top:8px;font-size:.85rem"><a href="legal/aviso-legal.html">Aviso legal</a> · <a href="legal/privacidad.html">Privacidad</a> · <a href="legal/cookies.html">Cookies</a> · <a href="#" onclick="avisoCookies(true);return false">🍪 Cambiar mis cookies</a></p>
 </footer>
@@ -1515,7 +1515,7 @@ try { if (localStorage.getItem("vista") === "pc") document.getElementById("vp").
    - NOTICIAS: solo cosas COMPROBADAS y con fuente. Los rumores, con cat:"rumor".
    - Cada texto lleva "es" y "en". Los demás idiomas usan el inglés si falta su traducción.
    ===================================================================== */
-const ACTUALIZADO = "03-12-2026";
+const ACTUALIZADO = "04-12-2026";
 let ULTIMO_VIDEO = "27TUEEoh1B8"; // código del último vídeo de YouTube (lo que va después de youtu.be/)
 let ULTIMO = {
   es:{t:'Jason y Lucía: <span class="grad">amor en el caos</span>', d:"Un amor nacido en el caos de Vice City. El nuevo vídeo de la manada, recién salido."},
@@ -1525,6 +1525,18 @@ const LANZAMIENTO = new Date(2026, 10, 19, 0, 0, 0);
 const ALFACHEF_CANAL = ""; // enlace del canal de YouTube de Alfa Chef cuando Wolf lo cree
 
 const NOTICIAS = [ // lo más nuevo primero
+  {f:"04-12", cat:"noticia", url:"https://vandal.elespanol.com/noticia/2026338011/gta-6-arraso-en-su-mes-de-estreno-fue-el-juego-mas-vendido-en-game-espana-durante-noviembre/", fuente:"Vandal",
+   es:{t:"GTA 6, el juego más vendido de noviembre en GAME España", d:"Según Vandal, GTA 6 fue el número uno en ventas de GAME España en su mes de estreno, por delante de Zelda. En España también arrasa."},
+   en:{t:"GTA 6 was November's best-seller at GAME Spain", d:"According to Vandal, GTA 6 was GAME Spain's number one seller in its launch month, ahead of Zelda."}},
+  {f:"04-12", cat:"tendencia", url:"https://es.vgtimes.com/gaming-news/176774-un-jugador-de-gta-6-convierte-una-barcaza-secuestrada-en-un-aparcamiento-flotante.html", fuente:"VGTimes",
+   es:{t:"Un jugador convierte una barcaza en un aparcamiento flotante", d:"Un jugador de GTA 6 se ha hecho con una barcaza y la ha llenado de coches hasta convertirla en un parking que flota por el mar de Leonida. Ya circula por redes."},
+   en:{t:"A player turns a barge into a floating parking lot", d:"A GTA 6 player hijacked a barge and filled it with cars, turning it into a parking lot floating off Leonida's coast."}},
+  {f:"04-12", cat:"noticia", url:"https://www.pcguide.com/news/rockstar-games-celebrates-gta-6-being-up-for-players-voice-award-at-the-game-awards-2026-as-votes-open/", fuente:"PC Guide",
+   es:{t:"GTA 6 opta al premio del público en The Game Awards", d:"Rockstar pidió en X que la gente vote a GTA 6 en «Players' Voice», el único premio que deciden al cien por cien los jugadores. La gala es el 10 de diciembre y el juego también está nominado a Juego del Año."},
+   en:{t:"GTA 6 is up for the fan-voted Game Awards prize", d:"Rockstar asked fans on X to vote for GTA 6 in Players' Voice, the only award decided entirely by players. The show is on December 10, and the game is also up for Game of the Year."}},
+  {f:"04-12", cat:"noticia", url:"https://vgtimes.com/gaming-news/176646-gta-6-has-more-than-33000-npcs-over-1000-enterable-buildings-and-more-than-100-bars-rockstar-says.html", fuente:"VGTimes · The Washington Post",
+   es:{t:"Más de 33.000 personajes distintos viven en Leonida", d:"Rob Nelson, de Rockstar North, contó a The Washington Post que GTA 6 tiene más de 33.000 personajes no jugables únicos, y que cada uno es «el protagonista de su propia historia»."},
+   en:{t:"Over 33,000 unique characters live in Leonida", d:"Rockstar North's Rob Nelson told The Washington Post that GTA 6 has over 33,000 unique non-playable characters, each “the main character in their own story”."}},
   {f:"03-12", cat:"noticia", url:"https://es.vgtimes.com/gaming-news/176673-gta-6-entra-en-el-guinness-world-records.html", fuente:"VGTimes",
    es:{t:"GTA 6 entra en el Guinness: el juego mejor valorado de la historia", d:"Según VGTimes, Guinness World Records lo nombra el juego mejor valorado por la crítica de todos los tiempos. Le quita el récord a Zelda: Ocarina of Time, que lo tenía desde hacía más de 25 años. Los dos tienen un 99 en Metacritic, pero GTA 6 suma más reseñas."},
    en:{t:"GTA 6 enters Guinness: the highest-rated game ever", d:"According to VGTimes, Guinness World Records names it the most critically acclaimed game of all time. It takes the record from Zelda: Ocarina of Time, which held it for over 25 years. Both have a 99 on Metacritic, but GTA 6 has more reviews."}},
@@ -1719,6 +1731,9 @@ const VIDEOS_GTA = [
 ];
 // VERIFICADOR: e = falso | verdad | sinconf | enganoso. f = fecha de la última comprobación. Lo más nuevo primero.
 const VERIFICADOR = [
+  {e:"verdad", f:"04-12-2026", es:{b:"«GTA 6 tiene más de 33.000 NPC únicos»", r:"Verdadero. Lo dijo Rob Nelson, de Rockstar North, en una entrevista con The Washington Post (3-12-2026), junto a los más de 1.000 edificios abiertos y más de 100 bares."},
+   en:{b:"“GTA 6 has over 33,000 unique NPCs”", r:"True. Rockstar North's Rob Nelson said so in a Washington Post interview (Dec 3, 2026), along with 1,000+ enterable buildings and 100+ bars."},
+   src:[["VGTimes · The Washington Post","https://vgtimes.com/gaming-news/176646-gta-6-has-more-than-33000-npcs-over-1000-enterable-buildings-and-more-than-100-bars-rockstar-says.html"]]},
   {e:"falso", f:"02-12-2026", es:{b:"«Rockstar ha bajado los gráficos de GTA 6 con los parches»", r:"Falso. Digital Foundry lo ha probado en PS5, PS5 Pro y Series X comparando la versión 1.002.001 con la 1.002.002: no hay cambios en sombras, texturas, iluminación, peatones ni rendimiento. La diferencia viene del clima, que ahora pone más nubes al principio."},
    en:{b:"“Rockstar downgraded GTA 6's graphics with the patches”", r:"False. Digital Foundry tested 1.002.001 vs 1.002.002 on PS5, PS5 Pro and Series X: no changes to shadows, textures, lighting, crowds or performance. The difference comes from the weather, which now adds more clouds early on."},
    src:[["Vandal · Digital Foundry","https://vandal.elespanol.com/noticia/2026336003/no-gta-6-no-ha-sufrido-downgrade-grafico-tras-sus-actualizaciones-digital-foundry-explica-que-esta-pasando/"]]},
