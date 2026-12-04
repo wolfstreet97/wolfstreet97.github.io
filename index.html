@@ -159,6 +159,9 @@ try { if (localStorage.getItem("vista") === "pc") document.getElementById("vp").
   .vcard:hover{transform:translateY(-4px);border-color:#ff3d8b}
   .vcard img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
   .vcard .vi{padding:12px 14px}.vcard b{display:block;font-size:.98rem;line-height:1.3}.vcard small{color:#c9b8e8;font-size:.8rem}
+  .vpar{display:flex;flex-direction:column;gap:6px}.vpar>.vcard{flex:1}
+  .ver-largo{display:block;text-align:center;padding:7px 10px;border-radius:12px;font-size:.82rem;font-weight:700;color:#fff;text-decoration:none;background:linear-gradient(90deg,#ff8a3d,#ff3d8b,#a65bff);box-shadow:0 0 14px rgba(255,61,139,.35)}
+  .ver-largo:hover{filter:brightness(1.12)}
   .vcard .pr{height:150px;display:flex;align-items:center;justify-content:center;font-size:3.2rem;background:linear-gradient(135deg,#ffb347,#ff3d8b,#a65bff)}
 
   .vivo{display:grid;grid-template-columns:1fr 1.2fr;gap:28px;align-items:center;margin-top:40px;padding:26px;border-radius:22px;
@@ -1951,6 +1954,14 @@ const VIDEOS = [   // los más nuevos primero (los títulos van en su idioma ori
   {id:"uzanZKvRLMU", t:"GTA 6 Ultimate Edition: TODO lo que trae", tipo:"Vídeo"},
   {id:"eWKMkXl0QOU", t:"Yo cuando abrieron la precarga de GTA 6 😂", tipo:"Short"},
 ];
+// (4-12, Wolf: «enlazar cada short a su correspondiente vídeo largo») código del short → código de su vídeo largo.
+// Si no está aquí, se busca solo un vídeo largo con el mismo título (largoDe). Al subir una pareja nueva con otro título, añadirla.
+const SHORT_LARGO = {
+  WN2D2Xlig6s:"KwvW7KoGeB4",   // Cheetah Classic más exclusivo
+  HeN0sR4FkEk:"PCDwUVxrXmc",   // Cómo activar tormentas
+  jMyjOeTmgms:"cPt6DSoIPZc",   // Dubsta de oro
+  hrOGbblWNdg:"FyY8jq9WBfg",   // La NBA se viste de GTA 6
+};
 // COCHES SECRETOS (Wolf, 27-11). «vid»: su TikTok (la portada sale de img/tiktok/ID.jpg); «v»: visitas en TikTok el 26-11.
 // Los nombres son los del juego (sin marcas reales ni de películas, por la norma legal del 26-11).
 const COCHES = [
@@ -2076,7 +2087,7 @@ const I18N = {
   btn_unete:"🐺 Únete a la manada",btn_suscribe:"▶ Suscríbete en YouTube",nuevo_badge:"🔥 Nuevo vídeo",ver_yt:"▶ Verlo en YouTube",
   not_h2:'GTA 6 <span class="grad">al día</span>',not_sub:"Novedades, secretos, coches, virales y tendencias de GTA 6, siempre con su fuente. Los rumores van marcados como rumor.",
   todo:"Todo",fuente:"Fuente",cat_noticia:"📰 Noticias",cat_secreto:"🔍 Secretos",cat_coche:"🚗 Coches",cat_tuneo:"🔧 Tuneo",cat_carrera:"🏁 Carreras",cat_viral:"🔥 Virales",cat_tendencia:"📈 Tendencias",cat_rumor:"❓ Rumores",
-  vid_h2:'Lo último de <span class="grad">la manada</span>',vid_sub:"Vídeos y shorts recién salidos. Pulsa y míralo en YouTube y TikTok.",video:"▶ Vídeo",short:"📱 Short",
+  vid_h2:'Lo último de <span class="grad">la manada</span>',vid_sub:"Vídeos y shorts recién salidos. Pulsa y míralo en YouTube y TikTok.",video:"▶ Vídeo",short:"📱 Short",ver_largo:"Ver el vídeo completo",
   clip_h2:'Clips <span class="grad">originales</span>',clip_sub:"Momentos de mis directos de GTA 6 en PS5, con mi voz y el sonido real. Solo aquí y en mis redes.",
   pro_h2:'En el <span class="grad">horno</span>',pro_sub:"Lo que se está cocinando ahora mismo en WolfStreet97 HQ, todo junto.",
   coc_badge:"🔥 Nuevo canal",coc_h2:'La cocina de <span class="grad">Alfa Chef</span>',coc_sub:"El lobo más elegante y canalla de la cocina: recetas completas, originales y muy seductoras. Aquí no se cena… aquí se conquista. Una receta nueva cada mes.",coc_btn:"🍷 Ver el canal de Alfa Chef",coc_pronto:"🔔 El canal abre muy pronto",
@@ -2093,7 +2104,7 @@ const I18N = {
   btn_unete:"🐺 Join the pack",btn_suscribe:"▶ Subscribe on YouTube",nuevo_badge:"🔥 New video",ver_yt:"▶ Watch on YouTube",
   not_h2:'GTA 6 <span class="grad">today</span>',not_sub:"GTA 6 news, secrets, cars, virals and trends, always with their source. Rumours are labelled as rumours.",
   todo:"All",fuente:"Source",cat_noticia:"📰 News",cat_secreto:"🔍 Secrets",cat_coche:"🚗 Cars",cat_tuneo:"🔧 Tuning",cat_carrera:"🏁 Races",cat_viral:"🔥 Viral",cat_tendencia:"📈 Trends",cat_rumor:"❓ Rumours",
-  vid_h2:'Latest from <span class="grad">the pack</span>',vid_sub:"Fresh videos and shorts. Tap to watch on YouTube and TikTok.",video:"▶ Video",short:"📱 Short",
+  vid_h2:'Latest from <span class="grad">the pack</span>',vid_sub:"Fresh videos and shorts. Tap to watch on YouTube and TikTok.",video:"▶ Video",short:"📱 Short",ver_largo:"Watch the full video",
   clip_h2:'Original <span class="grad">clips</span>',clip_sub:"Moments from my GTA 6 streams on PS5, with my voice and real sound. Only here and on my socials.",
   pro_h2:'In the <span class="grad">oven</span>',pro_sub:"What's cooking right now at WolfStreet97 HQ, all in one place.",hero_lema:'GTA 6 in Spanish with the pack: <span style="color:#ffd600;text-shadow:0 2px 0 #000">secret cars</span> with their location, live streams, news, the Vice City radio, mini-games and much more.',btn_coches:"📍 See the secret cars",co_h:'Secret <span class="grad">cars</span>',co_sub:"The most exclusive and hidden cars in GTA 6, found in my own PS5 game. In every video: the route on the map, the exact spot and the car up close.",co_h3:"📍 Next on my route",co_nota:"Locations published by GTA 6 guides. I haven't checked them in my game yet: once I find them, they move up with their video.",co_ver:"▶ See where it is",co_vis:"views",co_lo:"Found it ✅",co_si:"✅ Got it!",co_tengo:"cars found",co_prog:"Tap «Found it ✅» once you have it in your game. Saved in your browser.",co_ley:"🩷 Found in my game · 💛 According to guides, to be checked. Illustrative map drawn by WolfStreet97 (not the official one): the exact spot is in each video.",
   coc_badge:"🔥 New channel",coc_h2:'Alfa Chef\'s <span class="grad">kitchen</span>',coc_sub:"The most elegant and roguish wolf in the kitchen: complete, original and very seductive recipes. Here you don't just dine… you conquer. A new recipe every month.",coc_btn:"🍷 Visit Alfa Chef's channel",coc_pronto:"🔔 The channel opens very soon",
@@ -2110,7 +2121,7 @@ const I18N = {
   btn_unete:"🐺 Entre na matilha",btn_suscribe:"▶ Inscreva-se no YouTube",nuevo_badge:"🔥 Vídeo novo",ver_yt:"▶ Ver no YouTube",
   not_h2:'GTA 6 <span class="grad">hoje</span>',not_sub:"Novidades, segredos, carros, virais e tendências de GTA 6, sempre com a fonte. Rumores marcados como rumor.",
   todo:"Tudo",fuente:"Fonte",cat_noticia:"📰 Notícias",cat_secreto:"🔍 Segredos",cat_coche:"🚗 Carros",cat_tuneo:"🔧 Tuning",cat_carrera:"🏁 Corridas",cat_viral:"🔥 Virais",cat_tendencia:"📈 Tendências",cat_rumor:"❓ Rumores",
-  vid_h2:'O mais novo da <span class="grad">matilha</span>',vid_sub:"Vídeos e shorts fresquinhos. Toque para ver no YouTube e no TikTok.",video:"▶ Vídeo",short:"📱 Short",
+  vid_h2:'O mais novo da <span class="grad">matilha</span>',vid_sub:"Vídeos e shorts fresquinhos. Toque para ver no YouTube e no TikTok.",video:"▶ Vídeo",short:"📱 Short",ver_largo:"Ver o vídeo completo",
   clip_h2:'Clipes <span class="grad">originais</span>',clip_sub:"Momentos das minhas lives de GTA 6 no PS5, com a minha voz e o som real.",
   pro_h2:'Em <span class="grad">breve</span>',pro_sub:"O que está sendo preparado agora no WolfStreet97 HQ.",
   coc_badge:"🔥 Canal novo",coc_h2:'A cozinha do <span class="grad">Alfa Chef</span>',coc_sub:"O lobo mais elegante e malandro da cozinha: receitas completas, originais e muito sedutoras. Uma receita nova por mês.",coc_btn:"🍷 Ver o canal do Alfa Chef",coc_pronto:"🔔 O canal abre em breve",
@@ -2127,7 +2138,7 @@ const I18N = {
   btn_unete:"🐺 Rejoins la meute",btn_suscribe:"▶ Abonne-toi sur YouTube",nuevo_badge:"🔥 Nouvelle vidéo",ver_yt:"▶ Voir sur YouTube",
   not_h2:'GTA 6 <span class="grad">au jour le jour</span>',not_sub:"Nouveautés, secrets, voitures, viraux et tendances de GTA 6, toujours avec leur source. Les rumeurs sont signalées.",
   todo:"Tout",fuente:"Source",cat_noticia:"📰 Actus",cat_secreto:"🔍 Secrets",cat_coche:"🚗 Voitures",cat_tuneo:"🔧 Tuning",cat_carrera:"🏁 Courses",cat_viral:"🔥 Viral",cat_tendencia:"📈 Tendances",cat_rumor:"❓ Rumeurs",
-  vid_h2:'Le dernier de <span class="grad">la meute</span>',vid_sub:"Vidéos et shorts tout frais. Touche pour regarder sur YouTube et TikTok.",video:"▶ Vidéo",short:"📱 Short",
+  vid_h2:'Le dernier de <span class="grad">la meute</span>',vid_sub:"Vidéos et shorts tout frais. Touche pour regarder sur YouTube et TikTok.",video:"▶ Vidéo",short:"📱 Short",ver_largo:"Voir la vidéo complète",
   clip_h2:'Clips <span class="grad">originaux</span>',clip_sub:"Moments de mes lives GTA 6 sur PS5, avec ma voix et le vrai son.",
   pro_h2:'Très <span class="grad">bientôt</span>',pro_sub:"Ce qui se prépare en ce moment au WolfStreet97 HQ.",
   coc_badge:"🔥 Nouvelle chaîne",coc_h2:'La cuisine d\'<span class="grad">Alfa Chef</span>',coc_sub:"Le loup le plus élégant et canaille de la cuisine : des recettes complètes, originales et très séduisantes. Une nouvelle recette chaque mois.",coc_btn:"🍷 Voir la chaîne d'Alfa Chef",coc_pronto:"🔔 La chaîne ouvre très bientôt",
@@ -2144,7 +2155,7 @@ const I18N = {
   btn_unete:"🐺 Unisciti al branco",btn_suscribe:"▶ Iscriviti su YouTube",nuevo_badge:"🔥 Nuovo video",ver_yt:"▶ Guarda su YouTube",
   not_h2:'GTA 6 <span class="grad">oggi</span>',not_sub:"Novità, segreti, auto, video virali e tendenze di GTA 6, sempre con la fonte. Le voci sono segnalate.",
   todo:"Tutto",fuente:"Fonte",cat_noticia:"📰 Notizie",cat_secreto:"🔍 Segreti",cat_coche:"🚗 Auto",cat_tuneo:"🔧 Tuning",cat_carrera:"🏁 Gare",cat_viral:"🔥 Virali",cat_tendencia:"📈 Tendenze",cat_rumor:"❓ Voci",
-  vid_h2:'Le ultime dal <span class="grad">branco</span>',vid_sub:"Video e short appena usciti. Tocca per guardarli su YouTube e TikTok.",video:"▶ Video",short:"📱 Short",
+  vid_h2:'Le ultime dal <span class="grad">branco</span>',vid_sub:"Video e short appena usciti. Tocca per guardarli su YouTube e TikTok.",video:"▶ Video",short:"📱 Short",ver_largo:"Guarda il video completo",
   clip_h2:'Clip <span class="grad">originali</span>',clip_sub:"Momenti delle mie live di GTA 6 su PS5, con la mia voce e il suono reale.",
   pro_h2:'Molto <span class="grad">presto</span>',pro_sub:"Quello che si sta preparando ora al WolfStreet97 HQ.",
   coc_badge:"🔥 Nuovo canale",coc_h2:'La cucina di <span class="grad">Alfa Chef</span>',coc_sub:"Il lupo più elegante e canaglia della cucina: ricette complete, originali e molto seducenti. Una ricetta nuova ogni mese.",coc_btn:"🍷 Vai al canale di Alfa Chef",coc_pronto:"🔔 Il canale apre molto presto",
@@ -2161,7 +2172,7 @@ const I18N = {
   btn_unete:"🐺 Werde Teil des Rudels",btn_suscribe:"▶ Auf YouTube abonnieren",nuevo_badge:"🔥 Neues Video",ver_yt:"▶ Auf YouTube ansehen",
   not_h2:'GTA 6 <span class="grad">aktuell</span>',not_sub:"News, Geheimnisse, Autos, Virals und Trends zu GTA 6, immer mit Quelle. Gerüchte sind markiert.",
   todo:"Alles",fuente:"Quelle",cat_noticia:"📰 News",cat_secreto:"🔍 Geheimnisse",cat_coche:"🚗 Autos",cat_tuneo:"🔧 Tuning",cat_carrera:"🏁 Rennen",cat_viral:"🔥 Viral",cat_tendencia:"📈 Trends",cat_rumor:"❓ Gerüchte",
-  vid_h2:'Neues vom <span class="grad">Rudel</span>',vid_sub:"Frische Videos und Shorts. Tippen und auf YouTube und TikTok ansehen.",video:"▶ Video",short:"📱 Short",
+  vid_h2:'Neues vom <span class="grad">Rudel</span>',vid_sub:"Frische Videos und Shorts. Tippen und auf YouTube und TikTok ansehen.",video:"▶ Video",short:"📱 Short",ver_largo:"Ganzes Video ansehen",
   clip_h2:'Original-<span class="grad">Clips</span>',clip_sub:"Momente aus meinen GTA-6-Streams auf der PS5, mit meiner Stimme und echtem Sound.",
   pro_h2:'Bald <span class="grad">verfügbar</span>',pro_sub:"Woran gerade im WolfStreet97 HQ gearbeitet wird.",
   coc_badge:"🔥 Neuer Kanal",coc_h2:'Die Küche von <span class="grad">Alfa Chef</span>',coc_sub:"Der eleganteste und frechste Wolf der Küche: vollständige, originelle und sehr verführerische Rezepte. Jeden Monat ein neues Rezept.",coc_btn:"🍷 Zum Kanal von Alfa Chef",coc_pronto:"🔔 Der Kanal startet bald",
@@ -2495,7 +2506,15 @@ function pinta(){
     return {red: "tiktok", id: v.id, t: v.t, f: `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,"0")}${String(d.getDate()).padStart(2,"0")}`};
   });
   const ultimos = [...VIDEOS.map(v => ({red: "yt", ...v})), ...tts].sort((a, b) => String(b.f||"").localeCompare(String(a.f||"")));
-  const tarjUlt = v => v.red === "tiktok" ? `
+  // (4-12) cada short lleva el enlace a su vídeo largo: primero SHORT_LARGO y, si no, un vídeo largo con el mismo título
+  const largos = VIDEOS.filter(v => v.tipo !== "Short");
+  window.largoDe = id => { if (SHORT_LARGO[id]) return SHORT_LARGO[id];
+    const s = VIDEOS.find(v => v.id === id); if (!s) return "";
+    const l = largos.find(v => sinMarcas(v.t) && sinMarcas(v.t) === sinMarcas(s.t)); return l ? l.id : ""; };
+  const conLargo = (v, html) => { const l = v.red === "yt" && v.tipo === "Short" ? largoDe(v.id) : "";
+    return l ? `<div class="vpar">${html}<a class="ver-largo" href="https://youtu.be/${esc(l)}" target="_blank" rel="noopener">🎬 ${T("ver_largo")}</a></div>` : html; };
+  const tarjUlt = v => conLargo(v, tarjUlt0(v));
+  const tarjUlt0 = v => v.red === "tiktok" ? `
     <a class="vcard aparece visible" href="https://www.tiktok.com/@wolfstreet97_/video/${esc(v.id)}" target="_blank" rel="noopener">
       <img loading="lazy" src="img/tiktok/${esc(v.id)}.jpg" alt="${esc(v.t)}" style="aspect-ratio:16/9;object-fit:cover">
       <div class="vi"><b>${esc(String(v.t).replace(/#\S+/g,"").trim())}</b><small>🎵 TikTok${v.f ? " · 📅 "+fF(v.f) : ""}</small></div></a>` : `
@@ -3225,6 +3244,44 @@ function faseLunar(f = new Date()){
   const va = () => { ["vgrid", "ysgrid", "ttgrid", "tw-grid"].forEach(id => recorta(id, 1)); recorta("vf-grid", 2, 6);
     let t; addEventListener("resize", () => { clearTimeout(t); t = setTimeout(() => ["vgrid","ysgrid","ttgrid","tw-grid"].forEach(id => { const g = document.getElementById(id); if (g) g.appendChild(document.createComment("")); }), 300); }); };
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", va); else va();
+})();
+/* (4-12, Wolf: «poner en la web lo de creado con IA, tal y como indicáis, que es lo correcto»)
+   Cada imagen o vídeo hecho con IA (Gemini, Flow) lleva su etiqueta «✨ Creado con IA», también los que se pintan después
+   (club, minijuegos, tarot, tienda…). Si se añade una carpeta o archivo nuevo hecho con IA, se añade a ES_IA. */
+(() => {
+  const ES_IA = /(^|\/)img\/(club|minijuegos|tarot|tienda)\/(?!.*dardo\.png)|(^|\/)img\/(alfa_chef|fondo_bulevar_neon|portada_vice_city_(ia|real)|radio_atico|vidente|vidente_tirada|luna_real)\.|(^|\/)clips\/despedida_/;
+  const TXT = {es:"✨ Creado con IA", en:"✨ Made with AI", pt:"✨ Criado com IA", fr:"✨ Créé avec l'IA", it:"✨ Creato con l'IA", de:"✨ Mit KI erstellt"};
+  const st = document.createElement("style");
+  st.textContent = `.ia-sello{position:absolute;left:8px;top:8px;z-index:3;pointer-events:none;padding:3px 8px;border-radius:999px;font:700 .68rem/1.2 system-ui,sans-serif;letter-spacing:.02em;color:#fff;background:rgba(10,6,20,.72);border:1px solid rgba(255,255,255,.35);backdrop-filter:blur(4px);white-space:nowrap}`;
+  document.head.appendChild(st);
+  const src = el => el.currentSrc || el.getAttribute("src") || el.getAttribute("poster") || (el.querySelector && el.querySelector("source")?.getAttribute("src")) || "";
+  const marca = el => {
+    if (el.dataset.ia === "1" || !ES_IA.test(src(el))) return;
+    const p = el.parentElement; if (!p || el.offsetWidth < 60) return;   // los iconos pequeños, no
+    el.dataset.ia = "1";
+    if (p.querySelector(":scope > .ia-sello")) return;
+    if (getComputedStyle(p).position === "static") p.style.position = "relative";
+    const s = document.createElement("span"); s.className = "ia-sello";
+    s.textContent = TXT[(document.documentElement.lang || "es").slice(0, 2)] || TXT.es; p.appendChild(s);
+  };
+  // las que van de fondo (portadas de la tienda, cabina de la Vidente…): la etiqueta va dentro, abajo a la izquierda
+  const marcaFondo = el => {
+    if (el.dataset.ia === "1" || el.offsetWidth < 60) return;
+    const m = (el.getAttribute("style") || "").match(/url\(['"]?([^'")]+)/) || [, getComputedStyle(el).backgroundImage.replace(/^url\(["']?|["']?\)$/g, "")];
+    if (!ES_IA.test(m[1] || "") || /fondo_bulevar|radio_atico/.test(m[1])) return;   // los fondos decorativos de toda la web ya van en el aviso del pie
+    el.dataset.ia = "1";
+    if (getComputedStyle(el).position === "static") el.style.position = "relative";
+    const s = document.createElement("span"); s.className = "ia-sello"; s.style.top = "auto"; s.style.bottom = "8px";
+    s.textContent = TXT[(document.documentElement.lang || "es").slice(0, 2)] || TXT.es; (el.classList.contains("cab-foto") ? el.parentElement : el).appendChild(s);
+  };
+  const repasa = () => { document.querySelectorAll("img,video").forEach(marca); document.querySelectorAll('[style*="background-image"],.cab-foto').forEach(marcaFondo); };
+  let t; const pronto = () => { clearTimeout(t); t = setTimeout(repasa, 250); };
+  new MutationObserver(pronto).observe(document.body, {childList: true, subtree: true, attributes: true, attributeFilter: ["src", "poster", "lang"]});
+  addEventListener("load", repasa, true); addEventListener("resize", pronto);
+  // al cambiar de idioma, el texto de las etiquetas también
+  new MutationObserver(() => document.querySelectorAll(".ia-sello").forEach(s => s.textContent = TXT[(document.documentElement.lang || "es").slice(0, 2)] || TXT.es))
+    .observe(document.documentElement, {attributes: true, attributeFilter: ["lang"]});
+  repasa();
 })();
 </script>
 </body>
