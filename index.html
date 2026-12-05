@@ -1528,6 +1528,18 @@ const LANZAMIENTO = new Date(2026, 10, 19, 0, 0, 0);
 const ALFACHEF_CANAL = ""; // enlace del canal de YouTube de Alfa Chef cuando Wolf lo cree
 
 const NOTICIAS = [ // lo más nuevo primero
+  {f:"05-12", cat:"secreto", url:"https://dreadcentral.com/gaming/599646/gta-vi-christine-car-easter-egg", fuente:"Dread Central",
+   es:{t:"Un coche de terror escondido en una granja", d:"En el garaje de una granja de Leonida espera un Albany Driveshaft Devanity rojo, un guiño al coche asesino de «Christine», la novela de Stephen King. Los jugadores ya comparten cómo llegar hasta él."},
+   en:{t:"A horror car hidden in a farm garage", d:"A red Albany Driveshaft Devanity waits in a Leonida farm garage, a nod to the killer car from Stephen King's «Christine». Players are already sharing how to reach it."}},
+  {f:"04-12", cat:"secreto", url:"https://www.playstationlifestyle.net/2026/12/03/gta-6-old-goliath-relationship-boost-easter-egg", fuente:"PlayStation LifeStyle",
+   es:{t:"El árbol de Ambrosia que sube la relación de Jason y Lucía", d:"En el gran árbol Old Goliath de Ambrosia, Jason y Lucía pueden grabar «J+L» con un cuchillo. El detalle sube su relación dentro del juego y se ha vuelto uno de los secretos más compartidos de la semana."},
+   en:{t:"The Ambrosia tree that boosts Jason and Lucia's relationship", d:"At the huge Old Goliath tree in Ambrosia, Jason and Lucia can carve «J+L» with a knife. It raises their in-game relationship and is one of the week's most shared secrets."}},
+  {f:"04-12", cat:"coche", url:"https://thegamer.com/somebody-just-found-an-invisible-car-in-gta-6", fuente:"TheGamer · Reddit",
+   es:{t:"¿Un coche invisible en GTA 6?", d:"Un jugador publicó en Reddit un clip en el que Jason conduce por Vice City un coche que no se ve. Dice que está en un almacén del norte, detrás de unos palés, y que tiene diálogo propio. De momento nadie lo ha podido comprobar."},
+   en:{t:"An invisible car in GTA 6?", d:"A Reddit player posted a clip of Jason driving an unseen car through Vice City. They say it sits in a northern warehouse behind some pallets and has unique dialogue. Nobody has verified it yet."}},
+  {f:"03-12", cat:"noticia", url:"https://vandal.elespanol.com/noticia/2026337027/gta-6-habria-generado-5000-millones-de-dolares-en-ingresos-casi-el-80-en-ps5/", fuente:"Vandal · Alinea Analytics",
+   es:{t:"GTA 6 ya habría ingresado 5.000 millones de dólares", d:"La consultora Alinea Analytics calcula que GTA 6 superó los 5.000 millones de dólares a 2 de diciembre, y que el 76 % de las copias se vendieron en PS5. Es una estimación: Rockstar y Take-Two no la han confirmado."},
+   en:{t:"GTA 6 has reportedly made $5 billion", d:"Alinea Analytics estimates GTA 6 passed $5B in revenue as of December 2, with 76% of copies sold on PS5. It's an estimate: Rockstar and Take-Two haven't confirmed it."}},
   {f:"05-12", cat:"tendencia", url:"https://es.vgtimes.com/gaming-news/176859-sin-persecuciones-en-grand-theft-auto-jugadores-de-gta-6-encuentran-la-forma-de-entregar-los-coches-de-randy-sin-conducirlos.html", fuente:"VGTimes · Reddit",
    es:{t:"El truco para entregar los coches de Randy sin persecuciones", d:"Un jugador explicó en Reddit cómo llevar los coches de lujo a Randy sin que salte el rastreador ni llegue la policía: clonas la llave, dejas a tu compañero en el coche, coges un taxi RydeMe hasta Randy y le pides que vaya a buscarlo. El coche llega intacto y te llevas el extra. Rockstar no ha dicho nada."},
    en:{t:"The trick to deliver Randy's cars with no chases", d:"A player shared on Reddit how to get luxury cars to Randy without triggering the tracker or the police: clone the key, leave your partner in the car, take a RydeMe taxi to Randy and ask him to pick it up. The car arrives intact and you get the bonus. Rockstar hasn't commented."}},
@@ -1758,6 +1770,9 @@ const VIDEOS_GTA = [
 ];
 // VERIFICADOR: e = falso | verdad | sinconf | enganoso. f = fecha de la última comprobación. Lo más nuevo primero.
 const VERIFICADOR = [
+  {e:"sinconf", f:"05-12-2026", es:{b:"«Han detenido al creador de un port no oficial de GTA 6 para PC»", r:"Sin confirmar. Circula por capturas de Discord y redes tras el cierre del proyecto no oficial el 3 de diciembre. No hay ninguna confirmación independiente de la detención ni de la reclamación de dinero. Recuerda: GTA 6 no está en PC y los «ports» no son oficiales."},
+   en:{b:"“The creator of an unofficial GTA 6 PC port has been arrested”", r:"Unconfirmed. It spread via Discord screenshots and social posts after the unofficial project shut down on December 3. No independent confirmation of the arrest or the damages claim. Remember: GTA 6 isn't on PC and these ports are unofficial."},
+   src:[["Insider Gaming","https://insider-gaming.com/gta-6-pc-port-dev-allegedly-arrested-600000-case/"],["Yahoo News","https://www.yahoo.com/news/us/articles/gta-6-pc-port-developer-181736500.html"]]},
   {e:"sinconf", f:"05-12-2026", es:{b:"«GTA 6 Online costará 39,99 dólares y no tendrá sesiones privadas»", r:"Sin confirmar. Sale de una supuesta filtración atribuida a Valuetainment. Rockstar no ha anunciado ni el precio, ni la fecha, ni cómo será el modo online."},
    en:{b:"“GTA 6 Online will cost $39.99 and have no private sessions”", r:"Unconfirmed. It comes from an alleged leak attributed to Valuetainment. Rockstar hasn't announced the price, the date or how the online mode will work."},
    src:[["VGTimes","https://es.vgtimes.com/gaming-news/176803-una-filtracin-de-gta-6-online-asegura-que-costar-3999-dlares-por-separado-y-no-tendr-salas-privadas.html"]]},
