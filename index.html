@@ -1506,7 +1506,7 @@ try { if (localStorage.getItem("vista") === "pc") document.getElementById("vp").
 
 <footer>
   <div class="titulo grad" data-i18n="foot_h">Únete a la manada</div>
-  <p><span data-i18n="foot_act">Actualizado el</span> <span id="actualizado">04-12-2026</span> · WolfStreet97 · <span data-i18n="foot_legal">Canal de fans, sin relación oficial con Rockstar Games ni Take-Two. GTA y Grand Theft Auto son marcas de Take-Two Interactive.</span> · <span data-i18n="foot_ia">Algunas imágenes, vídeos y personajes de esta web están creados con inteligencia artificial y son ficticios.</span> · © 2026 WolfStreet97</p>
+  <p><span data-i18n="foot_act">Actualizado el</span> <span id="actualizado">05-12-2026</span> · WolfStreet97 · <span data-i18n="foot_legal">Canal de fans, sin relación oficial con Rockstar Games ni Take-Two. GTA y Grand Theft Auto son marcas de Take-Two Interactive.</span> · <span data-i18n="foot_ia">Algunas imágenes, vídeos y personajes de esta web están creados con inteligencia artificial y son ficticios.</span> · © 2026 WolfStreet97</p>
   <p style="margin-top:10px"><button class="btn sec" id="cambia-vista" type="button" style="padding:8px 14px;font-size:.85rem"></button></p>
   <p style="margin-top:8px;font-size:.85rem"><a href="legal/aviso-legal.html">Aviso legal</a> · <a href="legal/privacidad.html">Privacidad</a> · <a href="legal/cookies.html">Cookies</a> · <a href="#" onclick="avisoCookies(true);return false">🍪 Cambiar mis cookies</a></p>
 </footer>
@@ -1518,7 +1518,7 @@ try { if (localStorage.getItem("vista") === "pc") document.getElementById("vp").
    - NOTICIAS: solo cosas COMPROBADAS y con fuente. Los rumores, con cat:"rumor".
    - Cada texto lleva "es" y "en". Los demás idiomas usan el inglés si falta su traducción.
    ===================================================================== */
-const ACTUALIZADO = "04-12-2026";
+const ACTUALIZADO = "05-12-2026";
 let ULTIMO_VIDEO = "27TUEEoh1B8"; // código del último vídeo de YouTube (lo que va después de youtu.be/)
 let ULTIMO = {
   es:{t:'Jason y Lucía: <span class="grad">amor en el caos</span>', d:"Un amor nacido en el caos de Vice City. El nuevo vídeo de la manada, recién salido."},
@@ -1528,6 +1528,15 @@ const LANZAMIENTO = new Date(2026, 10, 19, 0, 0, 0);
 const ALFACHEF_CANAL = ""; // enlace del canal de YouTube de Alfa Chef cuando Wolf lo cree
 
 const NOTICIAS = [ // lo más nuevo primero
+  {f:"05-12", cat:"tendencia", url:"https://es.vgtimes.com/gaming-news/176859-sin-persecuciones-en-grand-theft-auto-jugadores-de-gta-6-encuentran-la-forma-de-entregar-los-coches-de-randy-sin-conducirlos.html", fuente:"VGTimes · Reddit",
+   es:{t:"El truco para entregar los coches de Randy sin persecuciones", d:"Un jugador explicó en Reddit cómo llevar los coches de lujo a Randy sin que salte el rastreador ni llegue la policía: clonas la llave, dejas a tu compañero en el coche, coges un taxi RydeMe hasta Randy y le pides que vaya a buscarlo. El coche llega intacto y te llevas el extra. Rockstar no ha dicho nada."},
+   en:{t:"The trick to deliver Randy's cars with no chases", d:"A player shared on Reddit how to get luxury cars to Randy without triggering the tracker or the police: clone the key, leave your partner in the car, take a RydeMe taxi to Randy and ask him to pick it up. The car arrives intact and you get the bonus. Rockstar hasn't commented."}},
+  {f:"04-12", cat:"noticia", url:"https://es.vgtimes.com/gaming-news/176787-la-msica-de-gta-6-sonar-en-directo-en-the-game-awards-2026.html", fuente:"VGTimes",
+   es:{t:"La música de GTA 6 sonará en directo en The Game Awards", d:"Geoff Keighley ha confirmado una actuación musical en directo de GTA 6 en la gala del jueves 10 de diciembre, donde el juego llega con ocho nominaciones. Aún no se sabe quién actuará ni qué tema sonará."},
+   en:{t:"GTA 6's music will be performed live at The Game Awards", d:"Geoff Keighley confirmed a live GTA 6 music performance at the show on Thursday, December 10, where the game has eight nominations. Who will perform and which track is still unknown."}},
+  {f:"04-12", cat:"rumor", url:"https://es.vgtimes.com/gaming-news/176803-una-filtracin-de-gta-6-online-asegura-que-costar-3999-dlares-por-separado-y-no-tendr-salas-privadas.html", fuente:"VGTimes",
+   es:{t:"Rumor: GTA 6 Online a 39,99 dólares y sin sesiones privadas", d:"Una supuesta filtración dice que el Online podría venir con el juego o venderse aparte por 39,99 dólares, sin sesiones privadas al principio, con coches y ropa nuevos cada semana y actualizaciones grandes cada mes. Rockstar no ha confirmado nada, ni siquiera la fecha."},
+   en:{t:"Rumour: GTA 6 Online at $39.99 with no private sessions", d:"An alleged leak says Online could come with the game or sell separately for $39.99, with no private sessions at first, new cars and clothes every week and big monthly updates. Rockstar has confirmed nothing, not even the date."}},
   {f:"04-12", cat:"noticia", url:"https://www.3djuegos.com/juegos/grand-theft-auto-vi/noticias/estos-mejores-videojuegos-ano-todos-galardonados-premios-3djuegos-lenovo-2026", fuente:"3DJuegos",
    es:{t:"Triplete en los Premios 3DJuegos 2026", d:"GTA 6 se lleva el Juego del Año de 3DJuegos, el GOTY de los lectores (con el 38,3 % de los votos) y Mejores Gráficos. La gala fue en Madrid."},
    en:{t:"A hat-trick at the 3DJuegos Awards 2026", d:"GTA 6 wins 3DJuegos' Game of the Year, the readers' GOTY (38.3% of the vote) and Best Graphics. The gala was held in Madrid."}},
@@ -1749,6 +1758,9 @@ const VIDEOS_GTA = [
 ];
 // VERIFICADOR: e = falso | verdad | sinconf | enganoso. f = fecha de la última comprobación. Lo más nuevo primero.
 const VERIFICADOR = [
+  {e:"sinconf", f:"05-12-2026", es:{b:"«GTA 6 Online costará 39,99 dólares y no tendrá sesiones privadas»", r:"Sin confirmar. Sale de una supuesta filtración atribuida a Valuetainment. Rockstar no ha anunciado ni el precio, ni la fecha, ni cómo será el modo online."},
+   en:{b:"“GTA 6 Online will cost $39.99 and have no private sessions”", r:"Unconfirmed. It comes from an alleged leak attributed to Valuetainment. Rockstar hasn't announced the price, the date or how the online mode will work."},
+   src:[["VGTimes","https://es.vgtimes.com/gaming-news/176803-una-filtracin-de-gta-6-online-asegura-que-costar-3999-dlares-por-separado-y-no-tendr-salas-privadas.html"]]},
   {e:"enganoso", f:"04-12-2026", es:{b:"«GTA 6 ha bajado el crimen un 50 % en una ciudad de EE. UU.»", r:"Engañoso. La policía de Greensboro dio bajadas solo en algunos delitos (atracos y peleas −50 %, robos de coches −33 %, vandalismo −25 %), no del crimen en general, y aclaró que no puede confirmar que la causa sea el juego."},
    en:{b:"“GTA 6 cut crime by 50% in a US city”", r:"Misleading. Greensboro police reported drops only in some categories (robberies and fights −50%, car thefts −33%, vandalism −25%), not overall crime, and said they can't confirm the game is the cause."},
    src:[["Asianet Newsable","https://newsable.asianetnews.com/world/gta-6-drops-crime-drops-robberies-fights-fell-after-game-release-in-us-city-articleshow-gubyzd2"]]},
