@@ -1521,7 +1521,7 @@ try { if (localStorage.getItem("vista") === "pc") document.getElementById("vp").
 
 <footer>
   <div class="titulo grad" data-i18n="foot_h">Únete a la manada</div>
-  <p><span data-i18n="foot_act">Actualizado el</span> <span id="actualizado">05-12-2026</span> · WolfStreet97 · <span data-i18n="foot_legal">Canal de fans, sin relación oficial con Rockstar Games ni Take-Two. GTA y Grand Theft Auto son marcas de Take-Two Interactive.</span> · <span data-i18n="foot_ia">Algunas imágenes, vídeos y personajes de esta web están creados con inteligencia artificial y son ficticios.</span> · © 2026 WolfStreet97</p>
+  <p><span data-i18n="foot_act">Actualizado el</span> <span id="actualizado">06-12-2026</span> · WolfStreet97 · <span data-i18n="foot_legal">Canal de fans, sin relación oficial con Rockstar Games ni Take-Two. GTA y Grand Theft Auto son marcas de Take-Two Interactive.</span> · <span data-i18n="foot_ia">Algunas imágenes, vídeos y personajes de esta web están creados con inteligencia artificial y son ficticios.</span> · © 2026 WolfStreet97</p>
   <p style="margin-top:10px"><button class="btn sec" id="cambia-vista" type="button" style="padding:8px 14px;font-size:.85rem"></button></p>
   <p style="margin-top:8px;font-size:.85rem"><a href="legal/aviso-legal.html">Aviso legal</a> · <a href="legal/privacidad.html">Privacidad</a> · <a href="legal/cookies.html">Cookies</a> · <a href="#" onclick="avisoCookies(true);return false">🍪 Cambiar mis cookies</a></p>
 </footer>
@@ -1533,7 +1533,7 @@ try { if (localStorage.getItem("vista") === "pc") document.getElementById("vp").
    - NOTICIAS: solo cosas COMPROBADAS y con fuente. Los rumores, con cat:"rumor".
    - Cada texto lleva "es" y "en". Los demás idiomas usan el inglés si falta su traducción.
    ===================================================================== */
-const ACTUALIZADO = "05-12-2026";
+const ACTUALIZADO = "06-12-2026";
 let ULTIMO_VIDEO = "27TUEEoh1B8"; // código del último vídeo de YouTube (lo que va después de youtu.be/)
 let ULTIMO = {
   es:{t:'Jason y Lucía: <span class="grad">amor en el caos</span>', d:"Un amor nacido en el caos de Vice City. El nuevo vídeo de la manada, recién salido."},
@@ -2915,7 +2915,8 @@ function pintaTT(){
       <a href="https://www.tiktok.com/@wolfstreet97_/video/${esc(v.id)}" target="_blank" rel="noopener">Ver en TikTok ↗</a></div>`).join("");
   grid.querySelectorAll(".marco").forEach(m => m.onclick = () => {
     if (m.querySelector("iframe")) return;
-    m.insertAdjacentHTML("beforeend", `<iframe src="https://www.tiktok.com/player/v1/${m.dataset.id}?autoplay=1&music_info=1&description=0" allow="autoplay; encrypted-media; fullscreen" title="TikTok"></iframe>`);
+    if (COOK !== "si" && m.querySelector(".ifr-bloq")) return;   // (6-12) TikTok, como todo lo de terceros, pasa por el permiso de cookies (ifr)
+    m.insertAdjacentHTML("beforeend", COOK === "si" ? `<iframe src="https://www.tiktok.com/player/v1/${m.dataset.id}?autoplay=1&music_info=1&description=0" allow="autoplay; encrypted-media; fullscreen" title="TikTok"></iframe>` : ifr(`https://www.tiktok.com/player/v1/${m.dataset.id}?autoplay=1&music_info=1&description=0`, "TikTok"));
   });
   document.getElementById("tiktok-top").style.display = "";
 }
