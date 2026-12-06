@@ -1521,7 +1521,7 @@ try { if (localStorage.getItem("vista") === "pc") document.getElementById("vp").
 
 <footer>
   <div class="titulo grad" data-i18n="foot_h">Únete a la manada</div>
-  <p><span data-i18n="foot_act">Actualizado el</span> <span id="actualizado">06-12-2026</span> · WolfStreet97 · <span data-i18n="foot_legal">Canal de fans, sin relación oficial con Rockstar Games ni Take-Two. GTA y Grand Theft Auto son marcas de Take-Two Interactive.</span> · <span data-i18n="foot_ia">Algunas imágenes, vídeos y personajes de esta web están creados con inteligencia artificial y son ficticios.</span> · © 2026 WolfStreet97</p>
+  <p><span data-i18n="foot_act">Actualizado el</span> <span id="actualizado">07-12-2026</span> · WolfStreet97 · <span data-i18n="foot_legal">Canal de fans, sin relación oficial con Rockstar Games ni Take-Two. GTA y Grand Theft Auto son marcas de Take-Two Interactive.</span> · <span data-i18n="foot_ia">Algunas imágenes, vídeos y personajes de esta web están creados con inteligencia artificial y son ficticios.</span> · © 2026 WolfStreet97</p>
   <p style="margin-top:10px"><button class="btn sec" id="cambia-vista" type="button" style="padding:8px 14px;font-size:.85rem"></button></p>
   <p style="margin-top:8px;font-size:.85rem"><a href="legal/aviso-legal.html">Aviso legal</a> · <a href="legal/privacidad.html">Privacidad</a> · <a href="legal/cookies.html">Cookies</a> · <a href="#" onclick="avisoCookies(true);return false">🍪 Cambiar mis cookies</a></p>
 </footer>
@@ -1533,7 +1533,7 @@ try { if (localStorage.getItem("vista") === "pc") document.getElementById("vp").
    - NOTICIAS: solo cosas COMPROBADAS y con fuente. Los rumores, con cat:"rumor".
    - Cada texto lleva "es" y "en". Los demás idiomas usan el inglés si falta su traducción.
    ===================================================================== */
-const ACTUALIZADO = "06-12-2026";
+const ACTUALIZADO = "07-12-2026";
 let ULTIMO_VIDEO = "27TUEEoh1B8"; // código del último vídeo de YouTube (lo que va después de youtu.be/)
 let ULTIMO = {
   es:{t:'Jason y Lucía: <span class="grad">amor en el caos</span>', d:"Un amor nacido en el caos de Vice City. El nuevo vídeo de la manada, recién salido."},
@@ -1543,6 +1543,15 @@ const LANZAMIENTO = new Date(2026, 10, 19, 0, 0, 0);
 const ALFACHEF_CANAL = ""; // enlace del canal de YouTube de Alfa Chef cuando Wolf lo cree
 
 const NOTICIAS = [ // lo más nuevo primero
+  {f:"06-12", cat:"rumor", url:"https://www.dexerto.com/gaming/gta-6-players-convinced-postcard-easter-egg-confirms-gta-7s-setting-3434279/", fuente:"Dexerto",
+   es:{t:"¿Una postal de Liberty City anuncia GTA 7?", d:"En la recepción de un motel de Leonida hay una postal de Liberty City colocada justo en el hueco de la habitación 7, y muchos jugadores lo ven como una pista del próximo GTA. Un modder también ha enseñado el mapa de una recreativa del juego que recuerda a Liberty City. Rockstar no ha dicho nada: es solo una teoría de la comunidad."},
+   en:{t:"Does a Liberty City postcard hint at GTA 7?", d:"A Liberty City postcard sits in the room 7 slot at a Leonida motel reception, and many players read it as a clue about the next GTA. A modder also showed the map of an in-game arcade cabinet that looks like Liberty City. Rockstar hasn't commented: it's just a community theory."}},
+  {f:"06-12", cat:"noticia", url:"https://vgtimes.com/gaming-news/176958-gta-6s-wider-range-of-body-types-forced-rockstar-to-rethink-animation.html", fuente:"VGTimes · IGN",
+   es:{t:"Rockstar rehízo sus animaciones por la variedad de cuerpos", d:"Mark Tennant, vicepresidente de animación de Rockstar, cuenta que decidieron desde el principio que los personajes de GTA 6 tuvieran alturas y complexiones muy distintas. Para que encajen al subir a un coche o en una pelea, crearon un sistema que adapta cada animación al cuerpo de cada personaje al momento, y ampliaron el equipo de animadores."},
+   en:{t:"Rockstar rebuilt its animations for GTA 6's body variety", d:"Rockstar's VP of animation Mark Tennant says they decided early on that GTA 6 characters would have very different heights and builds. To make them line up when getting into cars or fighting, they built a system that adapts each animation to each body on the fly, and expanded the animation team."}},
+  {f:"03-12", cat:"noticia", url:"https://es.euronews.com/2026/12/03/los-documentos-de-diseno-de-gta-vi-entran-en-la-bnf-como-patrimonio-cultural", fuente:"Euronews",
+   es:{t:"GTA 6 entra en la Biblioteca Nacional de Francia", d:"Rockstar ha entregado a la Biblioteca Nacional de Francia un disco con el juego, bocetos y versiones de trabajo de GTA 6, y el dúo Justice ha depositado la música original. Se guardará como patrimonio cultural y los investigadores podrán consultarlo en París a partir de 2027."},
+   en:{t:"GTA 6 joins the National Library of France", d:"Rockstar handed the National Library of France a drive with the game, sketches and work-in-progress builds of GTA 6, and Justice deposited the original score. It will be kept as cultural heritage and researchers can consult it in Paris from 2027."}},
   {f:"06-12", cat:"secreto", url:"https://vandal.elespanol.com/noticia/2026340011/el-curioso-detalle-de-gta-6-tiene-farolas-moradas-por-culpa-de-una-chapuza-real-en-las-calles-de-florida/", fuente:"Vandal · PC Gamer",
    es:{t:"Las farolas moradas de Vice City tienen explicación", d:"Algunas farolas de GTA 6, sobre todo en Crosstown, dan una luz morada. Lo descubrió Morgan Park, de PC Gamer: Rockstar ha copiado un fallo real de las farolas LED de Florida, que con los años pasan del blanco al violeta. Solo están en algunas calles, mezcladas con farolas normales."},
    en:{t:"Vice City's purple streetlights have an explanation", d:"Some GTA 6 streetlights, especially in Crosstown, glow purple. PC Gamer's Morgan Park spotted it: Rockstar recreated a real defect in Florida's LED streetlights, which shift from white to violet over the years. They only appear on some streets, mixed with normal ones."}},
