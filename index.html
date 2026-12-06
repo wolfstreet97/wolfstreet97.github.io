@@ -716,7 +716,22 @@ try { if (localStorage.getItem("vista") === "pc") document.getElementById("vp").
   .lec.secreto.abierto .velo{filter:none}
   .lec.cierre{text-align:center;border-color:rgba(232,200,122,.5)}
   .lec.cierre p{font-style:italic}
-  @media(prefers-reduced-motion:reduce){.cab-foto,.bola-luz,.vela,.humo{animation:none}}
+  /* (5-12, Wolf) BARAJA DE NAVIDAD DE VICE CITY: solo del 1-12 al 7-1, hasta después de Reyes (datos en tarot_navidad.js; ?tarot=navidad para verla antes) */
+  #vidente.navidad .carta .dorso{background-image:url("img/tarot/navidad/reverso.jpg"),url("img/tarot/reverso.jpg")}
+  #vidente.navidad .carta .cara:not(.ilustrada){background:radial-gradient(ellipse at 50% 30%,#7a1630,#1d0a1c 72%)}
+  #vidente.navidad .carta .cara:not(.ilustrada)::after{border-color:rgba(255,215,120,.85);box-shadow:inset 0 0 0 3px rgba(10,5,20,.55),inset 0 0 0 4px rgba(46,204,113,.55),inset 0 0 40px rgba(255,61,139,.35)}
+  #vidente.navidad .carta .cara .nom{font-size:.9rem;line-height:1.2;text-align:center}
+  #vidente.navidad .carta .cara,#vidente.navidad .carta .dorso{box-shadow:0 18px 40px rgba(0,0,0,.6),0 0 0 1px rgba(255,215,120,.7),0 0 26px rgba(255,61,139,.35)}
+  .nav-aviso{max-width:760px;margin:0 auto 14px;text-align:center;font-family:"Cormorant Garamond",serif;font-size:1.15rem;color:#ffe7b0;padding:10px 18px;border-radius:14px;
+    background:linear-gradient(90deg,rgba(150,20,50,.55),rgba(30,110,70,.5));border:1px solid rgba(255,215,120,.5)}
+  .nav-aviso b{font-family:"Cinzel",serif;font-weight:500;letter-spacing:1px}
+  .temas button.t-navidad{border-color:#ffd778;background:linear-gradient(135deg,#7a1630,#1f6b45)}
+  .lec .toque{margin-top:10px;font-style:italic;color:#ffe1a8}
+  .cabina .guirnalda{position:absolute;left:0;right:0;top:0;height:7%;pointer-events:none;z-index:2;
+    background:radial-gradient(circle at 4% 40%,#ff3b4f 0 3px,transparent 5px) 0 0/8% 100%,radial-gradient(circle at 50% 70%,#ffd36b 0 3px,transparent 5px) 0 0/8% 100%,radial-gradient(circle at 75% 35%,#3fe08a 0 3px,transparent 5px) 0 0/8% 100%;
+    filter:drop-shadow(0 0 6px #fff8);animation:guirnalda 1.6s steps(2) infinite}
+  @keyframes guirnalda{50%{opacity:.55}}
+  @media(prefers-reduced-motion:reduce){.cab-foto,.bola-luz,.vela,.humo,.cabina .guirnalda{animation:none}}
   /* (27-11, Selene) Vidente en el móvil: las 3 cartas en una fila, botones de 44 px y el bocadillo dentro de la cabina */
   #vidente .temas button,#vidente #tirar,#vidente .lec .btn{min-height:44px}
   @media(max-width:600px){
@@ -1511,7 +1526,7 @@ try { if (localStorage.getItem("vista") === "pc") document.getElementById("vp").
   <p style="margin-top:8px;font-size:.85rem"><a href="legal/aviso-legal.html">Aviso legal</a> · <a href="legal/privacidad.html">Privacidad</a> · <a href="legal/cookies.html">Cookies</a> · <a href="#" onclick="avisoCookies(true);return false">🍪 Cambiar mis cookies</a></p>
 </footer>
 
-<script src="tarot_datos.js?v=11271500"></script><script src="tarot_especiales.js?v=1202"></script>
+<script src="tarot_datos.js?v=11271500"></script><script src="tarot_especiales.js?v=1202"></script><script src="tarot_navidad.js?v=1206"></script>
 <script>
 /* =====================================================================
    EDITA AQUÍ (lo mantiene el equipo de WolfStreet97 HQ cada sesión)
@@ -3143,16 +3158,29 @@ function faseLunar(f = new Date()){
   const idi = () => (typeof L !== "undefined" && L) || "es";
   const busca = f => { for (const l of [idi(), "en"]) { if (l === "es") break; const v = TD[l] && f(TD[l]); if (v != null) return v; } return null; };
   const U = (k, c) => { const v = (idi() === "es" ? null : busca(d => d.ui && d.ui[k])) ?? (TD.es && TD.es.ui[k]) ?? k; return c ? v.replace("{c}", c) : v; };
-  const nombre = k => busca(d => d.nombres && d.nombres[k]) ?? ARCANOS[k].t;
-  const lectura = (k, tm, dr) => (tm = tm === "nochebuena" ? "general" : tm, busca(d => d.arcanos && d.arcanos[k] && d.arcanos[k][tm] && d.arcanos[k][tm][dr]) ?? ARCANOS[k][tm][dr]);
+  // ===== (5-12, Wolf) BARAJA DE NAVIDAD DE VICE CITY: del 1-12 al 7-1 las cartas cambian de nombre y de dibujo y llevan su toque navideño =====
+  // El significado sigue siendo el clásico de cada arcano. Datos en tarot_navidad.js; dibujos en img/tarot/navidad/NN.jpg (campo img de cada carta).
+  const NAV = typeof TAROT_NAVIDAD !== "undefined" ? TAROT_NAVIDAD : null;
+  const mmdd = (() => { const d = new Date(); return `${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; })();
+  const navidad = !!(NAV && (new URLSearchParams(location.search).get("tarot") === "navidad" || mmdd >= NAV.desde || mmdd <= NAV.hasta));
+  const SIM_NAV = ["🎅","🪄","🌙","🍽️","👑","🔔","💋","🦌","🐆","🏮","🎡","⚖️","💡","🌺","🍹","😈","🎆","⭐","🐺","☀️","🎺","🎄"];
+  const NT = o => o && (o[idi()] || o.en || o.es);
+  const nombre = k => navidad && NAV.cartas[k] ? NT(NAV.cartas[k].t) : busca(d => d.nombres && d.nombres[k]) ?? ARCANOS[k].t;
+  const toque = (k, inv) => navidad && NAV.cartas[k] ? NT(NAV.cartas[k][inv ? "toqueR" : "toque"]) : "";
+  const caraDe = (k, etq) => { const ci = navidad && NAV.cartas[k] ? NAV.cartas[k].img : ARCANOS[k].img, c = ARCANOS[k];
+    return ci ? `<div class="cara ilustrada" ${etq} style="background-image:url('${ci}')"></div>`
+              : `<div class="cara" ${etq}><span class="num">${c.n}</span><span class="sim">${navidad ? SIM_NAV[k] : SIM[k]}</span><span class="nom">${nombre(k)}</span></div>`; };
+  const lectura = (k, tm, dr) => (tm = tm === "nochebuena" || tm === "navidad" ? "general" : tm, busca(d => d.arcanos && d.arcanos[k] && d.arcanos[k][tm] && d.arcanos[k][tm][dr]) ?? ARCANOS[k][tm][dr]);
   const secreto = k => busca(d => d.arcanos && d.arcanos[k] && d.arcanos[k].s) ?? ARCANOS[k].s;
-  const posiciones = tm => tm === "nochebuena" && typeof TAROT_ESPECIALES !== "undefined" ? (TAROT_ESPECIALES.nochebuena.posiciones[idi()] || TAROT_ESPECIALES.nochebuena.posiciones.es) : busca(d => d.posiciones && d.posiciones[tm]) ?? POSICIONES[tm];
+  const posiciones = tm => tm === "navidad" && NAV ? NT(NAV.tirada.posiciones) : tm === "nochebuena" && typeof TAROT_ESPECIALES !== "undefined" ? (TAROT_ESPECIALES.nochebuena.posiciones[idi()] || TAROT_ESPECIALES.nochebuena.posiciones.es) : busca(d => d.posiciones && d.posiciones[tm]) ?? POSICIONES[tm];
   const frases = q => busca(d => d.frases && d.frases[q]) ?? FRASES_VIDENTE[q];
   const pintaSala = () => {
     document.getElementById("vid-h").innerHTML = U("h");
     document.getElementById("vid-sub").textContent = U("sub");
     document.getElementById("vid-nota").textContent = U("nota");
-    document.querySelectorAll("#temas button").forEach(b => { if (b.dataset.t !== "nochebuena") b.textContent = U("t_" + b.dataset.t); });
+    document.querySelectorAll("#temas button").forEach(b => { if (b.dataset.t !== "nochebuena" && b.dataset.t !== "navidad") b.textContent = U("t_" + b.dataset.t); });
+    const bn = document.querySelector('#temas [data-t="navidad"]'); if (bn) bn.textContent = "🎄 " + NT(NAV.tirada.titulo);
+    const av = document.getElementById("nav-aviso"); if (av) av.innerHTML = `🎄 <b>${NT(NAV.nombre)}</b> · ${NT(NAV.aviso)}`;
     btn.textContent = U(hecha ? "otra" : "tirar");
     if (!ocupada && !hecha) dice.textContent = U("espera");
   };
@@ -3170,12 +3198,19 @@ function faseLunar(f = new Date()){
   const hoyISO = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
   const prueba = new URLSearchParams(location.search).get("tarot");
   const esNochebuena = !!(ESP && ESP.nochebuena && (hoyISO() === ESP.nochebuena.dia || prueba === "nochebuena"));
+  if (navidad) {
+    document.getElementById("vidente").classList.add("navidad");
+    cab.insertAdjacentHTML("afterbegin", '<div class="guirnalda" aria-hidden="true"></div>');
+    document.getElementById("temas").insertAdjacentHTML("afterbegin", `<button data-t="navidad" class="t-navidad">🎄 ${NT(NAV.tirada.titulo)}</button>`);
+    document.getElementById("temas").insertAdjacentHTML("beforebegin", `<p class="nav-aviso" id="nav-aviso"></p>`);
+  }
   if (esNochebuena) document.getElementById("temas").insertAdjacentHTML("afterbegin", `<button data-t="nochebuena" class="t-especial">🎄 ${TX(ESP.nochebuena.titulo)}</button>`);
   document.querySelectorAll("#temas button").forEach(b => b.onclick = () => {
     document.querySelectorAll("#temas button").forEach(x => x.classList.toggle("on", x === b)); tema = b.dataset.t;
-    if (!ocupada) escribe(tema === "nochebuena" ? TX(ESP.nochebuena.intro) : U("p_" + tema));
+    if (!ocupada) escribe(tema === "nochebuena" ? TX(ESP.nochebuena.intro) : tema === "navidad" ? NT(NAV.tirada.intro) : U("p_" + tema));
   });
   if (esNochebuena) document.querySelector('#temas [data-t="nochebuena"]').click();
+  else if (navidad) { document.querySelectorAll("#temas button").forEach(x => x.classList.toggle("on", x.dataset.t === "navidad")); tema = "navidad"; }
   if (ESP && ESP.cartaDia && (hoyISO() >= ESP.cartaDia.desde || prueba === "dia")) {
     document.querySelector("#vidente .tirar-caja").insertAdjacentHTML("beforeend", `<button class="btn sec" id="carta-dia">🌟 ${TX(ESP.cartaDia.titulo)}</button>`);
     const bDia = document.getElementById("carta-dia");
@@ -3185,12 +3220,11 @@ function faseLunar(f = new Date()){
       const k = h % 22, c = ARCANOS[k], msj = TX((ESP.cartaDia.mensajes || {})[k]) || {};
       mesa.innerHTML = ""; lec.innerHTML = ""; cab.classList.add("leyendo"); humoBola(); videoVidente(true);
       await escribe(TX(ESP.cartaDia.intro) || "");
-      const cara = c.img ? `<div class="cara ilustrada" role="img" aria-label="${nombre(k)}" style="background-image:url('${c.img}')"></div>`
-                         : `<div class="cara" role="img" aria-label="${nombre(k)}"><span class="num">${c.n}</span><span class="sim">${SIM[k]}</span><span class="nom">${nombre(k)}</span></div>`;
+      const cara = caraDe(k, `role="img" aria-label="${nombre(k)}"`);
       mesa.insertAdjacentHTML("beforeend", `<div class="carta"><div class="pos">🌟 ${hoy.split("-").reverse().join("-")}</div><div class="gira"><div class="dorso"></div>${cara}</div><div class="tit"></div></div>`);
       const carta = mesa.lastElementChild; await espera(350); carta.classList.add("llega"); await espera(900); carta.classList.add("vuelta"); await espera(700);
       carta.querySelector(".tit").textContent = `${c.n} · ${nombre(k)}`;
-      lec.insertAdjacentHTML("beforeend", `<div class="lec"><h4>🌟 ${TX(ESP.cartaDia.titulo)} · ${nombre(k)}</h4><p>${msj.m || lectura(k, "general", "d")}</p>${msj.c ? `<p><b>✨ ${msj.c}</b></p>` : ""}</div>`);
+      lec.insertAdjacentHTML("beforeend", `<div class="lec"><h4>🌟 ${TX(ESP.cartaDia.titulo)} · ${nombre(k)}</h4><p>${msj.m || lectura(k, "general", "d")}</p>${toque(k) ? `<p class="toque">🎄 ${toque(k)}</p>` : ""}${msj.c ? `<p><b>✨ ${msj.c}</b></p>` : ""}</div>`);
       requestAnimationFrame(() => lec.lastElementChild.classList.add("ve"));
       await escribe(msj.c || nombre(k));
       cab.classList.remove("leyendo"); videoVidente(false); ocupada = false; btn.disabled = bDia.disabled = false;
@@ -3219,8 +3253,7 @@ function faseLunar(f = new Date()){
     tirada.forEach(t => t.nom = nombre(t.k));
     tirada.forEach((t, i) => {
       const etq = `role="img" aria-label="${t.nom}${t.inv ? " " + U("invp") : ""}"`;
-      const cara = t.c.img ? `<div class="cara ilustrada" ${etq} style="background-image:url('${t.c.img}')"></div>`
-                           : `<div class="cara" ${etq}><span class="num">${t.c.n}</span><span class="sim">${SIM[t.k]}</span><span class="nom">${t.nom}</span></div>`;
+      const cara = caraDe(t.k, etq);
       mesa.insertAdjacentHTML("beforeend", `<div class="carta${t.inv ? " inv" : ""}"><div class="pos">${pos[i]}</div>
         <div class="gira"><div class="dorso"></div>${cara}</div><div class="tit"></div></div>`);
     });
@@ -3233,7 +3266,7 @@ function faseLunar(f = new Date()){
       c.classList.add("vuelta");
       await espera(700);
       c.querySelector(".tit").innerHTML = `${t.c.n} · ${t.nom}${t.inv ? `<small>${U("inv")}</small>` : ""}`;
-      lec.insertAdjacentHTML("beforeend", `<div class="lec"><h4>${pos[i]} · ${t.nom}${t.inv ? " " + U("invp") : ""}</h4><p>${lectura(t.k, tema, t.inv ? "r" : "d")}</p></div>`);
+      lec.insertAdjacentHTML("beforeend", `<div class="lec"><h4>${pos[i]} · ${t.nom}${t.inv ? " " + U("invp") : ""}</h4><p>${lectura(t.k, tema, t.inv ? "r" : "d")}</p>${toque(t.k, t.inv) ? `<p class="toque">🎄 ${toque(t.k, t.inv)}</p>` : ""}</div>`);
       requestAnimationFrame(() => lec.lastElementChild.classList.add("ve"));
     }
     // el secreto oculto: lo guarda la carta del presente, y se revela al tocarlo
@@ -3244,7 +3277,7 @@ function faseLunar(f = new Date()){
     sec.querySelector("button").onclick = e => { sec.classList.add("abierto"); e.target.remove(); };
     // cierre de la vidente según cuántas cartas salen invertidas
     const nInv = tirada.filter(t => t.inv).length;
-    const cierre = (tema === "nochebuena" && ESP && ESP.nochebuena.cierre) ? (ESP.nochebuena.cierre[idi()] || ESP.nochebuena.cierre.es) : (tema === "salud" && FRASES_VIDENTE.cierre_salud) ? frases("cierre_salud") : nInv === 0 ? frases("cierre_luz") : nInv >= 2 ? frases("cierre_sombra") : frases("cierre_mezcla");
+    const cierre = (tema === "navidad" && NAV) ? NT(NAV.tirada.cierre) : (tema === "nochebuena" && ESP && ESP.nochebuena.cierre) ? (ESP.nochebuena.cierre[idi()] || ESP.nochebuena.cierre.es) : (tema === "salud" && FRASES_VIDENTE.cierre_salud) ? frases("cierre_salud") : nInv === 0 ? frases("cierre_luz") : nInv >= 2 ? frases("cierre_sombra") : frases("cierre_mezcla");
     const frase = elige(cierre);
     await espera(600);
     lec.insertAdjacentHTML("beforeend", `<div class="lec cierre"><h4>${U("susurra")}</h4><p>«${frase}»</p></div>`);
