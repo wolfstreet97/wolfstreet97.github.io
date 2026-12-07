@@ -954,11 +954,20 @@ function golf(){
   carga(0); eligePJ(); cancelAnimationFrame(anima); requestAnimationFrame(bucle);
 }
 
-const JUEGOS = {puzle, sudoku, trivial, dardos, botellas, golf};
+/* ---------- 🎯 FRANCOTIRADOR 3D «Pilla al turista» (7-12-2026, Wolf) ----------
+   El juego está en francotirador.js (Three.js + modelos 3D en img/minijuegos/franco/) y solo se descarga al pulsar la pestaña. */
+function franco(){
+  caja.dataset.j = "franco";
+  caja.innerHTML = `<div class="mj-final"><b>🎯 Cargando el francotirador 3D…</b><br><span>Preparando la terraza, las plantas y a Toni, el turista.</span></div>`;
+  import("./francotirador.js?v=12071500").then(m => { if (caja.dataset.j === "franco") return m.default(caja); })
+    .catch(e => { console.warn("Francotirador:", e); if (caja.dataset.j === "franco") caja.innerHTML = `<div class="mj-final"><b>😅 No se ha podido cargar el francotirador</b><br><span>Revisa tu conexión a internet y vuelve a pulsar la pestaña.</span></div>`; });
+}
+
+const JUEGOS = {puzle, sudoku, trivial, dardos, botellas, golf, franco};
 // (25-11, Wolf) cada minijuego con su fondo: fotos hiperrealistas de moda de baño en Vice City (mujeres y, en uno, un hombre).
 // Si un fondo aún no existe, se usa el de la playa. Por las fotos, la sección pide confirmar +18 una vez.
 // (25-11, Wolf) el trivial lleva de fondo la chica del yate; la del selfie es el nivel 1 del puzle
-const FONDOS = {trivial: "img/minijuegos/fondo_puzle.jpg", puzle: "img/minijuegos/fondo_crucigrama.jpg", sudoku: "img/minijuegos/fondo_sudoku.jpg", dardos: "img/minijuegos/fondo_sopa.jpg", botellas: "img/minijuegos/fondo_trivial.jpg", golf: "img/minijuegos/fondo_crucigrama.jpg"};
+const FONDOS = {trivial: "img/minijuegos/fondo_puzle.jpg", puzle: "img/minijuegos/fondo_crucigrama.jpg", sudoku: "img/minijuegos/fondo_sudoku.jpg", dardos: "img/minijuegos/fondo_sopa.jpg", botellas: "img/minijuegos/fondo_trivial.jpg", golf: "img/minijuegos/fondo_crucigrama.jpg", franco: "img/minijuegos/fondo_trivial.jpg"};
 const ponFondo = j => { const img = new Image(); img.onload = () => caja.style.setProperty("--mj-fondo", `url('${FONDOS[j]}')`);
   img.onerror = () => caja.style.setProperty("--mj-fondo", "none"); img.src = FONDOS[j]; };
 const mayor = () => { try { return localStorage.getItem("mj18") === "si"; } catch(e){ return false; } };
@@ -972,6 +981,7 @@ function puerta(seguir){
 
 document.querySelectorAll("#mj-tabs button").forEach(b => b.onclick = () => {
   document.querySelectorAll("#mj-tabs button").forEach(x => x.classList.toggle("on", x === b));
+  caja.dataset.j = b.dataset.j;
   puerta(() => { ponFondo(b.dataset.j); JUEGOS[b.dataset.j](); });
 });
 puerta(() => { ponFondo("trivial"); trivial(); });
