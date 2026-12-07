@@ -144,12 +144,12 @@ function trivial(){
     <ol class="es-escalera" id="es-esc" reversed>${PREMIOS.map((p, k) => `<li data-k="${k}" class="${SEGUROS.includes(k) ? "seg" : ""}"><span>${k + 1}</span>${fmt$(p)}</li>`).reverse().join("")}</ol>
   </div><p class="nota">Concurso de WolfStreet97 con preguntas de toda la saga GTA. El dinero es de mentira (como el de Lester). Los escalones 5 y 10 son seguros.</p>`;
   const dice = (t, cb) => { const el = $("#es-dice"); clearInterval(escribe); el.textContent = ""; let n = 0; habla(t); $(".es-host").classList.add("habla");
-    escribe = setInterval(() => { if (!document.body.contains(el)) { clearInterval(escribe); try { speechSynthesis.cancel(); } catch(e){} return; } n += 2; el.textContent = t.slice(0, n); if (n >= t.length) { clearInterval(escribe); $(".es-host") && $(".es-host").classList.remove("habla"); cb && setTimeout(cb, 350); } }, 28); };
+    escribe = setInterval(() => { if (!document.body.contains(el)) { clearInterval(escribe); try { speechSynthesis.cancel(); } catch(e){} return; } n += 2; el.textContent = t.slice(0, n); if (n >= t.length) { clearInterval(escribe); $(".es-host") && $(".es-host").classList.remove("habla"); cb && setTimeout(() => document.body.contains(el) && cb(), 350); } }, 28); };
   const escalera = () => document.querySelectorAll("#es-esc li").forEach(li => { const k = +li.dataset.k; li.classList.toggle("ya", k < i); li.classList.toggle("ahora", k === i); });
   const comBtns = () => document.querySelectorAll(".es-coms [data-c]").forEach(b => b.disabled = !comodines[b.dataset.c] || bloqueo);
   let actual;
   const pregunta = () => {
-    if (i >= 15) return final(true);
+    if (!$("#es-q")) return; if (i >= 15) return final(true);
     bloqueo = true; comBtns(); escalera(); $("#es-extra").innerHTML = ""; $("#es-ops").innerHTML = ""; $("#es-q").textContent = "";
     const [q, ok, ...mal] = qs[i]; actual = {q, ok, ops: baraja([ok, ...mal])};
     dice(azar(HARVEY.preg).replace("{n}", i + 1).replace("{p}", fmt$(PREMIOS[i])), () => {
@@ -161,7 +161,7 @@ function trivial(){
   };
   const responde = b => { if (bloqueo) return; bloqueo = true; comBtns(); const elegida = b.lastChild.textContent;
     $("#es-ops").querySelectorAll(".es-op").forEach(x => x.disabled = true); b.classList.add("fija"); TONO(330, .5, "sine", .05);
-    setTimeout(() => {
+    setTimeout(() => { if (!$("#es-ops")) return;
       $("#es-ops").querySelectorAll(".es-op").forEach(x => { if (x.lastChild.textContent === actual.ok) x.classList.add("bien"); });
       if (elegida === actual.ok) { TONO(660, .15, "triangle", .08); TONO(880, .3, "triangle", .08, .15); ganado = PREMIOS[i]; i++;
         if (i === 15) { aplausos(); return dice(azar(HARVEY.millon), () => final(true)); }
@@ -170,7 +170,7 @@ function trivial(){
       else { b.classList.add("mal"); TONO(180, .6, "sawtooth", .06); const segK = SEGUROS.filter(k => k < i).pop(); ganado = segK === undefined ? 0 : PREMIOS[segK];
         dice(azar(HARVEY.mal) + ` Era «${actual.ok}».`, () => setTimeout(() => final(false), 900)); }
     }, 1600); };
-  const final = gano => { clearInterval(escribe);
+  const final = gano => { clearInterval(escribe); if (!$("#es-q")) return;
     const nota = ganado >= 1000000 ? "👑 ¡Rey de Vice City! Has completado La Escalera." : ganado >= 64000 ? "🐺 ¡Lobo experto de la manada!" : ganado >= 4000 ? "🌴 Conoces bien la saga" : "🚗 Te falta calle: ¡a jugar más!";
     $("#es-q").innerHTML = `<div class="tr-fin"><b>${fmt$(ganado)}</b><span>${nota}</span><button class="btn pri" id="tr-otra">🔄 Jugar otra vez</button>
       <a class="btn sec" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=${encodeURIComponent(`He ganado ${fmt$(ganado)} en «La Escalera de Vice City» de WolfStreet97 🐺🌴 ¿Me superas?`)}&url=${encodeURIComponent("https://wolfstreet97-gta.pages.dev/#minijuegos")}">📣 Compartir</a></div>`;
@@ -185,7 +185,7 @@ function trivial(){
     if (c === "man") { dice(azar(HARVEY.manada)); const acierta = Math.random() < Math.max(.45, .92 - i * .04), vivas = botones.filter(x => !x.disabled);
       const dicha = acierta ? botones.find(x => x.lastChild.textContent === actual.ok) : azar(vivas);
       const seg = ["Tío, segurísimo, es la", "Mmm… creo que es la", "Ni idea, pero yo diría la", "¡Esa me la sé! La"][Math.random() * 4 | 0];
-      setTimeout(() => $("#es-extra").innerHTML = `<div class="es-tel">📞 <b>Lobo de la manada:</b> «${seg} ${dicha.firstChild.textContent}: ${dicha.lastChild.textContent}»</div>`, 1400); }
+      setTimeout(() => $("#es-extra") && ($("#es-extra").innerHTML =`<div class="es-tel">📞 <b>Lobo de la manada:</b> «${seg} ${dicha.firstChild.textContent}: ${dicha.lastChild.textContent}»</div>`), 1400); }
     if (c === "cam") { const nueva = extra.shift(); if (!nueva) return; dice(azar(HARVEY.cambio), () => { qs[i] = nueva; pregunta(); }); }
   });
   $("#es-plantar").onclick = () => { if (bloqueo || i === 0) { if (i === 0) dice("¿Plantarte sin haber jugado? Esto no es la tienda de ropa, amigo."); return; } bloqueo = true; ganado = PREMIOS[i - 1];
