@@ -31,8 +31,7 @@ const lee = (c, d) => { try { return localStorage.getItem(c) ?? d; } catch(e){ r
 const guarda = (c, v) => { try { localStorage.setItem(c, v); } catch(e){} };
 
 function estilos() {
-  if (document.getElementById('fr-css')) return;
-  const s = document.createElement('style'); s.id = 'fr-css';
+  const s = document.getElementById('fr-css') || document.createElement('style'); s.id = 'fr-css';
   s.textContent = `
   .fr-marco{display:grid;grid-template-columns:200px minmax(0,1fr);gap:12px;align-items:start;max-width:100%;min-width:0}
   .fr-lado{background:rgba(12,6,28,.78);border:1px solid rgba(255,79,163,.45);border-radius:16px;padding:14px 12px;color:#fff;backdrop-filter:blur(6px);box-shadow:0 0 24px rgba(255,79,163,.18)}
@@ -64,7 +63,8 @@ function estilos() {
   .fr-tactil button{width:60px;height:60px;border-radius:50%;border:2px solid rgba(255,255,255,.7);background:rgba(10,5,25,.55);color:#fff;font-size:24px;touch-action:none;backdrop-filter:blur(4px)}
   .fr-tactil button.on{background:rgba(255,79,163,.6);border-color:#ff4fa3}
   .fr-campo.tactil .fr-tactil{display:flex}
-  @media (max-width:700px){.fr-marco{grid-template-columns:minmax(0,1fr)}.fr-lado{order:2;padding:10px}.fr-datos{grid-template-columns:repeat(3,1fr)}.fr-campo{aspect-ratio:4/5}.fr-lado .fr-nom{font-size:24px}}`;
+  @media (max-width:700px){.fr-marco{grid-template-columns:minmax(0,1fr)}.fr-lado{order:2;padding:10px}.fr-datos{grid-template-columns:repeat(3,1fr)}.fr-campo{aspect-ratio:4/5}.fr-lado .fr-nom{font-size:24px}.fr-capa{gap:6px;padding:10px}.fr-capa p{font-size:.76rem}.fr-capa .fr-largo{display:none}.fr-capa .fr-teclas{font-size:.7rem}}
+  @media (min-width:701px){.fr-capa .fr-corto{display:none}}`;
   document.head.appendChild(s);
 }
 
@@ -101,12 +101,21 @@ const TEX = {
       for (let y = 0; y < h; y += 10) { x.fillStyle = `rgba(60,42,25,${.35 + Math.random() * .3})`; x.fillRect(0, y, w, 3); x.fillStyle = 'rgba(200,180,150,.25)'; x.fillRect(0, y + 4, w, 2); }
       ruido(x, w, h, 800, () => `rgba(40,25,10,${Math.random() * .3})`, 2); });
     t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(2, 4); return t; },
-  fachada: (base, ventana, filas = 10, cols = 8) => lienzo(512, 512, (x, w, h) => {   // fachada art déco con bandas y ventanas
+  fachada: (base, ventana, filas = 10, cols = 8) => lienzo(1024, 1024, (x, w, h) => {   // fachada art déco: estuco, forjados con sombra, cristal que refleja el cielo
       x.fillStyle = base; x.fillRect(0, 0, w, h);
-      for (let j = 0; j < filas; j++) { x.fillStyle = 'rgba(255,255,255,.35)'; x.fillRect(0, j * h / filas, w, 4);
-        for (let i = 0; i < cols; i++) { const vx = i * w / cols + 8, vy = j * h / filas + 12; x.fillStyle = ventana; x.fillRect(vx, vy, w / cols - 16, h / filas - 22);
-          x.fillStyle = `rgba(255,255,255,${.15 + Math.random() * .25})`; x.fillRect(vx, vy, (w / cols - 16) * .4, h / filas - 22); } }
-      ruido(x, w, h, 2500, () => `rgba(0,0,0,${Math.random() * .08})`, 3); }),
+      ruido(x, w, h, 14000, () => `rgba(${Math.random() < .5 ? '255,255,255' : '90,70,60'},${Math.random() * .07})`, 3);
+      const fh = h / filas, cw = w / cols;
+      for (let j = 0; j < filas; j++) { const y0 = j * fh;
+        for (let i = 0; i < cols; i++) { const vx = i * cw + cw * .14, vy = y0 + fh * .2, vw = cw * .72, vh = fh * .62;
+          x.fillStyle = 'rgba(40,30,30,.35)'; x.fillRect(vx - 3, vy - 3, vw + 6, vh + 6);                       // hueco
+          const g = x.createLinearGradient(vx, vy, vx + vw * .6, vy + vh); const luz = Math.random();
+          g.addColorStop(0, luz < .15 ? '#f4e3c0' : '#bcd8ec'); g.addColorStop(.45, luz < .15 ? '#c9a77a' : ventana); g.addColorStop(1, '#1f3447'); x.fillStyle = g; x.fillRect(vx, vy, vw, vh);
+          if (Math.random() < .35) { x.fillStyle = `rgba(${Math.random() < .5 ? '245,240,230' : '230,190,170'},.85)`; x.fillRect(vx, vy, vw * azar(.15, .45), vh); }   // cortinas
+          x.fillStyle = 'rgba(255,255,255,.18)'; x.beginPath(); x.moveTo(vx, vy + vh * .7); x.lineTo(vx + vw * .5, vy); x.lineTo(vx + vw * .62, vy); x.lineTo(vx, vy + vh * .9); x.fill();   // reflejo
+          x.strokeStyle = '#f7f3ee'; x.lineWidth = 3; x.strokeRect(vx, vy, vw, vh); x.beginPath(); x.moveTo(vx + vw / 2, vy); x.lineTo(vx + vw / 2, vy + vh); x.stroke(); }
+        x.fillStyle = 'rgba(255,255,255,.55)'; x.fillRect(0, y0 + fh * .9, w, fh * .06);                         // forjado (balcón corrido)
+        x.fillStyle = 'rgba(40,25,20,.28)'; x.fillRect(0, y0 + fh * .96, w, fh * .05); }
+      for (let i = 0; i <= cols; i += 4) { x.fillStyle = 'rgba(255,255,255,.22)'; x.fillRect(i * cw - 4, 0, 8, h); } }),
   rayas: (a, b) => lienzo(256, 64, (x, w, h) => { for (let i = 0; i < 8; i++) { x.fillStyle = i % 2 ? a : b; x.fillRect(i * w / 8, 0, w / 8, h); } }),
   azulejo: () => { const t = lienzo(256, 256, (x, w, h) => { x.fillStyle = '#e8f6fb'; x.fillRect(0, 0, w, h);
       for (let j = 0; j < 8; j++) for (let i = 0; i < 8; i++) { x.fillStyle = `hsl(195,70%,${72 + Math.random() * 12}%)`; x.fillRect(i * 32 + 1, j * 32 + 1, 30, 30); } });
@@ -196,15 +205,15 @@ export default async function francotirador(caja) {
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   const scene = new THREE.Scene(); scene.fog = new THREE.Fog(0xcfe0ee, 160, 1100);
-  const FOV = 50, camara = new THREE.PerspectiveCamera(FOV, 16 / 9, .03, 2500); camara.rotation.order = 'YXZ'; camara.position.set(0, 7.6, 2); scene.add(camara);
-  const BASE_YAW = 0, BASE_PITCH = Math.atan2(1 - 7.6, 66);
+  const FOV = 42, CAM_Y = 11, camara = new THREE.PerspectiveCamera(FOV, 16 / 9, .03, 2500); camara.rotation.order = 'YXZ'; camara.position.set(0, CAM_Y, 2); scene.add(camara);
+  const BASE_YAW = 0, BASE_PITCH = Math.atan2(.5 - CAM_Y, 66);
   let yaw = 0, pitch = 0;      // relativos a la vista base
   const tamano = () => { const w = campo.clientWidth || 640, h = campo.clientHeight || 360; renderer.setPixelRatio(Math.min(devicePixelRatio || 1, w > 900 ? 1 : 1.5)); renderer.setSize(w, h, false);
     camara.aspect = w / h; camara.updateProjectionMatrix(); const dp = Math.min(devicePixelRatio || 1, 2); hudC.width = w * dp; hudC.height = h * dp; hud.setTransform(dp, 0, 0, dp, 0, 0); };
   tamano(); const ro = new ResizeObserver(tamano); ro.observe(campo);
 
   // luz: sol cálido de la tarde + cielo HDRI
-  const sol = new THREE.DirectionalLight(0xfff1dc, 3.2); sol.position.set(-28, 45, -38); sol.target.position.set(0, 0, -66); scene.add(sol, sol.target);
+  const sol = new THREE.DirectionalLight(0xfff1dc, 3.2); sol.position.set(-32, 48, -40); sol.target.position.set(0, 0, -66); scene.add(sol, sol.target);
   sol.castShadow = true; sol.shadow.mapSize.set(1024, 1024); Object.assign(sol.shadow.camera, {left: -24, right: 24, top: 18, bottom: -18, near: 10, far: 110}); sol.shadow.bias = -.0006; sol.shadow.normalBias = .03;
   const hemi = new THREE.HemisphereLight(0xcfe6ff, 0xc9b590, .5); scene.add(hemi);
 
@@ -255,7 +264,7 @@ export default async function francotirador(caja) {
   const M = (c, o = {}) => new THREE.MeshStandardMaterial(Object.assign({color: c, roughness: .8}, o));
   const caja3 = (w, h, d, mat, x, y, z, sombra = true) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat); m.position.set(x, y, z); m.castShadow = sombra; m.receiveShadow = true; scene.add(m); return m; };
   const TZ = -66, TX0 = -19, TX1 = 19, TZ0 = -54, TZ1 = -79;            // la terraza de enfrente
-  const suelo = new THREE.Mesh(new THREE.PlaneGeometry(TX1 - TX0, TZ0 - TZ1), M(0xffffff, {map: TEX.suelo(), roughness: .72})); suelo.rotation.x = -Math.PI / 2; suelo.position.set(0, 0, (TZ0 + TZ1) / 2); suelo.receiveShadow = true; scene.add(suelo);
+  const suelo = new THREE.Mesh(new THREE.PlaneGeometry(TX1 - TX0, TZ0 - TZ1), M(0xd6ccbd, {map: TEX.suelo(), roughness: .85})); suelo.rotation.x = -Math.PI / 2; suelo.position.set(0, 0, (TZ0 + TZ1) / 2); suelo.receiveShadow = true; scene.add(suelo);
   const pared = M(0xf3e6d6, {map: TEX.hormigon(), roughness: .9});
   caja3(TX1 - TX0 + .6, 1.0, .35, pared, 0, .5, TZ1 - .1); caja3(.35, 1.0, TZ0 - TZ1, pared, TX0 - .1, .5, (TZ0 + TZ1) / 2); caja3(.35, 1.0, TZ0 - TZ1, pared, TX1 + .1, .5, (TZ0 + TZ1) / 2);
   // barandilla de cristal delante (deja ver a Toni)
@@ -264,21 +273,27 @@ export default async function francotirador(caja) {
   const acero = M(0xd9dde2, {metalness: .9, roughness: .25}); caja3(TX1 - TX0, .05, .07, acero, 0, 1.07, TZ0 + .1, false);
   for (let x = TX0; x <= TX1 + .01; x += 2.5) caja3(.05, 1.05, .05, acero, x, .53, TZ0 + .1, false);
   // el hotel de enfrente (fachada rosa art déco) y el mar
-  const hotel = new THREE.Mesh(new THREE.BoxGeometry(40, 46, 28), [M(0xffffff, {map: TEX.fachada('#f6b8c8', '#5a87a8', 12, 10)}), M(0xffffff, {map: TEX.fachada('#f6b8c8', '#5a87a8', 12, 10)}), M(0xf3e6d6), M(0xf3e6d6),
-    M(0xffffff, {map: TEX.fachada('#f6b8c8', '#5a87a8', 12, 10)}), M(0xffffff, {map: TEX.fachada('#f6b8c8', '#5a87a8', 12, 10)})]);
-  hotel.position.set(0, -23.05, (TZ0 + TZ1) / 2); scene.add(hotel);
-  const mar = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000), M(0xffffff, {map: TEX.mar(), roughness: .12, metalness: .1, envMapIntensity: 1.2}));
+  const FACH = {}; const fach = (c, f, k) => FACH[c + f + k] ||= M(0xffffff, {map: TEX.fachada(c, '#5d87a6', f, k), roughness: .7, envMapIntensity: .7});
+  const hm = fach('#f7c3cf', 14, 12);
+  const hotel = new THREE.Mesh(new THREE.BoxGeometry(40, 46, 28), [hm, hm, M(0xf3e6d6), M(0xf3e6d6), hm, hm]);
+  hotel.position.set(0, -23.05, (TZ0 + TZ1) / 2); hotel.receiveShadow = true; scene.add(hotel);
+  // balcones de verdad en la fachada que miro (dan sombra y profundidad)
+  const HF = (TZ0 + TZ1) / 2 + 14, losa = M(0xfbf6f0, {roughness: .6}), cornisa = M(0xffffff, {roughness: .5});
+  for (let k = 1; k < 14; k++) { const y = -k * 46 / 14 + .1; caja3(40.6, .16, .7, losa, 0, y, HF + .35, true); }
+  caja3(40.8, .35, .9, cornisa, 0, -.05, HF + .3, true);
+  [-12, 0, 12].forEach(x => caja3(1.2, 46, .5, M(0xfbe3ea, {roughness: .7}), x, -23, HF + .25, true));   // aletas art déco
+  const mar = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000), M(0x9fd4ee, {map: TEX.mar(), roughness: .28, metalness: .15, envMapIntensity: .8}));
   mar.rotation.x = -Math.PI / 2; mar.position.set(0, -46.2, -3000); scene.add(mar);
   const arena = new THREE.Mesh(new THREE.PlaneGeometry(900, 70), M(0xffffff, {map: TEX.arena(), roughness: .95})); arena.rotation.x = -Math.PI / 2; arena.position.set(0, -46, -90); scene.add(arena);
   const calle = new THREE.Mesh(new THREE.PlaneGeometry(900, 120), M(0x5b5d63, {roughness: .95})); calle.rotation.x = -Math.PI / 2; calle.position.set(0, -46.05, 0); scene.add(calle);
   // mi azotea (en primer plano) y la de los vecinos
-  caja3(6, .9, .5, M(0xe9e1d4, {map: TEX.hormigon()}), 0, 6.35, .6);
-  caja3(6, 60, 6, M(0xffffff, {map: TEX.fachada('#e9e1d4', '#466a86', 14, 4)}), 0, -24.1, 4);
-  const VECINOS = [[-44, -70, 18, 30, 26, '#9fe3cf'], [46, -64, 20, 26, 14, '#fde2a7'], [-36, -125, 22, 22, 40, '#c9b6f2'], [38, -130, 24, 24, 52, '#bfe6f5'], [-90, -150, 30, 30, 34, '#f7c6a3'], [95, -160, 26, 26, 30, '#f5b6d0'], [0, -230, 40, 20, 20, '#e8f1f4'],
-    [-70, -40, 20, 20, 10, '#f6d1a9'], [70, -38, 22, 20, 18, '#a8d8e8']];
-  VECINOS.forEach(([x, z, w, d, alto, c]) => { const tex = TEX.fachada(c, '#4e7894', Math.max(6, Math.round((alto + 46) / 5)), Math.round(w / 3)), mt = M(0xffffff, {map: tex});
-    const b = new THREE.Mesh(new THREE.BoxGeometry(w, alto + 46, d), [mt, mt, M(0xe8e2d8), mt, mt, mt]); b.position.set(x, (alto + 46) / 2 - 46, z); scene.add(b);
-    caja3(w * .3, 2.4, d * .3, M(0xd8d2c8), x, alto + 1.2, z, false); });
+  caja3(9, 1.0, .7, M(0xe9e1d4, {map: TEX.hormigon()}), 0, CAM_Y - 2.05, -.4); caja3(9.4, .12, .9, M(0xb9b0a3, {map: TEX.hormigon(), roughness: .9}), 0, CAM_Y - 1.5, -.4);
+  // vecinos: más bajos y apartados, para que se vea el mar detrás de la terraza
+  const VECINOS = [[-48, -72, 18, 26, 6, '#a9e6d4'], [50, -66, 20, 24, -4, '#fde2a7'], [-46, -128, 22, 22, 18, '#cdbdf2'], [52, -135, 24, 24, 26, '#c3e6f4'], [-95, -150, 30, 30, 12, '#f7c6a3'], [100, -170, 26, 26, 8, '#f5b6d0'],
+    [-62, -30, 20, 20, 2, '#f6d1a9'], [62, -28, 22, 20, 4, '#a8d8e8']];
+  VECINOS.forEach(([x, z, w, d, alto, c]) => { const mt = fach(c, Math.round((alto + 46) / 3.3), Math.round(w / 2.6));
+    mt.map.repeat.set(1, 1); const b = new THREE.Mesh(new THREE.BoxGeometry(w, alto + 46, d), [mt, mt, M(0xe8e2d8), mt, mt, mt]); b.position.set(x, (alto + 46) / 2 - 46, z); b.receiveShadow = true; scene.add(b);
+    caja3(w * .3, 2.4, d * .3, M(0xd8d2c8), x, alto + 1.2, z, false); caja3(w + .4, .5, d + .4, M(0xfaf7f2), x, alto + .1, z, false); });
 
   // palmeras hechas con código (tronco curvo + hojas con foliolos)
   const hojaMat = new THREE.MeshStandardMaterial({map: TEX.hoja(), alphaTest: .4, side: THREE.DoubleSide, roughness: .7}), troncoMat = M(0xffffff, {map: TEX.tronco(), roughness: .95});
@@ -327,11 +342,11 @@ export default async function francotirador(caja) {
   const coloca = (id, alto) => { const src = MODELOS[id]; if (!src) return null; const o = src.clone(true); const b = new THREE.Box3().setFromObject(o), s = alto / Math.max(.01, b.max.y - b.min.y);
     o.scale.setScalar(s); o.position.y = -b.min.y * s; const g = new THREE.Group(); g.add(o); return g; };
   const registra = (g, tipo, x, z, rot, nivel, esconde, potH = 0) => { g.position.set(x, 0, z); g.rotation.y = rot; scene.add(g); g.updateMatrixWorld(true);
-    const b = new THREE.Box3().setFromObject(g); const c = {box: b, tipo, obj: g, potH, wob: 0, nivel}; COL.push(c);
+    const b = new THREE.Box3().setFromObject(g); if (tipo === 'planta') { const s = b.getSize(new THREE.Vector3()); b.expandByVector(new THREE.Vector3(-s.x * .12, 0, -s.z * .12)); } const c = {box: b, tipo, obj: g, potH, wob: 0, nivel}; COL.push(c);
     if (esconde) CUB.push({x, z, r: Math.max(b.max.x - b.min.x, b.max.z - b.min.z) / 2, alto: b.max.y, nivel, obj: g, col: c});
     if (nivel > 1) g.visible = false; return c; };
   const seto = (w) => { const g = new THREE.Group(); const base = new THREE.Mesh(new THREE.BoxGeometry(w, .55, .8), M(0xffffff, {map: TEX.madera()})); base.position.y = .275; base.castShadow = base.receiveShadow = true; g.add(base);
-    const geo = new THREE.IcosahedronGeometry(1, 3); const p = geo.attributes.position; for (let i = 0; i < p.count; i++) { const k = 1 + (Math.random() - .5) * .16; p.setXYZ(i, p.getX(i) * k, p.getY(i) * k, p.getZ(i) * k); } geo.computeVertexNormals();
+    const geo = new THREE.SphereGeometry(1, 22, 14); const p = geo.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i), z = p.getZ(i), k = 1 + Math.sin(x * 7 + z * 5) * .05 + Math.sin(y * 9 + x * 4) * .05; p.setXYZ(i, x * k, y * k, z * k); } geo.computeVertexNormals();
     const mt = M(0xffffff, {map: TEX.hojas(), roughness: .9}); const n = Math.max(2, Math.round(w / .9));
     for (let i = 0; i < n; i++) { const b = new THREE.Mesh(geo, mt); b.scale.set(w / n * .75, .5, .48); b.position.set(-w / 2 + (i + .5) * w / n, 1.0, 0); b.castShadow = true; b.receiveShadow = true; g.add(b); }
     return g; };
@@ -367,7 +382,7 @@ export default async function francotirador(caja) {
   T.o.traverse(b => { if (b.isBone) T.huesos[b.name] = b; });
   const sombra = new THREE.Mesh(new THREE.CircleGeometry(.45, 20), new THREE.MeshBasicMaterial({map: TEX.punto('rgba(0,0,0,.55)'), transparent: true, depthWrite: false})); sombra.rotation.x = -Math.PI / 2; sombra.position.y = .015; T.g.add(sombra);
   // complementos de turista: gorro de pescador, gafas de sol y flotador de flamenco
-  const accesorios = {};
+  const accesorios = {}, FRENTE = -1;   // en el hueso, la cara mira hacia -x del grupo k
   const cabeza = T.huesos['Bip01_Head'], espalda = T.huesos['Bip01_Spine1'] || T.huesos['Bip01_Spine'];
   if (cabeza) { const g = new THREE.Group(); g.scale.setScalar(1 / .0096); cabeza.add(g); const k = new THREE.Group(); k.rotation.set(0, 0, -Math.PI / 2); k.position.set(.1, 0, 0); g.add(k); accesorios.k = k;
     const tela = M(0xf4e3b2, {roughness: .9}); const gorro = new THREE.Group();
@@ -376,10 +391,10 @@ export default async function francotirador(caja) {
     const cinta = new THREE.Mesh(new THREE.CylinderGeometry(.117, .117, .022, 18), M(0xff4fa3)); cinta.position.y = .03; gorro.add(cinta);
     gorro.position.set(0, .07, -.01); gorro.rotation.x = -.12; gorro.traverse(m => m.castShadow = true); k.add(gorro); accesorios.gorro = gorro;
     const gafas = new THREE.Group(), lente = new THREE.MeshStandardMaterial({color: 0x1a0a20, metalness: .9, roughness: .05, envMapIntensity: 1.5});
-    [-1, 1].forEach(s => { const l = new THREE.Mesh(new THREE.SphereGeometry(.03, 12, 8), lente); l.scale.set(1.2, .9, .35); l.position.set(s * .036, 0, 0); gafas.add(l); });
+    [-1, 1].forEach(s => { const l = new THREE.Mesh(new THREE.SphereGeometry(.03, 12, 8), lente); l.scale.set(1.25, .95, .35); l.position.set(s * .037, 0, 0); gafas.add(l); });
     const puente = new THREE.Mesh(new THREE.BoxGeometry(.03, .006, .006), M(0xff4fa3)); gafas.add(puente);
-    gafas.position.set(0, -.035, .098); k.add(gafas); accesorios.gafas = gafas; }
-  const flot = flotador(.95); if (espalda) { const g = new THREE.Group(); g.scale.setScalar(1 / .0096); espalda.add(g); const k = new THREE.Group(); k.rotation.set(0, 0, -Math.PI / 2); g.add(k); k.add(flot); accesorios.kf = k; }
+    gafas.position.set(FRENTE * .105, -.03, 0); gafas.rotation.y = FRENTE * Math.PI / 2; k.add(gafas); accesorios.gafas = gafas; }
+  const flot = flotador(.95); if (espalda) { const g = new THREE.Group(); g.scale.setScalar(1 / .0096); espalda.add(g); const k = new THREE.Group(); k.rotation.set(0, 0, -Math.PI / 2); g.add(k); flot.rotation.y = FRENTE * Math.PI / 2 + .75; k.add(flot); accesorios.kf = k; }
   else { flot.position.y = .95; T.g.add(flot); }
   accesorios.flot = flot;
   window.__franco = {T, accesorios, scene, camara, THREE, CUB, COL};
@@ -391,10 +406,14 @@ export default async function francotirador(caja) {
   const enPiscina = (x, z) => x > PIS.x0 - .6 && x < PIS.x1 + .6 && z < PIS.z0 + .6 && z > PIS.z1 - .6;
   // detrás del escondite, mirando desde mi rifle
   const puntoEscondite = c => { const dx = c.x - camara.position.x, dz = c.z - camara.position.z, d = Math.hypot(dx, dz); return new THREE.Vector3(cerca(c.x + dx / d * (c.r * .55 + .55)), 0, dentroZ(c.z + dz / d * (c.r * .55 + .55))); };
-  const puntoAsomo = c => { const dx = c.x - camara.position.x, dz = c.z - camara.position.z, d = Math.hypot(dx, dz), s = Math.random() < .5 ? -1 : 1, px = -dz / d * s, pz = dx / d * s, o = c.r + .7;
-    const p = new THREE.Vector3(cerca(c.x + px * o + dx / d * .3), 0, dentroZ(c.z + pz * o + dz / d * .3)); return p; };
+  // ¿se le ve el pecho desde mi rifle si está en p?
+  const despejado = p => { const o = camara.position, obj = new THREE.Vector3(p.x, 1.2, p.z), d = obj.clone().sub(o), L = d.length(); const r = new THREE.Ray(o, d.normalize()), q = new THREE.Vector3();
+    return !COL.some(c => c.obj.visible && r.intersectBox(c.box, q) && q.distanceTo(o) < L - .3) && !enPiscina(p.x, p.z); };
+  const puntoAsomo = c => { const dx = c.x - camara.position.x, dz = c.z - camara.position.z, d = Math.hypot(dx, dz), s0 = Math.random() < .5 ? -1 : 1;
+    for (const o of [c.r + .7, c.r + 1.2, c.r + 1.8]) for (const s of [s0, -s0]) { const p = new THREE.Vector3(cerca(c.x - dz / d * s * o + dx / d * .3), 0, dentroZ(c.z + dx / d * s * o + dz / d * .3)); if (despejado(p)) return p; }
+    return new THREE.Vector3(cerca(c.x - dz / d * s0 * (c.r + 1)), 0, dentroZ(c.z + dx / d * s0 * (c.r + 1))); };
   const puntoLibre = () => { for (let k = 0; k < 30; k++) { const p = new THREE.Vector3(azar(TX0 + 2, TX1 - 2), 0, azar(TZ1 + 2, TZ0 - 3));
-      if (!enPiscina(p.x, p.z) && escondites().every(c => Math.hypot(c.x - p.x, c.z - p.z) > c.r + 1.4) && Math.hypot(p.x - T.g.position.x, p.z - T.g.position.z) < 9) return p; }
+      if (despejado(p) && escondites().every(c => Math.hypot(c.x - p.x, c.z - p.z) > c.r + 1.4) && Math.hypot(p.x - T.g.position.x, p.z - T.g.position.z) < 9) return p; }
     return new THREE.Vector3(azar(-6, 6), 0, azar(-68, -60)); };
   // ruta que rodea los obstáculos (un desvío por obstáculo como mucho)
   const rodea = (a, b) => { const obst = escondites().map(c => ({x: c.x, z: c.z, r: c.r + .6})).concat([{x: (PIS.x0 + PIS.x1) / 2, z: (PIS.z0 + PIS.z1) / 2, r: 4.4}]);
@@ -435,7 +454,7 @@ export default async function francotirador(caja) {
 
   /* ---------- rifle (en primer plano) ---------- */
   const rifle = new THREE.Group(); camara.add(rifle);
-  const polimero = M(0x3d4231, {roughness: .55, envMapIntensity: .8}), metal = M(0x202226, {metalness: .85, roughness: .35, envMapIntensity: 1}), mate = M(0x111214, {metalness: .5, roughness: .55});
+  const polimero = M(0x6b6248, {roughness: .62, envMapIntensity: .9}), metal = M(0x3a3c40, {metalness: .9, roughness: .3, envMapIntensity: 1.2}), mate = M(0x26282b, {metalness: .6, roughness: .45, envMapIntensity: 1});
   { const s = new THREE.Shape(); [[-.46, -.085], [-.46, .035], [-.2, .03], [-.12, .012], [.32, .012], [.32, -.03], [.03, -.035], [-.01, -.12], [-.07, -.12], [-.1, -.045], [-.22, -.055]].forEach(([x, y], i) => i ? s.lineTo(x, y) : s.moveTo(x, y));
     const g = new THREE.ExtrudeGeometry(s, {depth: .042, bevelEnabled: true, bevelSize: .006, bevelThickness: .006, bevelSegments: 2}); g.translate(0, 0, -.021); g.rotateY(Math.PI / 2);
     rifle.add(new THREE.Mesh(g, polimero)); }
@@ -447,7 +466,7 @@ export default async function francotirador(caja) {
   const cerrojo = new THREE.Group(); cerrojo.position.set(.02, .03, .06); rifle.add(cerrojo);
   { const b = new THREE.Mesh(new THREE.CylinderGeometry(.005, .005, .06, 8), metal); b.rotation.z = Math.PI / 2 - .4; b.position.x = .028; cerrojo.add(b); const n = new THREE.Mesh(new THREE.SphereGeometry(.011, 10, 8), metal); n.position.set(.056, -.012, 0); cerrojo.add(n); }
   const BOCA = new THREE.Object3D(); BOCA.position.set(0, .03, -.78); rifle.add(BOCA);
-  const RIFLE_POS = new THREE.Vector3(.15, -.16, -.34); rifle.position.copy(RIFLE_POS); rifle.rotation.set(.02, .045, 0);
+  const RIFLE_POS = new THREE.Vector3(.2, -.19, -.36); rifle.position.copy(RIFLE_POS); rifle.rotation.set(.03, .06, 0); rifle.scale.setScalar(.8);
   rifle.traverse(m => { if (m.isMesh) { m.castShadow = false; m.receiveShadow = false; } });
   const fogo = new THREE.Sprite(new THREE.SpriteMaterial({map: TEX.fogonazo(), blending: THREE.AdditiveBlending, depthWrite: false, transparent: true})); fogo.scale.setScalar(.35); fogo.visible = false; BOCA.add(fogo);
   const luzFogo = new THREE.PointLight(0xffb060, 0, 6, 2); BOCA.add(luzFogo);
@@ -499,7 +518,7 @@ export default async function francotirador(caja) {
       <div><button class="btn pri" id="fr-otra2">↺ Volver a jugar</button> <a class="btn sec" target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=${encodeURIComponent(`He pillado al turista con ${puntos} puntos en el francotirador de WolfStreet97 🎯🐺 ¿Me superas?`)}&url=${encodeURIComponent('https://wolfstreet97-gta.pages.dev/#minijuegos')}">Compartir</a></div>`;
     $('#fr-otra2').onclick = nueva; datos(); };
   const portada = () => { fase = 'portada'; capa.style.display = 'flex';
-    capa.innerHTML = `<h3>Franco<em>tirador</em></h3><p>Toni, el turista más escurridizo de la costa, se esconde entre plantas, setos y cajas en la terraza del hotel de enfrente. Apunta con la mira, aguanta la respiración y píllale antes de que acabe el tiempo. 5 rondas, cada vez más difíciles: más rápido, más escondites y viento.</p>
+    capa.innerHTML = `<h3>Franco<em>tirador</em></h3><p class="fr-corto">Pilla a Toni, el turista, antes de que se esconda. 5 rondas, cada vez más difíciles.</p><p class="fr-largo">Toni, el turista más escurridizo de la costa, se esconde entre plantas, setos y cajas en la terraza del hotel de enfrente. Apunta con la mira, aguanta la respiración y píllale antes de que acabe el tiempo. 5 rondas, cada vez más difíciles: más rápido, más escondites y viento.</p>
       <p class="fr-teclas">${tactil ? '📱 Arrastra para apuntar · 🔭 mira · 🫁 aguantar el aire · 🎯 disparar' : '🖱️ Ratón para apuntar · clic derecho mantenido = mira · rueda = zoom · clic = disparar · Mayús = aguantar el aire'}</p>
       <div><button class="btn pri" id="fr-empezar">🎯 Empezar</button></div><p class="fr-teclas">🏆 Tu récord: ${record()} puntos</p>${fallos.length ? `<p class="fr-teclas">⚠️ Algunos adornos no han cargado (${fallos.length}), pero se puede jugar.</p>` : ''}`;
     $('#fr-empezar').onclick = () => { nueva(); if (!tactil) bloquea(); }; T.modo = 'burla'; T.gesto = 'take_picture'; T.t = 999; T.g.position.set(1, 0, -64); };
@@ -530,11 +549,11 @@ export default async function francotirador(caja) {
         if (d < r) { let tapa = false; for (const c of COL) { if (!c.obj.visible) continue; const q = rayo.intersectBox(c.box, tmp.clone()); if (q && q.distanceTo(p0) < t) { tapa = c; break; } }
           if (!tapa) { pillado(p0.clone().addScaledVector(rayo.direction, t), zona === 'cabeza'); bala = null; trazadora.visible = false; return; } } }
       for (const c of COL) { if (!c.obj.visible) continue; const q = rayo.intersectBox(c.box, new THREE.Vector3()); if (q && q.distanceTo(p0) <= L) {
-          const tipo = c.tipo === 'planta' && q.y < c.potH ? (c.obj.userData.maceta || 'maceta') : c.tipo; impacto(q, {...c, tipo}); c.wob = 1; fallo(); return; } }
-      if (bala.p.y < 0 && bala.p.z < TZ0 && bala.p.z > TZ1 && bala.p.x > TX0 && bala.p.x < TX1) { const q = bala.p.clone(); q.y = .02; estallido(q, 'suelo'); SON.suelo(); fallo(); return; }
-      if (bala.t > 1.5 || bala.p.y < -46) { fallo(); return; } }
+          const tipo = c.tipo === 'planta' && q.y < c.potH ? (c.obj.userData.maceta || 'maceta') : c.tipo; impacto(q, {...c, tipo}); c.wob = 1; fallo('choca ' + tipo); return; } }
+      if (bala.p.y < 0 && bala.p.z < TZ0 && bala.p.z > TZ1 && bala.p.x > TX0 && bala.p.x < TX1) { const q = bala.p.clone(); q.y = .02; estallido(q, 'suelo'); SON.suelo(); fallo('suelo'); return; }
+      if (bala.t > 1.5 || bala.p.y < -46) { fallo('lejos'); return; } }
     trazadora.visible = enMira > .5 || true; trazadora.position.copy(bala.p).addScaledVector(bala.v, -.004); trazadora.lookAt(tmp.copy(bala.p).add(bala.v)); };
-  const fallo = () => { const d = bala ? bala.minD : 99; bala = null; trazadora.visible = false;
+  const fallo = causa => { const d = bala ? bala.minD : 99; if (window.__franco) window.__franco.ultimo = {causa, d}; bala = null; trazadora.visible = false;
     if (d < 1.4 && T.modo !== 'pillado') { habla(elige(FRASES.casi), 1.6); huye(true); SON.silbido(); }
     else if (Math.random() < .5 && T.modo !== 'ir') { habla(elige(FRASES.burla), 1.8); }
     if (balas <= 0 && fase === 'juego') setTimeout(() => { if (fase === 'juego' && !bala) finRonda(false, {motivo: '¡SIN BALAS!'}); }, 700); };
@@ -676,7 +695,7 @@ export default async function francotirador(caja) {
     if (document.pointerLockElement === cv) document.exitPointerLock(); SON.cerrar();
     scene.traverse(o => { if (o.geometry) o.geometry.dispose(); [].concat(o.material || []).forEach(m => { m.map && m.map.dispose(); m.dispose(); }); });
     renderer.dispose(); try { renderer.forceContextLoss(); } catch(e){} delete window.__franco; };
-  Object.assign(window.__franco, {nueva, disparar, mueve, estado: () => ({fase, nivel, puntos, balas, tiempo, modo: T.modo, enMira, aliento, viento}), set: o => { if ('mira' in o) quiereMira = o.mira; if ('yaw' in o) yaw = o.yaw; if ('pitch' in o) pitch = o.pitch; if ('zoom' in o) zoom = o.zoom; if ('aguanta' in o) aguanta = o.aguanta; }, apuntaA: (x, y, z) => {
+  Object.assign(window.__franco, {nueva, disparar, mueve, estado: () => ({fase, nivel, puntos, balas, tiempo, modo: T.modo, enMira, aliento, viento}), set: o => { if ('mira' in o) quiereMira = o.mira; if ('yaw' in o) yaw = o.yaw; if ('pitch' in o) pitch = o.pitch; if ('zoom' in o) zoom = o.zoom; if ('aguanta' in o) aguanta = o.aguanta; if ('tiempo' in o) tiempo = o.tiempo; }, apuntaA: (x, y, z) => {
     const d = new THREE.Vector3(x, y, z).sub(camara.position); yaw = Math.atan2(-d.x, -d.z) - BASE_YAW; pitch = Math.atan2(d.y, Math.hypot(d.x, d.z)) - BASE_PITCH; }, renderer});
   portada(); datos(); bucle();
 }

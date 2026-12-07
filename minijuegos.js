@@ -116,7 +116,7 @@ const HARVEY = {
          "Otra noche, otro valiente. Yo antes me ganaba la vida de otra manera… ahora hago preguntas. Es más legal y pagan mejor."],
   preg: ["Vamos con la pregunta número {n}, por {p}.", "Pregunta {n}. {p} encima de la mesa. Tranquilo, respira.", "Por {p}… atento a esta.", "Pregunta {n}. Esta la sabe hasta mi terapeuta."],
   bien: ["¡Correcto! Así me gusta.", "¡Eso es! Lo sabías, ¿eh?", "Correcto. Empiezas a caerme bien.", "¡Bingo! Ni yo lo habría dicho mejor.", "Correcto. Se nota que has pasado horas en Leonida."],
-  mal: ["Ay, amigo… no. Me duele más a mí que a ti. Bueno, no.", "Incorrecto. En mis tiempos, por menos de eso te mandaban a nadar a los cayos.", "No… La vida es así: un día lo tienes todo y al siguiente, la respuesta B.", "Fallo. Pero oye, por lo menos no ha venido la policía."],
+  mal: ["Ay, amigo… no. Me duele más a mí que a ti. Bueno, no.", "Incorrecto. En mis tiempos, por menos de eso te mandaban a nadar a los cayos.", "No… La vida es así: un día lo tienes todo y al siguiente, te quedas sin respuesta.", "Fallo. Pero oye, por lo menos no ha venido la policía."],
   seguro: ["¡Escalón seguro! Pase lo que pase, esto ya no te lo quita nadie… ni Hacienda.", "Has llegado a un escalón seguro. Ese dinero ya es tuyo."],
   plantar: ["Te plantas. Sabia decisión… o cobarde. En esta ciudad viene a ser lo mismo.", "Coges el dinero y te vas. Yo hice lo mismo una vez… y aquí me tienes."],
   millon: ["¡UN MILLÓN DE DÓLARES! ¡Eres el rey de Vice City! Bueno… hasta mañana."],
@@ -390,10 +390,10 @@ function dardos(modo){
     } else if (dardosT === 0) { mejor = Math.max(mejor, sumaT); msg += ` · Ronda: ${sumaT}`; if (sumaT === 180) { grande("¡¡180!!", "#ffd166"); aplausos(); }
       setTimeout(() => { clavados = []; sumaT = 0; dardosT = 3; marcador(); }, 1300); }
     $("#da-info").textContent = msg; marcador(); };
-  const cambia = () => { if (fin) return; pizarra[turno].push(pts[turno] === inicioT && sumaT > 0 ? "NULO" : sumaT); const deCPU = turno === "cpu"; turno = deCPU ? "yo" : "cpu"; dardosT = 3; sumaT = 0; inicioT = pts[turno]; clavados = [];
+  const cambia = () => { if (fin || !document.body.contains(cv)) return; pizarra[turno].push(pts[turno] === inicioT && sumaT > 0 ? "NULO" : sumaT); const deCPU = turno === "cpu"; turno = deCPU ? "yo" : "cpu"; dardosT = 3; sumaT = 0; inicioT = pts[turno]; clavados = [];
     if (deCPU) { frase = FRASES[Math.floor(Math.random() * FRASES.length)]; $("#da-info").textContent = "Tu turno"; } else { $("#da-info").textContent = "Lanza El Rizos…"; setTimeout(tiroCPU, 900); }
     marcador(); };
-  const tiroCPU = () => { if (fin || turno !== "cpu" || dardosT === 0 || vuelo) return;
+  const tiroCPU = () => { if (fin || turno !== "cpu" || dardosT === 0 || vuelo || !document.body.contains(cv)) return;
     const plan = salida(pts.cpu, dardosT), [tx, ty] = centroDe(plan ? plan.split(" · ")[0] : "T20");
     lanza(tx + gauss() * 21, ty + gauss() * 21, "cpu"); };
 
@@ -959,7 +959,7 @@ function golf(){
 function franco(){
   caja.dataset.j = "franco";
   caja.innerHTML = `<div class="mj-final"><b>🎯 Cargando el francotirador 3D…</b><br><span>Preparando la terraza, las plantas y a Toni, el turista.</span></div>`;
-  import("./francotirador.js?v=12071500").then(m => { if (caja.dataset.j === "franco") return m.default(caja); })
+  import("./francotirador.js?v=12071800").then(m => { if (caja.dataset.j === "franco") return m.default(caja); })
     .catch(e => { console.warn("Francotirador:", e); if (caja.dataset.j === "franco") caja.innerHTML = `<div class="mj-final"><b>😅 No se ha podido cargar el francotirador</b><br><span>Revisa tu conexión a internet y vuelve a pulsar la pestaña.</span></div>`; });
 }
 
