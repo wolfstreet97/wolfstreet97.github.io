@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta name="referrer" content="strict-origin-when-cross-origin">
@@ -1527,7 +1527,7 @@ try { if (localStorage.getItem("vista") === "pc") document.getElementById("vp").
 
 <footer>
   <div class="titulo grad" data-i18n="foot_h">Únete a la manada</div>
-  <p><span data-i18n="foot_act">Actualizado el</span> <span id="actualizado">07-12-2026</span> · WolfStreet97 · <span data-i18n="foot_legal">Canal de fans, sin relación oficial con Rockstar Games ni Take-Two. GTA y Grand Theft Auto son marcas de Take-Two Interactive.</span> · <span data-i18n="foot_ia">Algunas imágenes, vídeos y personajes de esta web están creados con inteligencia artificial y son ficticios.</span> · © 2026 WolfStreet97</p>
+  <p><span data-i18n="foot_act">Actualizado el</span> <span id="actualizado">08-12-2026</span> · WolfStreet97 · <span data-i18n="foot_legal">Canal de fans, sin relación oficial con Rockstar Games ni Take-Two. GTA y Grand Theft Auto son marcas de Take-Two Interactive.</span> · <span data-i18n="foot_ia">Algunas imágenes, vídeos y personajes de esta web están creados con inteligencia artificial y son ficticios.</span> · © 2026 WolfStreet97</p>
   <p style="margin-top:10px"><button class="btn sec" id="cambia-vista" type="button" style="padding:8px 14px;font-size:.85rem"></button></p>
   <p style="margin-top:8px;font-size:.85rem"><a href="legal/aviso-legal.html">Aviso legal</a> · <a href="legal/privacidad.html">Privacidad</a> · <a href="legal/cookies.html">Cookies</a> · <a href="#" onclick="avisoCookies(true);return false">🍪 Cambiar mis cookies</a></p>
 </footer>
@@ -1539,7 +1539,7 @@ try { if (localStorage.getItem("vista") === "pc") document.getElementById("vp").
    - NOTICIAS: solo cosas COMPROBADAS y con fuente. Los rumores, con cat:"rumor".
    - Cada texto lleva "es" y "en". Los demás idiomas usan el inglés si falta su traducción.
    ===================================================================== */
-const ACTUALIZADO = "07-12-2026";
+const ACTUALIZADO = "08-12-2026";
 let ULTIMO_VIDEO = "27TUEEoh1B8"; // código del último vídeo de YouTube (lo que va después de youtu.be/)
 let ULTIMO = {
   es:{t:'Jason y Lucía: <span class="grad">amor en el caos</span>', d:"Un amor nacido en el caos de Vice City. El nuevo vídeo de la manada, recién salido."},
@@ -1549,6 +1549,15 @@ const LANZAMIENTO = new Date(2026, 10, 19, 0, 0, 0);
 const ALFACHEF_CANAL = ""; // enlace del canal de YouTube de Alfa Chef cuando Wolf lo cree
 
 const NOTICIAS = [ // lo más nuevo primero
+  {f:"08-12", cat:"noticia", url:"https://vandal.elespanol.com/noticia/2026342013/rockstar-actualiza-gta-6-cuanto-ocupa-y-que-cambia-exactamente-en-el-nuevo-parche-930087001/", fuente:"Vandal · PlayStation LifeStyle",
+   es:{t:"Nuevo parche de GTA 6: adiós a tres misiones atascadas", d:"Rockstar ha publicado hoy la actualización 1.003.001 para PS5 y Xbox Series X|S. Arregla las misiones Fully Catered, Power Play y The Cartel Heist, que podían impedir avanzar, y mejora el autoguardado, los niveles de búsqueda, los personajes invisibles y el atasco en Joey's Mod Shop. En PS5 pesa menos de 1 GB."},
+   en:{t:"New GTA 6 patch: three stuck missions fixed", d:"Rockstar released update 1.003.001 today for PS5 and Xbox Series X|S. It fixes Fully Catered, Power Play and The Cartel Heist, which could block progress, plus autosave, wanted levels, invisible characters and getting stuck in Joey's Mod Shop. Under 1 GB on PS5."}},
+  {f:"07-12", cat:"secreto", url:"https://www.playstationlifestyle.net/2026/12/07/gta-6-alien-easter-egg-secret-bunker", fuente:"PlayStation LifeStyle · ComingSoon",
+   es:{t:"El alien del búnker secreto: mejor no dispararle", d:"Un clip viral en X enseña a los protagonistas entrando en un búnker secreto con un alien sobre una mesa. La pista empieza en un coche abandonado de Kelly County. Si le disparas, salta la evacuación, sale gas y un ovni acaba contigo. Ojo: hay otra forma de resolverlo que sale mucho mejor."},
+   en:{t:"The secret bunker alien: better not shoot it", d:"A viral clip on X shows the protagonists entering a secret bunker with an alien on a table. The trail starts at an abandoned car in Kelly County. Shoot it and the bunker evacuates, gas fills the room and a UFO takes you out. There's another way that ends much better."}},
+  {f:"07-12", cat:"rumor", url:"https://www.gtaboom.com/jason-schreier-says-gta-6-is-will-help-rockstar-release-new-content-and-more-games-faster-7441", fuente:"GTA BOOM · Jason Schreier",
+   es:{t:"¿Más contenido para GTA 6 y más rápido?", d:"El periodista Jason Schreier (Bloomberg) cuenta que en Rockstar North le dijeron que no volverán a tardar ocho años en un juego, y que quieren aprovechar las herramientas de GTA 6 para hacer «más cosas, más rápido». Cree que el online llegará probablemente el año que viene. Rockstar no ha anunciado nada."},
+   en:{t:"More GTA 6 content, faster?", d:"Bloomberg's Jason Schreier says Rockstar North told him they won't take eight years on a game again and want to use GTA 6's tools to make «more stuff, faster». He thinks online will likely come next year. Rockstar hasn't announced anything."}},
   {f:"07-12", cat:"noticia", url:"https://vgtimes.com/gaming-news/176976-geoff-keighley-releases-self-edited-hype-trailer-for-the-game-awards-2026.html", fuente:"VGTimes",
    es:{t:"GTA 6 sale en el tráiler de The Game Awards 2026", d:"Geoff Keighley ha publicado el tráiler de la gala, montado por él mismo, y GTA 6 aparece junto a otros nominados al Juego del Año. La gala es el jueves 10 de diciembre en Los Ángeles (2:00 de la madrugada del viernes en España), y GTA 6 llega con ocho nominaciones."},
    en:{t:"GTA 6 features in The Game Awards 2026 hype trailer", d:"Geoff Keighley released the show's hype trailer, which he edits himself, and GTA 6 appears alongside other Game of the Year nominees. The show is Thursday, December 10 in Los Angeles, and GTA 6 has eight nominations."}},
