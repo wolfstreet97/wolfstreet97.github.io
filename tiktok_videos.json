@@ -1,58 +1,78 @@
 {
-    "actualizado":  "02-12-2026",
-    "nota":  "Todos mis TikToks (la pestaña TikTok los enseña todos; en el resto de la web no se repiten con YouTube). Se actualiza mirando el perfil público.",
-    "excluidos":  [
-                      "7709368730509249815",
-                      "7709293267283741974"
-                  ],
-    "videos":  [
-                   {
-                       "id":  "7714609314865892630",
-                       "t":  "Pegassi Vitello · Coche secreto nº 1 en GTA 6 ☀️🌙"
-                   },
-                   {
-                       "id":  "7714409906421386518",
-                       "t":  "Esto va por vosotros 🔥🐺"
-                   },
-                   {
-                       "id":  "7714012625889217814",
-                       "t":  "Lucía Caminos 🩷 Grand Theft Auto VI 🌅🌴"
-                   },
-                   {
-                       "id":  "7713736382514040086",
-                       "t":  "Encontré el Cheetah Classic más exclusivo de GTA 6 😱🔥"
-                   },
-                   {
-                       "id":  "7712915348462341398",
-                       "t":  "Cómo activar tormentas en GTA 6 ⛈️"
-                   },
-                   {
-                       "id":  "7712842918029004054",
-                       "t":  "Lo que pasa en Vice City, se queda en Vice City"
-                   },
-                   {
-                       "id":  "7712571541149486358",
-                       "t":  "Cazafantasmas en GTA 6 👻🔫 el coche secreto"
-                   },
-                   {
-                       "id":  "7712557007949040919",
-                       "t":  "Dubsta de oro en GTA 6 ✨ coche exclusivo"
-                   },
-                   {
-                       "id":  "7712145788708637974",
-                       "t":  "Vapid Marshall, el Monstruo de la Cerveza en GTA 6 🍻🚛"
-                   },
-                   {
-                       "id":  "7711921426101521686",
-                       "t":  "Príncipe Albino Pulida: la moto más exclusiva de GTA 6 🏍️✨"
-                   },
-                   {
-                       "id":  "7711830338313538838",
-                       "t":  "Concesionario BMW en GTA 6 🚗🔥 Jason entrando a pedir un BMW sin intermitentes 😂"
-                   },
-                   {
-                       "id":  "7711799062655257878",
-                       "t":  "VAMOS AL LÍO 💪🔥"
-                   }
-               ]
+ "actualizado": "08-12-2026",
+ "nota": "Todos mis TikToks (la pestaña TikTok los enseña todos; en el resto de la web no se repiten con YouTube). Se actualiza mirando el perfil público.",
+ "excluidos": [
+  "7709368730509249815",
+  "7709293267283741974"
+ ],
+ "videos": [
+  {
+   "id": "7717058808798874902",
+   "t": "Pegassi Vitello Lipgloss 💄💋"
+  },
+  {
+   "id": "7715352247147810070",
+   "t": "¡Único! Ocelot Jugular Exangüe 🐯🐆🔥"
+  },
+  {
+   "id": "7715341952127896854",
+   "t": "¡Te reviento! 👊🏻💥"
+  },
+  {
+   "id": "7715181762137050390",
+   "t": "¡Exclusiva! Maibatsu Sánchez Realeza 🔥🏍️👑"
+  },
+  {
+   "id": "7714769720813128982",
+   "t": "GTA 6: volando voy 🦅🔥"
+  },
+  {
+   "id": "7714609314865892630",
+   "t": "Pegassi Vitello · Coche secreto nº 1 en GTA 6 ☀️🌙"
+  },
+  {
+   "id": "7714409906421386518",
+   "t": "Esto va por vosotros 🔥🐺"
+  },
+  {
+   "id": "7714012625889217814",
+   "t": "Lucía Caminos 🩷 Grand Theft Auto VI 🌅🌴"
+  },
+  {
+   "id": "7713736382514040086",
+   "t": "Encontré el Cheetah Classic más exclusivo de GTA 6 😱🔥"
+  },
+  {
+   "id": "7712915348462341398",
+   "t": "Cómo activar tormentas en GTA 6 ⛈️"
+  },
+  {
+   "id": "7712842918029004054",
+   "t": "Lo que pasa en Vice City, se queda en Vice City"
+  },
+  {
+   "id": "7712571541149486358",
+   "t": "Cazafantasmas en GTA 6 👻🔫 el coche secreto"
+  },
+  {
+   "id": "7712557007949040919",
+   "t": "Dubsta de oro en GTA 6 ✨ coche exclusivo"
+  },
+  {
+   "id": "7712145788708637974",
+   "t": "Vapid Marshall, el Monstruo de la Cerveza en GTA 6 🍻🚛"
+  },
+  {
+   "id": "7711921426101521686",
+   "t": "Príncipe Albino Pulida: la moto más exclusiva de GTA 6 🏍️✨"
+  },
+  {
+   "id": "7711830338313538838",
+   "t": "Concesionario BMW en GTA 6 🚗🔥 Jason entrando a pedir un BMW sin intermitentes 😂"
+  },
+  {
+   "id": "7711799062655257878",
+   "t": "VAMOS AL LÍO 💪🔥"
+  }
+ ]
 }
