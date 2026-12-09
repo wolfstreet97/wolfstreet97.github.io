@@ -1393,7 +1393,7 @@ try { if (localStorage.getItem("vista") === "pc") document.getElementById("vp").
   <p class="sub aparece" data-i18n="fo_sub">Las mejores fotos de GTA 6 del mes, elegidas por WolfStreet97 y mejoradas con IA en resolución, nitidez y color. Descárgalas gratis para tu fondo de pantalla.</p>
   <p class="nota" id="fo-semana"></p>
   <div class="fgrid" id="fo-grid"></div>
-  <!-- FOTO DE LA MANADA (Wolf, 10-12): los seguidores mandan su captura del modo foto y cada mes se eligen las mejores -->
+  <!-- FOTO DE LA MANADA (Wolf, 9-12): los seguidores mandan su captura del modo foto y cada mes se eligen las mejores -->
   <div class="fm-caja aparece">
     <div class="fm-icono">📸</div>
     <div>
@@ -1409,7 +1409,7 @@ try { if (localStorage.getItem("vista") === "pc") document.getElementById("vp").
   </div>
 </section>
 
-<!-- EL MURO DE LA MANADA (Wolf, 10-12): libro de visitas en forma de chat para dejar tu «huella de lobito».
+<!-- EL MURO DE LA MANADA (Wolf, 9-12): libro de visitas en forma de chat para dejar tu «huella de lobito».
      Servidor: video-motor/cf/functions/api/manada.js (nombre obligatorio, filtro de palabras y spam, bloqueo por IP). -->
 <section id="muro">
   <h2 class="titulo aparece">Deja tu <span class="grad">huella de lobito</span></h2>
@@ -1465,6 +1465,8 @@ try { if (localStorage.getItem("vista") === "pc") document.getElementById("vp").
 .mu-yo{flex:0 0 42px;width:42px;height:42px;object-fit:contain;align-self:center;filter:drop-shadow(0 0 6px rgba(255,255,255,.25))}
 .mu-av img{width:34px;height:34px;object-fit:contain}.mu-av{background:rgba(255,255,255,.07)!important;box-shadow:0 0 10px var(--c)!important;border:1px solid var(--c)}
 .mu-bur p{color:var(--c)}
+.tv-edad{position:relative;display:block;width:100%;height:100%;overflow:hidden;border-radius:inherit}.tv-edad img{width:100%;height:100%;object-fit:cover;filter:blur(14px) brightness(.55);transform:scale(1.1)}
+.tv-edad span{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#fff;font-size:1.05rem;gap:6px;text-shadow:0 2px 8px #000}.tv-edad b{font-size:1.2rem;color:#ff8ad0}
 .mu-escribe{position:relative;flex:1 1 220px;min-width:0;display:flex}.mu-escribe input{flex:1;min-width:0;padding-right:44px!important}
 .mu-emo-b{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;font-size:1.3rem;cursor:pointer;padding:2px 4px;line-height:1}
 .mu-emo{position:absolute;bottom:calc(100% + 8px);right:0;width:min(330px,88vw);background:#1a1233;border:1px solid rgba(255,140,200,.4);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.6);z-index:20;overflow:hidden}
@@ -1479,13 +1481,13 @@ try { if (localStorage.getItem("vista") === "pc") document.getElementById("vp").
 @media(max-width:700px){.fm-caja{flex-direction:column;padding:18px}.mu-lista{height:360px}#mu-nombre{flex:1 1 calc(100% - 52px)}.mu-escribe{flex:1 1 100%}}
 </style>
 <script>
-/* (Wolf, 10-12) Foto de la manada, chat «huella de lobito» y correo de contacto */
+/* (Wolf, 9-12) Foto de la manada, chat «huella de lobito» y correo de contacto */
 (() => {
   // el correo se monta aquí para que los robots de spam no lo lean del HTML
   const correo = ["wolfstreet97gtav", "gmail.com"].join("@");
   document.querySelectorAll(".email-manada").forEach(a => { a.textContent = correo; a.href = "mailto:" + correo; });
   const API = (location.hostname.endsWith("pages.dev") ? "" : "https://wolfstreet97-gta.pages.dev") + "/api/manada";
-  // (Wolf, 10-12) avatar lobito o lobita y color de letra a elegir; salen junto a tu nombre en cada mensaje
+  // (Wolf, 9-12) avatar lobito o lobita y color de letra a elegir; salen junto a tu nombre en cada mensaje
   const COLORES = {rosa:"#ff6ec7", naranja:"#ff9a3d", amarillo:"#ffe14d", verde:"#4dffa0", cian:"#4de8ff", azul:"#6c9bff", lila:"#c18bff", rojo:"#ff5a6e", blanco:"#ffffff"};
   const AV = {lobito:"img/chat_lobito.png", lobita:"img/chat_lobita.png"};
   let av = localStorage.getItem("mu_av") || "lobito", col = localStorage.getItem("mu_col") || "rosa";
@@ -1497,7 +1499,7 @@ try { if (localStorage.getItem("vista") === "pc") document.getElementById("vp").
   $p.onclick = e => { const b = e.target.closest("button"); if (!b) return; av = b.dataset.a; localStorage.setItem("mu_av", av); marca(); };
   $c.onclick = e => { const b = e.target.closest("button"); if (!b) return; col = b.dataset.c; localStorage.setItem("mu_col", col); marca(); };
   marca();
-  // emojis como en WhatsApp (Wolf, 10-12): se meten donde esté el cursor
+  // emojis como en WhatsApp (Wolf, 9-12): se meten donde esté el cursor
   const EMO = {"😀":"😀😃😄😁😆😅😂🤣😊😇🙂😉😌😍🥰😘😜🤪😎🤩🥳😏😒😔😢😭😤😡🤯😳🥺😱🤔🤫🤭🙄😴🤤🤑🤠😈👻💀🤡",
     "👍":"👍👎👏🙌🤝🙏💪✌️🤞🤟🤘👌🤙👊✊👋🫶❤️🧡💛💚💙💜🖤🤍💔💯💥💫⭐🌟✨🔥💤",
     "🐺":"🐺🦊🐶🐱🦁🐯🐊🦈🐬🦩🦜🐍🦅🌴🌊🏝️🌅🌇🌃🌙☀️🌈🌸🌺🍀",
@@ -1672,7 +1674,7 @@ try { if (localStorage.getItem("vista") === "pc") document.getElementById("vp").
 
 <footer>
   <div class="titulo grad" data-i18n="foot_h">Únete a la manada</div>
-  <p><span data-i18n="foot_act">Actualizado el</span> <span id="actualizado">10-12-2026</span> · WolfStreet97 · <span data-i18n="foot_legal">Canal de fans, sin relación oficial con Rockstar Games ni Take-Two. GTA y Grand Theft Auto son marcas de Take-Two Interactive.</span> · <span data-i18n="foot_ia">Algunas imágenes, vídeos y personajes de esta web están creados con inteligencia artificial y son ficticios.</span> · © 2026 WolfStreet97</p>
+  <p><span data-i18n="foot_act">Actualizado el</span> <span id="actualizado">09-12-2026</span> · WolfStreet97 · <span data-i18n="foot_legal">Canal de fans, sin relación oficial con Rockstar Games ni Take-Two. GTA y Grand Theft Auto son marcas de Take-Two Interactive.</span> · <span data-i18n="foot_ia">Algunas imágenes, vídeos y personajes de esta web están creados con inteligencia artificial y son ficticios.</span> · © 2026 WolfStreet97</p>
   <p style="margin-top:10px"><button class="btn sec" id="cambia-vista" type="button" style="padding:8px 14px;font-size:.85rem"></button></p>
   <p style="margin-top:8px;font-size:.85rem">✉️ Contacto y colaboraciones: <a class="email-manada" href="#contacto">el correo de la manada</a> · <a href="legal/aviso-legal.html">Aviso legal</a> · <a href="legal/privacidad.html">Privacidad</a> · <a href="legal/cookies.html">Cookies</a> · <a href="#" onclick="avisoCookies(true);return false">🍪 Cambiar mis cookies</a></p>
 </footer>
@@ -1694,9 +1696,9 @@ const LANZAMIENTO = new Date(2026, 10, 19, 0, 0, 0);
 const ALFACHEF_CANAL = ""; // enlace del canal de YouTube de Alfa Chef cuando Wolf lo cree
 
 const NOTICIAS = [ // lo más nuevo primero
-  {f:"10-12", cat:"rumor", url:"https://beebom.com/gta-6-pc-hopes-rise-rockstar-north-steam-backend-update/", fuente:"Beebom",
-   es:{t:"Esta noche, The Game Awards: ¿sorpresa para PC?", d:"GTA 6 llega a la gala de The Game Awards del 10 de diciembre como el juego con más nominaciones. Un cambio sin explicar en la página de Steam de Rockstar North ha disparado los rumores de un anuncio para PC, aunque puede no tener nada que ver. Rockstar no ha confirmado nada."},
-   en:{t:"The Game Awards tonight: a PC surprise?", d:"GTA 6 heads into The Game Awards on December 10 as the most-nominated game. An unexplained change on Rockstar North's Steam page has sparked rumours of a PC announcement, though it may be unrelated. Rockstar hasn't confirmed anything."}},
+  {f:"09-12", cat:"rumor", url:"https://beebom.com/gta-6-pc-hopes-rise-rockstar-north-steam-backend-update/", fuente:"Beebom",
+   es:{t:"Mañana, The Game Awards: ¿sorpresa para PC?", d:"GTA 6 llega a la gala de The Game Awards del 10 de diciembre como el juego con más nominaciones. Un cambio sin explicar en la página de Steam de Rockstar North ha disparado los rumores de un anuncio para PC, aunque puede no tener nada que ver. Rockstar no ha confirmado nada."},
+   en:{t:"The Game Awards tomorrow: a PC surprise?", d:"GTA 6 heads into The Game Awards on December 10 as the most-nominated game. An unexplained change on Rockstar North's Steam page has sparked rumours of a PC announcement, though it may be unrelated. Rockstar hasn't confirmed anything."}},
   {f:"09-12", cat:"noticia", url:"https://vandal.elespanol.com/noticia/2026335011/gta-6-esta-preparado-para-el-futuro-rockstar-podra-expandir-el-mapa-si-lo-necesita/", fuente:"Vandal",
    es:{t:"El mapa de Leonida puede crecer", d:"Stephen Donkin, vicepresidente de diseño de Rockstar, ha explicado que el mapa de GTA 6 está preparado para ampliarse en el futuro. No significa que haya una expansión anunciada: solo que se puede hacer."},
    en:{t:"Leonida's map can grow", d:"Rockstar design VP Stephen Donkin explained that GTA 6's map is built so it can be expanded in the future. No expansion has been announced: it's just possible."}},
@@ -2795,7 +2797,7 @@ function pinta(){
       <div class="vi"><b>${esc(String(v.t).replace(/#\S+/g,"").trim())}</b><small>🎵 TikTok${v.f ? " · 📅 "+fF(v.f) : ""}</small></div></a>` : `
     <a class="vcard aparece visible" href="https://youtu.be/${esc(v.id)}" target="_blank" rel="noopener">
       <img loading="lazy" src="${miniYT(esc(v.id))}" onerror="subeMini(this)" onload="if(this.naturalWidth<=120)subeMini(this)" alt="${esc(v.t)}">
-      <div class="vi"><b>${esc(String(v.t).replace(/#\S+/g,"").trim())}</b><small>▶ YouTube · ${v.tipo === "Short" ? T("short") : T("video")}${v.f ? " · 📅 "+fF(v.f) : ""}${v.v ? " · 👁 "+cifra(v.v) : ""}</small></div></a>`;
+      <div class="vi"><b>${esc(String(v.t).replace(/#\S+/g,"").trim())}</b><small>▶ YouTube · ${v.tipo === "Short" ? T("short") : T("video")}${v.edad ? " · 🔞 +18" : ""}${v.f ? " · 📅 "+fF(v.f) : ""}${v.v ? " · 👁 "+cifra(v.v) : ""}</small></div></a>`;
   // cada red en su bloque (sección unificada «Lo último de la manada»)
   document.getElementById("vgrid").innerHTML = ultimos.filter(v => v.red === "yt" && v.tipo !== "Short").map(tarjUlt).join("");
   document.getElementById("ysgrid").innerHTML = ultimos.filter(v => v.red === "yt" && v.tipo === "Short").map(tarjUlt).join("");
@@ -3152,11 +3154,11 @@ fetch("mis_redes.json", {cache: "no-cache"}).then(r => r.ok ? r.json() : null).t
   MIS_REDES = j;
   if (j.youtube && j.youtube.length) {
     VIDEOS.splice(0, VIDEOS.length, ...j.youtube);
-    // (Wolf, 10-12) aquí va SIEMPRE lo último que se ha publicado en YouTube, sea vídeo largo o short (el más nuevo por fecha)
+    // (Wolf, 9-12) aquí va SIEMPRE lo último que se ha publicado en YouTube, sea vídeo largo o short (el más nuevo por fecha)
     const ult = [...j.youtube].sort((a, b) => String(b.f || "").localeCompare(String(a.f || "")))[0];
     if (ult && ult.id !== ULTIMO_VIDEO) {
       ULTIMO_VIDEO = ult.id;
-      const t = esc(ult.t.replace(/\s*#\S+/g, "").trim()), corto = ult.tipo === "Short";
+      const t = esc(ult.t.replace(/\s*#\S+/g, "").trim()), corto = ult.tipo === "Short"; window.ULTIMO_EDAD = !!ult.edad;
       ULTIMO = {es:{t, d: corto ? "Lo último que he subido a mi canal: un short recién salido del horno." : "El último vídeo de la manada, recién salido de mi canal."},
                 en:{t, d: corto ? "The newest upload on my channel: a fresh short." : "The pack's newest video, fresh from my channel."}};
       document.getElementById("ver-ultimo").href = "https://youtu.be/" + ULTIMO_VIDEO;
@@ -3172,7 +3174,10 @@ document.getElementById("ver-ultimo").href = "https://youtu.be/" + ULTIMO_VIDEO;
 // Directo de Twitch: solo funciona cuando la web está subida a internet. Todo con el permiso de cookies.
 const tv = document.getElementById("tv");
 function pintaTV(){
-  document.getElementById("tv-ultimo").innerHTML = ifr(`https://www.youtube-nocookie.com/embed/${ULTIMO_VIDEO}`, "WolfStreet97");
+  // (9-12) si YouTube lo ha marcado +18 no deja verlo dentro de otra web: se enseña la portada con aviso y se abre en YouTube
+  document.getElementById("tv-ultimo").innerHTML = window.ULTIMO_EDAD
+    ? `<a class="tv-edad" href="https://youtu.be/${ULTIMO_VIDEO}" target="_blank" rel="noopener"><img src="https://i.ytimg.com/vi/${ULTIMO_VIDEO}/hqdefault.jpg" alt="Último vídeo de WolfStreet97"><span>🔞 Vídeo para mayores de 18 años<br><b>▶ Verlo en YouTube</b></span></a>`
+    : ifr(`https://www.youtube-nocookie.com/embed/${ULTIMO_VIDEO}`, "WolfStreet97");
   if (location.protocol.startsWith("http") && location.hostname) {
     tv.innerHTML = ifr(`https://player.twitch.tv/?channel=wolf_street_97&parent=${location.hostname}&muted=true`, "el directo de Twitch");
   } else {
