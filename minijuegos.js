@@ -399,22 +399,26 @@ function dardos(modo){
 
   // ---- la mira: la mueves tú, con el pulso de una persona de verdad
   const vaiven = () => [0, 0];        // (25-11, Wolf) la mira va exactamente donde la pones tú
-  const fuerza = now => { const p = ((now - tPulsa) / 1000) % 2; return p < 1 ? p : 2 - p; };
+  // (Wolf, 9-12: «un poquito más difícil, que no resulte tan fácil acertar la diana») la barra va más rápida, la zona verde es más estrecha
+  // y el pulso tiembla un poco al lanzar. La mira sigue SIN moverse sola (norma del 25-11).
+  const VEL_FUERZA = 1.55;
+  const fuerza = now => { const p = ((now - tPulsa) / 1000 * VEL_FUERZA) % 2; return p < 1 ? p : 2 - p; };
   const mira = now => { const [sx, sy] = vaiven(now), x = ax + sx, y = ay + sy;
     cx.save(); cx.shadowColor = "#18c8ff"; cx.shadowBlur = 10; cx.strokeStyle = "rgba(255,255,255,.95)"; cx.lineWidth = 1.6; cx.beginPath(); cx.arc(x, y, 18, 0, 7);
     for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { cx.moveTo(x + dx * 8, y + dy * 8); cx.lineTo(x + dx * 28, y + dy * 28); } cx.stroke();
     cx.fillStyle = "#ff2e4d"; cx.beginPath(); cx.arc(x, y, 2.6, 0, 7); cx.fill(); cx.restore();
     if (pulsado) { const p = fuerza(now), h = (now - tPulsa) / 1000, bx = x - 60, by = y + 36;
       cx.fillStyle = "rgba(0,0,0,.72)"; cx.fillRect(bx - 3, by - 3, 126, 18);
-      const g = cx.createLinearGradient(bx, 0, bx + 120, 0); g.addColorStop(0, "#3da0ff"); g.addColorStop(.44, "#3da0ff"); g.addColorStop(.44, "#2ee68a"); g.addColorStop(.60, "#2ee68a"); g.addColorStop(.60, "#ff5a5a"); g.addColorStop(1, "#ff5a5a");
+      const g = cx.createLinearGradient(bx, 0, bx + 120, 0); g.addColorStop(0, "#3da0ff"); g.addColorStop(.46, "#3da0ff"); g.addColorStop(.46, "#2ee68a"); g.addColorStop(.58, "#2ee68a"); g.addColorStop(.58, "#ff5a5a"); g.addColorStop(1, "#ff5a5a");
       void h; cx.fillStyle = g; cx.globalAlpha = .3; cx.fillRect(bx, by, 120, 12); cx.globalAlpha = 1; cx.fillRect(bx, by, 120 * p, 12); cx.fillStyle = "#fff"; cx.fillRect(bx + 120 * p - 1.5, by - 4, 3, 20);
       cx.font = "16px 'Bebas Neue', Impact, sans-serif"; cx.textAlign = "center"; cx.fillStyle = "#cfe9ff"; cx.fillText("SUELTA EN LA ZONA VERDE", x, by + 34); } };
   const pos = e => { const b = cv.getBoundingClientRect(); ax = (e.clientX - b.left) * S / b.width; ay = (e.clientY - b.top) * S / b.height - (e.pointerType === "touch" ? 90 : 0); };
   cv.onpointermove = pos;
   cv.onpointerdown = e => { pos(e); if (!miTurno()) return; audioCtx(); try { cv.setPointerCapture(e.pointerId); } catch(er){} pulsado = true; tPulsa = performance.now() - 250; };
   cv.onpointerup = e => { if (!pulsado) return; pulsado = false; if (!miTurno()) return; const now = performance.now(), p = fuerza(now), [sx, sy] = vaiven(now);
-    const dd = .52 - p, err = Math.sign(dd) * Math.max(0, Math.abs(dd) - .08) * 220;
-    lanza(ax + sx + gauss() * 2.5, ay + sy + err + gauss() * 2.5, "yo"); };
+    const dd = .52 - p, fuera = Math.max(0, Math.abs(dd) - .06), err = Math.sign(dd) * fuera * 300;
+    const pulso = 7 + fuera * 60;   // pulso de la mano: siempre un poco, y más si sueltas fuera de la zona verde
+    lanza(ax + sx + gauss() * pulso, ay + sy + err + gauss() * pulso, "yo"); };
   cv.onpointercancel = () => pulsado = false;
 
   const bucle = now => { if (!document.body.contains(cv)) return; cx.drawImage(fondo, 0, 0);
