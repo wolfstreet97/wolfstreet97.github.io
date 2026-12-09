@@ -1476,14 +1476,14 @@ try { if (localStorage.getItem("vista") === "pc") document.getElementById("vp").
   const nom = document.getElementById("mu-nombre"); nom.value = localStorage.getItem("mu_nombre") || "";
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const hace = f => { const s = (Date.now() - new Date(f)) / 1000; if (s < 60) return "ahora"; if (s < 3600) return `hace ${Math.floor(s/60)} min`; if (s < 86400) return `hace ${Math.floor(s/3600)} h`; return new Date(f).toLocaleDateString("es-ES", {day:"numeric", month:"short"}); };
-  let vistos = "";
+  let vistos = null;
   const pinta = ms => { const clave = ms.map(m => m.id).join(); if (clave === vistos) return; vistos = clave;
     document.getElementById("mu-cuantos").textContent = ms.length ? `${ms.length} huellas de lobito` : "sé el primero en dejar huella";
     if (!ms.length) { lista.innerHTML = `<p class="mu-vacio">🐾 Aún no hay huellas. ¡Estrena el chat de la manada!</p>`; return; }
     lista.innerHTML = ms.slice().reverse().map(m => { const [e, c] = PLACAS[m.p] || PLACAS.lobo;
       return `<div class="mu-msg" style="--c:${c}"><div class="mu-av">${e}</div><div class="mu-bur"><b>${esc(m.n)}</b><small>${hace(m.f)}</small><p>${esc(m.m)}</p><span class="mu-huella">🐾</span></div></div>`; }).join("");
     lista.scrollTop = lista.scrollHeight; };
-  const carga = () => fetch(API, {cache: "no-store"}).then(r => r.json()).then(j => pinta(j.mensajes || [])).catch(() => { if (!vistos) lista.innerHTML = `<p class="mu-vacio">El chat no responde ahora mismo. Prueba en un rato.</p>`; });
+  const carga = () => fetch(API, {cache: "no-store"}).then(r => r.json()).then(j => pinta(j.mensajes || [])).catch(() => { if (vistos === null) lista.innerHTML = `<p class="mu-vacio">El chat no responde ahora mismo. Prueba en un rato.</p>`; });
   let timer = null; const vivo = () => { clearInterval(timer); timer = setInterval(() => { if (!document.hidden) carga(); }, 20000); };
   carga(); vivo();   // carga al abrir y se refresca cada 20 s mientras la pestaña está a la vista
   document.addEventListener("visibilitychange", () => { if (!document.hidden) carga(); });
@@ -1493,7 +1493,7 @@ try { if (localStorage.getItem("vista") === "pc") document.getElementById("vp").
     if (n.length < 2) return di(MOTIVOS.nombre, "mal"); if (m.length < 3) return di(MOTIVOS.mensaje, "mal");
     const btn = document.getElementById("mu-enviar"); btn.disabled = true; di("Dejando tu huella…");
     try { const r = await fetch(API, {method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify({nombre: n, msg: m, placa})}); const j = await r.json();
-      if (j.ok) { localStorage.setItem("mu_nombre", n); document.getElementById("mu-msg").value = ""; di("🐾 ¡Huella dejada! Gracias por pasarte por la manada.", "bien"); vistos = ""; carga(); }
+      if (j.ok) { localStorage.setItem("mu_nombre", n); document.getElementById("mu-msg").value = ""; di("🐾 ¡Huella dejada! Gracias por pasarte por la manada.", "bien"); vistos = null; carga(); }
       else di(MOTIVOS[j.motivo] || MOTIVOS.datos, "mal"); }
     catch (er) { di("El chat no responde ahora mismo. Prueba en un rato.", "mal"); }
     btn.disabled = false; };
