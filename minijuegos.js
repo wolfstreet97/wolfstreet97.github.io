@@ -959,7 +959,7 @@ function golf(){
 function franco(){
   caja.dataset.j = "franco";
   caja.innerHTML = `<div class="mj-final"><b>🎯 Cargando el francotirador 3D…</b><br><span>Preparando el puerto y a Trevor, el turista.</span></div>`;
-  import("./francotirador.js?v=12091900").then(m => { if (caja.dataset.j === "franco") return m.default(caja); })
+  import("./francotirador.js?v=12092200").then(m => { if (caja.dataset.j === "franco") return m.default(caja); })
     .catch(e => { console.warn("Francotirador:", e); if (caja.dataset.j === "franco") caja.innerHTML = `<div class="mj-final"><b>😅 No se ha podido cargar el francotirador</b><br><span>Revisa tu conexión a internet y vuelve a pulsar la pestaña.</span></div>`; });
 }
 

@@ -3357,7 +3357,7 @@ function faseLunar(f = new Date()){
 })();
 </script>
 <script src="preguntas.js?v=12021200" defer></script>
-<script src="minijuegos.js?v=12072100" defer></script>
+<script src="minijuegos.js?v=12092200" defer></script>
 <script src="club_datos.js?v=12032200" defer></script>
 <script src="club.js?v=12032200" defer></script>
 <script>
@@ -3423,6 +3423,23 @@ function faseLunar(f = new Date()){
   new MutationObserver(() => document.querySelectorAll(".ia-sello").forEach(s => s.textContent = TXT[(document.documentElement.lang || "es").slice(0, 2)] || TXT.es))
     .observe(document.documentElement, {attributes: true, attributeFilter: ["lang"]});
   repasa();
+})();
+</script>
+<script>
+/* (Wolf, 9-12: «al darle a Minijuegos te deja en Fotografías») Las fotos y vídeos de encima terminan de cargar después del salto
+   y empujan la sección. Tras pulsar un enlace del menú (o abrir la web con #sección), se vuelve a colocar la sección arriba
+   mientras la página se asienta; si la persona hace scroll, se deja de corregir. */
+(() => {
+  let fin = 0;
+  const fija = id => { const el = document.getElementById(id); if (!el) return; fin = performance.now() + 3500; let ultimo = null;
+    const paso = () => { if (performance.now() > fin) return; const top = el.getBoundingClientRect().top;
+      if (ultimo !== null && Math.abs(top - ultimo) > 2) el.scrollIntoView({block: "start", behavior: "instant"});
+      ultimo = el.getBoundingClientRect().top; setTimeout(paso, 250); };
+    setTimeout(paso, 350); };
+  const corta = () => { fin = 0; };
+  ["wheel", "touchstart", "keydown"].forEach(ev => addEventListener(ev, corta, {passive: true}));
+  document.addEventListener("click", e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; const id = a.getAttribute("href").slice(1); if (id && document.getElementById(id)) setTimeout(() => fija(id), 0); });
+  if (location.hash.length > 1) addEventListener("load", () => fija(decodeURIComponent(location.hash.slice(1))));
 })();
 </script>
 </body>

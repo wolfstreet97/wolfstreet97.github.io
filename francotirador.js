@@ -367,7 +367,7 @@ export default function francotirador(caja) {
   /* ---------- portada (todavía no se ha descargado nada pesado) ---------- */
   capa.innerHTML = `<h3>Franco<em>tirador</em></h3><p class="fr-corto">Pilla a Trevor, el turista, en el puerto al atardecer. 5 rondas, cada vez más difíciles.</p>
     <p class="fr-largo">Atardecer en el puerto deportivo. Trevor, el turista más chulo de la costa, se esconde entre contenedores, palés, barcas y bidones… y cuando fallas se burla de ti. Apunta con la mira, aguanta la respiración, vigila el viento y píllale con tu munición de pintura antes de que acabe el tiempo.</p>
-    <p class="fr-teclas">${tactil ? '📱 Arrastra para apuntar · 🔭 mira · 🫁 aire · 🔄 recargar · 🎯 disparar' : '🖱️ Ratón para apuntar · clic derecho o rueda = mira · clic = disparar · R = recargar · Mayús = aire · Esc = salir'}</p>
+    <p class="fr-teclas">${tactil ? '📱 Arrastra para apuntar · 🔭 mira · 🫁 aire · 🔄 recargar · 🎯 disparar' : '🖱️ Ratón para apuntar (con la mira, lleva el ratón al borde para girar) · flechas o WASD = girar · clic derecho o rueda = mira · clic = disparar · R = recargar · Mayús = aire · Esc = salir'}</p>
     <div><button class="btn pri" id="fr-empezar">🎯 Empezar</button></div><p class="fr-teclas">🏆 Tu récord: ${record()} puntos · El 3D se descarga al pulsar «Empezar» (unos 3 MB).</p>`;
   $('#fr-empezar').onclick = () => { if (empezado) return; empezado = true; SON.ctx(); desbloqueaVoz(); ajustaMovil(true); juego().catch(e => { console.warn('Francotirador:', e); if (!cerrado) error('Algo ha fallado al preparar el juego. Puedes reintentarlo o salir.'); }); };
   $('#fr-cal').onclick = () => { if (!motor) { $('#fr-cal').textContent = '⚙️ Pulsa Empezar'; return; } motor.cambiaCalidad(); };
@@ -821,7 +821,7 @@ export default function francotirador(caja) {
     let fallosSeg = 0, sinDisparar = 0, nivel = 0, puntos = 0, carg = 0, reserva = 0, tiempo = 0, viento = 0, fase = 'carga', faseT = 0, reloj = 0, avisoFin = 0, aciertos = [];
     let enMira = 0, quiereMira = false, zoom = 6, zoomObj = 6, aliento = 1, aguanta = false, aguantaT = 0, jadeo = 0, retro = 0, cerrojoT = 0, recargaT = 0, bala = null, golpe = 0, ultimaGaviota = 0, ultimaBocina = 0;
     let yaw = 0, pitch = 0, yawObj = 0, pitchObj = 0;
-    const YAWMAX = .55, PMIN = -.3, PMAX = .15;
+    const YAWMAX = .78, PMIN = -.42, PMAX = .22;   // (Wolf, 9-12) margen de sobra para llegar a todos los rincones
     const P = () => NIV[nivel];
     const datos = () => { pon('#fr-d-r', `${nivel + 1}/5`); pon('#fr-d-t', fase === 'juego' ? Math.ceil(tiempo) : '--'); pon('#fr-d-p', puntos); pon('#fr-d-b', `${carg}/${reserva}`);
       pon('#fr-d-v', viento ? `${viento > 0 ? '→' : '←'} ${Math.abs(viento)}` : '0'); pon('#fr-d-m', record());
@@ -853,7 +853,7 @@ export default function francotirador(caja) {
     const ESFERAS = [['Head', .17, 'cabeza'], ['Neck', .12, 'cuerpo'], ['Spine2', .27, 'cuerpo'], ['Spine', .25, 'cuerpo'], ['Pelvis', .24, 'cuerpo'],
       ['L_Thigh', .14, 'cuerpo'], ['R_Thigh', .14, 'cuerpo'], ['L_Calf', .12, 'cuerpo'], ['R_Calf', .12, 'cuerpo'], ['L_UpperArm', .1, 'cuerpo'], ['R_UpperArm', .1, 'cuerpo']].map(([n, r, z]) => [H(n), r, z]).filter(e => e[0]);
     const recarga = () => { if (fase !== 'juego' && fase !== 'cuenta') return; if (recargaT > 0 || carg >= CARGADOR || reserva <= 0) { if (reserva <= 0 && carg === 0) aviso('SIN BALAS', 1); return; }
-      recargaT = 1.7; quiereMira = false; if (fase === 'juego' && T.modo !== 'pillado' && Math.random() < .7) setTimeout(() => { if (!cerrado && fase === 'juego') dice(elige(FRASES.recarga), 2.2, Math.random() < .5); }, 350); };
+      recargaT = 1.7; if (fase === 'juego' && T.modo !== 'pillado' && Math.random() < .7) setTimeout(() => { if (!cerrado && fase === 'juego') dice(elige(FRASES.recarga), 2.2, Math.random() < .5); }, 350); };
     const disparar = () => {
       if (fase !== 'juego' || cerrojoT > 0 || recargaT > 0 || bala) return;
       if (carg <= 0) { SON.vacio(); if (reserva > 0) recarga(); else aviso('SIN BALAS', 1); return; }
@@ -900,7 +900,7 @@ export default function francotirador(caja) {
       ESTR.forEach(s => s.visible = true); finRonda(true, {cabeza: deCabeza}); };
 
     /* ---------- controles: ratón normal (sin capturarlo), teclado y táctil ---------- */
-    let ratonU = .5, ratonV = .5;
+    let ratonU = .5, ratonV = .5, ratonDentro = false; const teclas = {};   // (Wolf, 9-12) con la mira, al acercar el ratón al borde la vista sigue girando; flechas y WASD también giran
     const enJuego = () => fase === 'juego' || fase === 'cuenta' || fase === 'pausa';
     const limita = () => { yawObj = Math.max(-YAWMAX, Math.min(YAWMAX, yawObj)); pitchObj = Math.max(PMIN, Math.min(PMAX, pitchObj)); };
     const absoluto = () => { yawObj = (.5 - ratonU) * 2 * YAWMAX; pitchObj = PMAX - ratonV * (PMAX - PMIN); limita(); };
@@ -909,7 +909,8 @@ export default function francotirador(caja) {
       const r = campo.getBoundingClientRect(), u = (e.clientX - r.left) / r.width, v = (e.clientY - r.top) / r.height;
       if (enJuego()) { if (quiereMira) { const k = (camara.fov / FOV) * 1.3; yawObj -= (u - ratonU) * 2 * YAWMAX * k; pitchObj -= (v - ratonV) * (PMAX - PMIN) * k; limita(); }
         else { ratonU = u; ratonV = v; absoluto(); } }
-      ratonU = u; ratonV = v; });
+      ratonU = u; ratonV = v; ratonDentro = true; });
+    escucha(campo, 'mouseleave', () => { ratonDentro = false; });
     escucha(campo, 'contextmenu', e => e.preventDefault());
     escucha(campo, 'mousedown', e => { if (e.target.closest('button') || !enJuego()) return; SON.ctx(); e.preventDefault();
       if (e.button === 2) ponMira(!quiereMira); else if (e.button === 0) disparar(); });
@@ -919,6 +920,8 @@ export default function francotirador(caja) {
     const onKey = (e, abajo) => { if (!document.body.contains(cv)) return cerrar(); if (!enJuego()) return;
       if (e.key === 'Shift') { if (abajo && !aguanta && enMira > .5 && jadeo <= 0 && aliento > .1) { aguanta = true; aguantaT = 0; SON.aire(true); } if (!abajo && aguanta) { aguanta = false; SON.aire(false); } }
       if (abajo && (e.key === 'r' || e.key === 'R')) recarga();
+      const dir = {ArrowLeft: 'i', a: 'i', A: 'i', ArrowRight: 'd', d: 'd', D: 'd', ArrowUp: 's', w: 's', W: 's', ArrowDown: 'b', s: 'b', S: 'b'}[e.key];
+      if (dir) { teclas[dir] = abajo; if (e.key.startsWith('Arrow')) e.preventDefault(); }
       if (e.code === 'Space' && campo.matches(':hover')) { e.preventDefault(); if (abajo && !e.repeat) disparar(); } };
     escucha(window, 'keydown', e => onKey(e, true)); escucha(window, 'keyup', e => onKey(e, false));
     let toque = null;
@@ -1034,7 +1037,7 @@ export default function francotirador(caja) {
       if (POLVO.visible) { POLVO.position.x = ((POLVO.position.x + (viento * .35 + .15) * dt + 3) % 6) - 3; POLVO.position.y = Math.sin(reloj * .3) * .25; }   // el polvo flota con el viento
       BRUMA.material.opacity = .42 + Math.sin(reloj * 2.3) * .05 + Math.sin(reloj * 5.1) * .03;   // la bruma tiembla
       // mira, zoom suave, aliento y balanceo natural por la respiración
-      const ocupado = (cerrojoT > 0 && cerrojoT < .95) || recargaT > 0;
+      const ocupado = recargaT > 0;   // (Wolf, 9-12) al disparar la mira y el zoom se quedan puestos; solo se baja para recargar
       const objMira = quiereMira && !ocupado && enJuego() ? 1 : 0; enMira += (objMira - enMira) * Math.min(1, dt * 10); if (Math.abs(enMira - objMira) < .01) enMira = objMira;
       zoom += (zoomObj - zoom) * Math.min(1, dt * 7);
       if (aguanta) { aguantaT += dt; aliento -= dt / 4.5; if (aliento <= 0 || enMira < .5) { aliento = Math.max(0, aliento); if (aliento <= 0) { jadeo = 2.6; SON.aire(false); } aguanta = false; const b = $('#fr-t-aire'); b && b.classList.remove('on'); } }
@@ -1047,6 +1050,10 @@ export default function francotirador(caja) {
       const sp = amp * (ritmo * .7 + Math.sin(reloj * 1.4 + .5) * .3 + latido) ;
       retro = Math.max(0, retro - dt * 3.2); const kick = Math.sin(Math.min(1, retro) * Math.PI) * .055 * (retro > .5 ? 1 : retro * 2);   // retroceso fuerte
       const tiembla = golpe > 0 ? golpe * golpe * 1.6 : 0, shx = (Math.random() - .5) * tiembla, shy = (Math.random() - .5) * tiembla;   // la cámara se sacude un poco
+      { const f = camara.fov / FOV, borde = .14, ent = x => x < borde ? (x - borde) / borde : x > 1 - borde ? (x - (1 - borde)) / borde : 0;   // giro continuo en el borde y con teclas
+        let gx = (teclas.d ? 1 : 0) - (teclas.i ? 1 : 0), gy = (teclas.b ? 1 : 0) - (teclas.s ? 1 : 0);
+        if (quiereMira && ratonDentro && !tactil && enJuego()) { gx += ent(ratonU); gy += ent(ratonV); }
+        if (gx || gy) { yawObj -= Math.max(-1, Math.min(1, gx)) * 1.15 * f * dt; pitchObj -= Math.max(-1, Math.min(1, gy)) * .8 * f * dt; limita(); } }
       const suav = Math.min(1, dt * (quiereMira ? 18 : 12)); yaw += (yawObj - yaw) * suav; pitch += (pitchObj - pitch) * suav;
       camara.rotation.y = yaw + sy + shx; camara.rotation.x = BASE_PITCH + pitch + sp + kick + shy; camara.rotation.z = Math.sin(retro * 9) * .012 * retro;
       golpe = Math.max(0, golpe - dt);
