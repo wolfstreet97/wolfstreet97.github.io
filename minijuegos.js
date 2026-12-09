@@ -954,12 +954,12 @@ function golf(){
   carga(0); eligePJ(); cancelAnimationFrame(anima); requestAnimationFrame(bucle);
 }
 
-/* ---------- 🎯 FRANCOTIRADOR 3D «Pilla al turista» (7-12-2026, Wolf) ----------
+/* ---------- 🎯 FRANCOTIRADOR 3D «Pilla a Trevor» (7-12-2026, Wolf; v2 el 9-12) ----------
    El juego está en francotirador.js (Three.js + modelos 3D en img/minijuegos/franco/) y solo se descarga al pulsar la pestaña. */
 function franco(){
   caja.dataset.j = "franco";
-  caja.innerHTML = `<div class="mj-final"><b>🎯 Cargando el francotirador 3D…</b><br><span>Preparando la terraza, las plantas y a Toni, el turista.</span></div>`;
-  import("./francotirador.js?v=12071800").then(m => { if (caja.dataset.j === "franco") return m.default(caja); })
+  caja.innerHTML = `<div class="mj-final"><b>🎯 Cargando el francotirador 3D…</b><br><span>Preparando el puerto y a Trevor, el turista.</span></div>`;
+  import("./francotirador.js?v=12091900").then(m => { if (caja.dataset.j === "franco") return m.default(caja); })
     .catch(e => { console.warn("Francotirador:", e); if (caja.dataset.j === "franco") caja.innerHTML = `<div class="mj-final"><b>😅 No se ha podido cargar el francotirador</b><br><span>Revisa tu conexión a internet y vuelve a pulsar la pestaña.</span></div>`; });
 }
 
