@@ -1485,7 +1485,8 @@ try { if (localStorage.getItem("vista") === "pc") document.getElementById("vp").
     lista.scrollTop = lista.scrollHeight; };
   const carga = () => fetch(API, {cache: "no-store"}).then(r => r.json()).then(j => pinta(j.mensajes || [])).catch(() => { if (!vistos) lista.innerHTML = `<p class="mu-vacio">El chat no responde ahora mismo. Prueba en un rato.</p>`; });
   let timer = null; const vivo = () => { clearInterval(timer); timer = setInterval(() => { if (!document.hidden) carga(); }, 20000); };
-  new IntersectionObserver(es => { if (es[0].isIntersecting) { carga(); vivo(); } else clearInterval(timer); }).observe(lista);
+  carga(); vivo();   // carga al abrir y se refresca cada 20 s mientras la pestaña está a la vista
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) carga(); });
   const di = (t, cls) => { aviso.textContent = t; aviso.className = "mu-aviso " + (cls || ""); };
   const MOTIVOS = {nombre:"Pon tu nombre o apodo (mínimo 2 letras).", mensaje:"Escribe algo en tu huella.", espera:"¡Frena, lobito! Espera un minuto entre huella y huella.", bloqueado:"Ese mensaje no cumple las normas de buen rollo de la manada y tu acceso al chat ha quedado bloqueado.", datos:"No se ha podido enviar. Prueba otra vez."};
   document.getElementById("mu-form").onsubmit = async e => { e.preventDefault(); const n = nom.value.trim(), m = document.getElementById("mu-msg").value.trim();
