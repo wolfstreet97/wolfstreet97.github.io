@@ -1106,13 +1106,13 @@ try { if (localStorage.getItem("vista") === "pc") document.getElementById("vp").
     <li><a href="#tienda" data-i18n="nav_ti">Tienda</a></li>
     <li><details class="nav-mas"><summary>Más ▾</summary><div class="lista-mas">
       <a href="#noticias" class="ir-reyes" data-i18n="nav_cre">Creadores</a><a href="#videos" data-i18n="nav_clips">Clips</a>
-      <a href="#vidareal" data-i18n="nav_vr">Vida real</a><a href="#minijuegos">🎮 Minijuegos</a><a href="#fotos" data-i18n="nav_fo">Fotos</a><a href="#radio" data-i18n="nav_radio">Radio</a>
+      <a href="#vidareal" data-i18n="nav_vr">Vida real</a><a href="#minijuegos">🎮 Minijuegos</a><a href="#muro">🐾 Huella de lobito</a><a href="#fotos" data-i18n="nav_fo">Fotos</a><a href="#radio" data-i18n="nav_radio">Radio</a>
       <a href="#vidente">Vidente</a><a href="#club">🔞 Vanilla Wolf</a></div></details></li>
   </ul>
   <details class="nav-movil"><summary aria-label="Menú">☰</summary><div class="lista-mas">
     <a href="#noticias">GTA 6 al día</a><a href="#mapa">Mapa</a><a href="#coches">📍 Coches secretos</a><a href="#verificador">¿Fake?</a>
     <a href="#cocina">Alfa Chef</a><a href="#tienda">Tienda</a><a href="#noticias" class="ir-reyes">Creadores</a><a href="#videos">Clips</a>
-    <a href="#vidareal">Vida real</a><a href="#minijuegos">Minijuegos</a><a href="#fotos">Fotos</a><a href="#radio">Radio</a><a href="#vidente">Vidente</a><a href="#club">🔞 Vanilla Wolf</a></div></details>
+    <a href="#vidareal">Vida real</a><a href="#minijuegos">Minijuegos</a><a href="#muro">Huella de lobito</a><a href="#fotos">Fotos</a><a href="#radio">Radio</a><a href="#vidente">Vidente</a><a href="#club">🔞 Vanilla Wolf</a></div></details>
   <div class="derecha">
   <details class="menu-redes" id="menu-redes">
     <summary data-i18n="redes_btn">📲 Mis redes ▾</summary>
@@ -1393,7 +1393,111 @@ try { if (localStorage.getItem("vista") === "pc") document.getElementById("vp").
   <p class="sub aparece" data-i18n="fo_sub">Las mejores fotos de GTA 6 del mes, elegidas por WolfStreet97 y mejoradas con IA en resolución, nitidez y color. Descárgalas gratis para tu fondo de pantalla.</p>
   <p class="nota" id="fo-semana"></p>
   <div class="fgrid" id="fo-grid"></div>
+  <!-- FOTO DE LA MANADA (Wolf, 10-12): los seguidores mandan su captura del modo foto y cada mes se eligen las mejores -->
+  <div class="fm-caja aparece">
+    <div class="fm-icono">📸</div>
+    <div>
+      <h3>Foto de la manada</h3>
+      <p>¿Tienes una captura del <b>modo foto de GTA 6</b> que es una pasada? Mándanosla. Cada mes elegimos las mejores de la manada y salen aquí, con tu nombre.</p>
+      <ol class="fm-pasos">
+        <li>Haz tu foto en el modo foto (sin el mapa ni los avisos en pantalla).</li>
+        <li>Mándala por correo a <a class="email-manada" href="#contacto">el correo de la manada</a> con el asunto <b>«Foto de la manada»</b> y tu nombre o apodo, o súbela al <a href="https://discord.gg/DdgD5ctwq" target="_blank" rel="noopener">Discord</a>.</li>
+        <li>Cada fin de mes votamos y las mejores salen en «Fotografías del mes».</li>
+      </ol>
+      <p class="fm-letra">Solo fotos hechas por ti, sin desnudos ni nada ofensivo. Al mandarla nos dejas publicarla en la web con tu nombre; si un día quieres que la quitemos, escríbenos y la quitamos.</p>
+    </div>
+  </div>
 </section>
+
+<!-- EL MURO DE LA MANADA (Wolf, 10-12): libro de visitas en forma de chat para dejar tu «huella de lobito».
+     Servidor: video-motor/cf/functions/api/manada.js (nombre obligatorio, filtro de palabras y spam, bloqueo por IP). -->
+<section id="muro">
+  <h2 class="titulo aparece">Deja tu <span class="grad">huella de lobito</span></h2>
+  <p class="sub aparece">El chat de la manada: pon tu nombre, elige tu placa de neón y deja tu huella. 🐾 Buen rollo siempre: lo ofensivo, obsceno o spam se borra solo y esa persona queda bloqueada.</p>
+  <div class="mu-chat">
+    <div class="mu-cabeza"><span class="mu-punto"></span> <b>#la-manada</b> · <span id="mu-cuantos">cargando…</span></div>
+    <div class="mu-lista" id="mu-lista"><p class="mu-vacio">Cargando huellas…</p></div>
+    <form class="mu-form" id="mu-form" autocomplete="off">
+      <div class="mu-placas" id="mu-placas"></div>
+      <div class="mu-fila">
+        <input id="mu-nombre" maxlength="24" placeholder="Tu nombre o apodo (obligatorio)" required>
+        <input id="mu-msg" maxlength="220" placeholder="Escribe tu huella…" required>
+        <button class="btn" type="submit" id="mu-enviar">🐾 Dejar huella</button>
+      </div>
+      <p class="mu-aviso" id="mu-aviso">Al escribir aceptas las normas de buen rollo. Por seguridad se guarda tu IP para moderar el chat (<a href="legal/privacidad.html#muro">privacidad</a>).</p>
+    </form>
+  </div>
+  <div class="mu-contacto aparece" id="contacto">
+    <div>🤝 <b>¿Colaboraciones, marcas o quieres hablar con la manada?</b><br>Escríbenos a <a class="email-manada" href="#contacto">el correo de la manada</a></div>
+  </div>
+</section>
+<style>
+.fm-caja{display:flex;gap:18px;align-items:flex-start;max-width:900px;margin:34px auto 0;padding:22px 24px;border-radius:18px;background:linear-gradient(135deg,rgba(255,120,60,.14),rgba(255,60,170,.12),rgba(140,90,255,.14));border:1px solid rgba(255,140,200,.35);box-shadow:0 0 28px rgba(255,60,170,.15)}
+.fm-icono{font-size:2.6rem;line-height:1}.fm-caja h3{font-family:'Bebas Neue',Impact,sans-serif;letter-spacing:1px;font-size:1.7rem;margin:0 0 6px}
+.fm-pasos{margin:10px 0 8px 18px;padding:0}.fm-pasos li{margin:4px 0}.fm-letra{font-size:.82rem;opacity:.75;margin:0}
+.mu-chat{max-width:900px;margin:22px auto 0;border-radius:18px;overflow:hidden;background:rgba(10,6,24,.82);border:1px solid rgba(120,200,255,.3);box-shadow:0 0 30px rgba(60,160,255,.15),inset 0 0 60px rgba(255,60,170,.06)}
+.mu-cabeza{padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.08);font-size:.92rem;background:rgba(255,255,255,.03)}
+.mu-punto{display:inline-block;width:9px;height:9px;border-radius:50%;background:#2ee68a;box-shadow:0 0 8px #2ee68a;animation:muLatido 1.6s infinite}
+@keyframes muLatido{50%{opacity:.35}}
+.mu-lista{height:420px;overflow-y:auto;padding:14px 16px;display:flex;flex-direction:column;gap:12px;scroll-behavior:smooth}
+.mu-vacio{opacity:.6;text-align:center;margin:auto}
+.mu-msg{display:flex;gap:10px;align-items:flex-start;animation:muEntra .45s ease}
+@keyframes muEntra{from{opacity:0;transform:translateY(10px)}}
+.mu-av{flex:0 0 40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:1.3rem;background:var(--c,#ff3d9a);box-shadow:0 0 12px var(--c,#ff3d9a)}
+.mu-bur{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);border-radius:4px 16px 16px 16px;padding:8px 12px;max-width:85%;position:relative}
+.mu-bur b{color:var(--c,#ff8ad0);font-size:.92rem}.mu-bur small{opacity:.55;font-size:.72rem;margin-left:6px}
+.mu-bur p{margin:3px 0 0;word-wrap:break-word;overflow-wrap:anywhere}
+.mu-huella{position:absolute;right:-8px;bottom:-8px;font-size:.9rem;transform:rotate(-18deg);opacity:.8}
+.mu-form{border-top:1px solid rgba(255,255,255,.08);padding:12px 14px}
+.mu-placas{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.mu-placas button{border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.05);color:#fff;border-radius:20px;padding:4px 10px;cursor:pointer;font-size:.85rem}
+.mu-placas button.on{background:var(--c);border-color:var(--c);box-shadow:0 0 10px var(--c)}
+.mu-fila{display:flex;gap:8px;flex-wrap:wrap}
+.mu-fila input{flex:1 1 180px;min-width:0;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.4);color:#fff;font:inherit}
+#mu-nombre{flex:0 1 210px}.mu-fila .btn{flex:0 0 auto}
+.mu-aviso{font-size:.76rem;opacity:.7;margin:8px 0 0}.mu-aviso.mal{color:#ff7a90;opacity:1}.mu-aviso.bien{color:#5cf0a8;opacity:1}
+.mu-contacto{max-width:900px;margin:22px auto 0;padding:16px 20px;border-radius:14px;background:rgba(255,255,255,.05);border:1px dashed rgba(255,200,120,.45);text-align:center;line-height:1.6}
+@media(max-width:700px){.fm-caja{flex-direction:column;padding:18px}.mu-lista{height:360px}#mu-nombre{flex:1 1 100%}}
+</style>
+<script>
+/* (Wolf, 10-12) Foto de la manada, chat «huella de lobito» y correo de contacto */
+(() => {
+  // el correo se monta aquí para que los robots de spam no lo lean del HTML
+  const correo = ["wolfstreet97gtav", "gmail.com"].join("@");
+  document.querySelectorAll(".email-manada").forEach(a => { a.textContent = correo; a.href = "mailto:" + correo; });
+  const API = (location.hostname.endsWith("pages.dev") ? "" : "https://wolfstreet97-gta.pages.dev") + "/api/manada";
+  const PLACAS = {lobo:["🐺","#ff3d9a"], palmera:["🌴","#2ee6b0"], neon:["💜","#a66bff"], coche:["🏎️","#ff8a3d"], estrella:["⭐","#ffd23d"], luna:["🌙","#5cb8ff"], fuego:["🔥","#ff5a3d"], corona:["👑","#f5c542"]};
+  let placa = localStorage.getItem("mu_placa") || "lobo";
+  const $p = document.getElementById("mu-placas"), lista = document.getElementById("mu-lista"), aviso = document.getElementById("mu-aviso");
+  if (!$p) return;
+  $p.innerHTML = Object.entries(PLACAS).map(([k, [e, c]]) => `<button type="button" data-p="${k}" style="--c:${c}">${e}</button>`).join("");
+  const marca = () => $p.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.p === placa)); marca();
+  $p.onclick = e => { const b = e.target.closest("button"); if (!b) return; placa = b.dataset.p; localStorage.setItem("mu_placa", placa); marca(); };
+  const nom = document.getElementById("mu-nombre"); nom.value = localStorage.getItem("mu_nombre") || "";
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const hace = f => { const s = (Date.now() - new Date(f)) / 1000; if (s < 60) return "ahora"; if (s < 3600) return `hace ${Math.floor(s/60)} min`; if (s < 86400) return `hace ${Math.floor(s/3600)} h`; return new Date(f).toLocaleDateString("es-ES", {day:"numeric", month:"short"}); };
+  let vistos = "";
+  const pinta = ms => { const clave = ms.map(m => m.id).join(); if (clave === vistos) return; vistos = clave;
+    document.getElementById("mu-cuantos").textContent = ms.length ? `${ms.length} huellas de lobito` : "sé el primero en dejar huella";
+    if (!ms.length) { lista.innerHTML = `<p class="mu-vacio">🐾 Aún no hay huellas. ¡Estrena el chat de la manada!</p>`; return; }
+    lista.innerHTML = ms.slice().reverse().map(m => { const [e, c] = PLACAS[m.p] || PLACAS.lobo;
+      return `<div class="mu-msg" style="--c:${c}"><div class="mu-av">${e}</div><div class="mu-bur"><b>${esc(m.n)}</b><small>${hace(m.f)}</small><p>${esc(m.m)}</p><span class="mu-huella">🐾</span></div></div>`; }).join("");
+    lista.scrollTop = lista.scrollHeight; };
+  const carga = () => fetch(API, {cache: "no-store"}).then(r => r.json()).then(j => pinta(j.mensajes || [])).catch(() => { if (!vistos) lista.innerHTML = `<p class="mu-vacio">El chat no responde ahora mismo. Prueba en un rato.</p>`; });
+  let timer = null; const vivo = () => { clearInterval(timer); timer = setInterval(() => { if (!document.hidden) carga(); }, 20000); };
+  new IntersectionObserver(es => { if (es[0].isIntersecting) { carga(); vivo(); } else clearInterval(timer); }).observe(lista);
+  const di = (t, cls) => { aviso.textContent = t; aviso.className = "mu-aviso " + (cls || ""); };
+  const MOTIVOS = {nombre:"Pon tu nombre o apodo (mínimo 2 letras).", mensaje:"Escribe algo en tu huella.", espera:"¡Frena, lobito! Espera un minuto entre huella y huella.", bloqueado:"Ese mensaje no cumple las normas de buen rollo de la manada y tu acceso al chat ha quedado bloqueado.", datos:"No se ha podido enviar. Prueba otra vez."};
+  document.getElementById("mu-form").onsubmit = async e => { e.preventDefault(); const n = nom.value.trim(), m = document.getElementById("mu-msg").value.trim();
+    if (n.length < 2) return di(MOTIVOS.nombre, "mal"); if (m.length < 3) return di(MOTIVOS.mensaje, "mal");
+    const btn = document.getElementById("mu-enviar"); btn.disabled = true; di("Dejando tu huella…");
+    try { const r = await fetch(API, {method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify({nombre: n, msg: m, placa})}); const j = await r.json();
+      if (j.ok) { localStorage.setItem("mu_nombre", n); document.getElementById("mu-msg").value = ""; di("🐾 ¡Huella dejada! Gracias por pasarte por la manada.", "bien"); vistos = ""; carga(); }
+      else di(MOTIVOS[j.motivo] || MOTIVOS.datos, "mal"); }
+    catch (er) { di("El chat no responde ahora mismo. Prueba en un rato.", "mal"); }
+    btn.disabled = false; };
+})();
+</script>
 
 <!-- MINIJUEGOS DE GTA 6 (25-11, Wolf): puzle, sudoku, sopa de letras, crucigrama y trivial de 30 preguntas. Código en minijuegos.js -->
 <section id="minijuegos">
@@ -1530,7 +1634,7 @@ try { if (localStorage.getItem("vista") === "pc") document.getElementById("vp").
   <div class="titulo grad" data-i18n="foot_h">Únete a la manada</div>
   <p><span data-i18n="foot_act">Actualizado el</span> <span id="actualizado">10-12-2026</span> · WolfStreet97 · <span data-i18n="foot_legal">Canal de fans, sin relación oficial con Rockstar Games ni Take-Two. GTA y Grand Theft Auto son marcas de Take-Two Interactive.</span> · <span data-i18n="foot_ia">Algunas imágenes, vídeos y personajes de esta web están creados con inteligencia artificial y son ficticios.</span> · © 2026 WolfStreet97</p>
   <p style="margin-top:10px"><button class="btn sec" id="cambia-vista" type="button" style="padding:8px 14px;font-size:.85rem"></button></p>
-  <p style="margin-top:8px;font-size:.85rem"><a href="legal/aviso-legal.html">Aviso legal</a> · <a href="legal/privacidad.html">Privacidad</a> · <a href="legal/cookies.html">Cookies</a> · <a href="#" onclick="avisoCookies(true);return false">🍪 Cambiar mis cookies</a></p>
+  <p style="margin-top:8px;font-size:.85rem">✉️ Contacto y colaboraciones: <a class="email-manada" href="#contacto">el correo de la manada</a> · <a href="legal/aviso-legal.html">Aviso legal</a> · <a href="legal/privacidad.html">Privacidad</a> · <a href="legal/cookies.html">Cookies</a> · <a href="#" onclick="avisoCookies(true);return false">🍪 Cambiar mis cookies</a></p>
 </footer>
 
 <script src="tarot_datos.js?v=11271500"></script><script src="tarot_especiales.js?v=1202"></script><script src="tarot_navidad.js?v=1206"></script>
