@@ -1413,7 +1413,7 @@ try { if (localStorage.getItem("vista") === "pc") document.getElementById("vp").
      Servidor: video-motor/cf/functions/api/manada.js (nombre obligatorio, filtro de palabras y spam, bloqueo por IP). -->
 <section id="muro">
   <h2 class="titulo aparece">Deja tu <span class="grad">huella de lobito</span></h2>
-  <p class="sub aparece">El chat de la manada: deja tu huella. 🐾<br>Ayúdanos a mantener siempre el buen rollo 💜 Los mensajes obscenos, homófobos, machistas, racistas, irrespetuosos o con spam se eliminan al momento, y quien los escriba quedará bloqueado y no podrá volver a participar.</p>
+  <p class="sub aparece">El chat de la manada: deja tu huella. 🐾<br>Ayúdanos a mantener siempre el buen rollo 💜 Los mensajes obscenos, homófobos, machistas, racistas, irrespetuosos o con spam se eliminan al momento. A la primera, aviso y 24 horas sin poder escribir; si se repite una falta de respeto grave, esa persona quedará bloqueada de toda la web.</p>
   <div class="mu-chat">
     <div class="mu-cabeza"><span class="mu-punto"></span> <b>#la-manada</b> · <span id="mu-cuantos">cargando…</span></div>
     <div class="mu-lista" id="mu-lista"><p class="mu-vacio">Cargando huellas…</p></div>
@@ -1529,7 +1529,7 @@ try { if (localStorage.getItem("vista") === "pc") document.getElementById("vp").
   carga(); vivo();   // carga al abrir y se refresca cada 20 s mientras la pestaña está a la vista
   document.addEventListener("visibilitychange", () => { if (!document.hidden) carga(); });
   const di = (t, cls) => { aviso.textContent = t; aviso.className = "mu-aviso " + (cls || ""); };
-  const MOTIVOS = {nombre:"Pon tu nombre o apodo (mínimo 2 letras).", mensaje:"Escribe algo en tu huella.", espera:"¡Frena, lobito! Espera un minuto entre huella y huella.", bloqueado:"Ese mensaje no cumple las normas de buen rollo de la manada y tu acceso al chat ha quedado bloqueado.", datos:"No se ha podido enviar. Prueba otra vez."};
+  const MOTIVOS = {nombre:"Pon tu nombre o apodo (mínimo 2 letras).", mensaje:"Escribe algo en tu huella.", espera:"¡Frena, lobito! Espera un minuto entre huella y huella.", bloqueado:"Ese mensaje no cumple las normas de buen rollo de la manada y tu acceso al chat ha quedado bloqueado.", aviso1:"⚠️ Primer aviso: tu mensaje no cumple las normas de buen rollo y no se ha publicado. Durante 24 horas no podrás escribir en el chat. Si vuelve a pasar con una falta de respeto grave, se te bloqueará el acceso a toda la web.", aviso_espera:"⚠️ Tienes un aviso activo: podrás volver a escribir en el chat cuando pasen 24 horas desde tu primer aviso.", web:"⛔ Has vuelto a faltar al respeto de forma grave después de un aviso. Tu acceso a la web de WolfStreet97 ha quedado bloqueado.", datos:"No se ha podido enviar. Prueba otra vez."};
   document.getElementById("mu-form").onsubmit = async e => { e.preventDefault(); const n = nom.value.trim(), m = document.getElementById("mu-msg").value.trim();
     if (n.length < 2) return di(MOTIVOS.nombre, "mal"); if (m.length < 3) return di(MOTIVOS.mensaje, "mal");
     const btn = document.getElementById("mu-enviar"); btn.disabled = true; di("Dejando tu huella…");
