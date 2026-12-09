@@ -1427,7 +1427,8 @@ try { if (localStorage.getItem("vista") === "pc") document.getElementById("vp").
       <div class="mu-fila">
         <img class="mu-yo" id="mu-yo" src="img/chat_lobito.png" alt="Tu avatar">
         <input id="mu-nombre" maxlength="24" placeholder="Tu nombre o apodo (obligatorio)" required>
-        <input id="mu-msg" maxlength="220" placeholder="Escribe tu huella…" required>
+        <div class="mu-escribe"><input id="mu-msg" maxlength="220" placeholder="Escribe tu huella…" required><button type="button" class="mu-emo-b" id="mu-emo-b" title="Emojis" aria-label="Emojis">😀</button>
+          <div class="mu-emo" id="mu-emo" hidden><div class="mu-emo-tabs" id="mu-emo-tabs"></div><div class="mu-emo-grid" id="mu-emo-grid"></div></div></div>
         <button class="btn" type="submit" id="mu-enviar">🐾 Dejar huella</button>
       </div>
       <p class="mu-aviso" id="mu-aviso">Al escribir aceptas las normas de buen rollo. Por seguridad se guarda tu IP para moderar el chat (<a href="legal/privacidad.html#muro">privacidad</a>).</p>
@@ -1464,12 +1465,18 @@ try { if (localStorage.getItem("vista") === "pc") document.getElementById("vp").
 .mu-yo{flex:0 0 42px;width:42px;height:42px;object-fit:contain;align-self:center;filter:drop-shadow(0 0 6px rgba(255,255,255,.25))}
 .mu-av img{width:34px;height:34px;object-fit:contain}.mu-av{background:rgba(255,255,255,.07)!important;box-shadow:0 0 10px var(--c)!important;border:1px solid var(--c)}
 .mu-bur p{color:var(--c)}
+.mu-escribe{position:relative;flex:1 1 220px;min-width:0;display:flex}.mu-escribe input{flex:1;min-width:0;padding-right:44px!important}
+.mu-emo-b{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;font-size:1.3rem;cursor:pointer;padding:2px 4px;line-height:1}
+.mu-emo{position:absolute;bottom:calc(100% + 8px);right:0;width:min(330px,88vw);background:#1a1233;border:1px solid rgba(255,140,200,.4);border-radius:14px;box-shadow:0 10px 30px rgba(0,0,0,.6);z-index:20;overflow:hidden}
+.mu-emo-tabs{display:flex;border-bottom:1px solid rgba(255,255,255,.1)}.mu-emo-tabs button{flex:1;background:none;border:0;font-size:1.15rem;padding:7px 0;cursor:pointer;opacity:.55}.mu-emo-tabs button.on{opacity:1;box-shadow:inset 0 -2px #ff6ec7}
+.mu-emo-grid{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;padding:8px;max-height:210px;overflow-y:auto}
+.mu-emo-grid button{background:none;border:0;font-size:1.35rem;cursor:pointer;border-radius:8px;padding:3px 0;line-height:1.2}.mu-emo-grid button:hover{background:rgba(255,255,255,.1)}
 .mu-fila{display:flex;gap:8px;flex-wrap:wrap}
 .mu-fila input{flex:1 1 180px;min-width:0;padding:10px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.4);color:#fff;font:inherit}
 #mu-nombre{flex:0 1 210px}.mu-fila .btn{flex:0 0 auto}
 .mu-aviso{font-size:.76rem;opacity:.7;margin:8px 0 0}.mu-aviso.mal{color:#ff7a90;opacity:1}.mu-aviso.bien{color:#5cf0a8;opacity:1}
 .mu-contacto{max-width:900px;margin:22px auto 0;padding:16px 20px;border-radius:14px;background:rgba(255,255,255,.05);border:1px dashed rgba(255,200,120,.45);text-align:center;line-height:1.6}
-@media(max-width:700px){.fm-caja{flex-direction:column;padding:18px}.mu-lista{height:360px}#mu-nombre{flex:1 1 100%}}
+@media(max-width:700px){.fm-caja{flex-direction:column;padding:18px}.mu-lista{height:360px}#mu-nombre{flex:1 1 calc(100% - 52px)}.mu-escribe{flex:1 1 100%}}
 </style>
 <script>
 /* (Wolf, 10-12) Foto de la manada, chat «huella de lobito» y correo de contacto */
@@ -1490,6 +1497,21 @@ try { if (localStorage.getItem("vista") === "pc") document.getElementById("vp").
   $p.onclick = e => { const b = e.target.closest("button"); if (!b) return; av = b.dataset.a; localStorage.setItem("mu_av", av); marca(); };
   $c.onclick = e => { const b = e.target.closest("button"); if (!b) return; col = b.dataset.c; localStorage.setItem("mu_col", col); marca(); };
   marca();
+  // emojis como en WhatsApp (Wolf, 10-12): se meten donde esté el cursor
+  const EMO = {"😀":"😀😃😄😁😆😅😂🤣😊😇🙂😉😌😍🥰😘😜🤪😎🤩🥳😏😒😔😢😭😤😡🤯😳🥺😱🤔🤫🤭🙄😴🤤🤑🤠😈👻💀🤡",
+    "👍":"👍👎👏🙌🤝🙏💪✌️🤞🤟🤘👌🤙👊✊👋🫶❤️🧡💛💚💙💜🖤🤍💔💯💥💫⭐🌟✨🔥💤",
+    "🐺":"🐺🦊🐶🐱🦁🐯🐊🦈🐬🦩🦜🐍🦅🌴🌊🏝️🌅🌇🌃🌙☀️🌈🌸🌺🍀",
+    "🏎️":"🏎️🚗🚓🚔🚨🏍️🚁🛥️🚤✈️🛩️🏁🗺️📍💰💵💸💎👑🎯🔫💣🎮🕹️🏆🎰🎲",
+    "🎉":"🎉🎊🎈🎁🍕🍔🌮🍟🍩🍰🍹🍸🍺🥂🍾☕🎵🎶🎤🎧📸🎬📺💃🕺"};
+  const tabs = document.getElementById("mu-emo-tabs"), grid = document.getElementById("mu-emo-grid"), panel = document.getElementById("mu-emo"), msgIn = document.getElementById("mu-msg");
+  const seg = s => [...(window.Intl && Intl.Segmenter ? [...new Intl.Segmenter("es", {granularity: "grapheme"}).segment(s)].map(x => x.segment) : Array.from(s))].filter(x => x.trim() && x !== "\ufe0f");
+  const verTab = k => { tabs.querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.k === k)); grid.innerHTML = seg(EMO[k]).map(e => `<button type="button">${e}</button>`).join(""); };
+  tabs.innerHTML = Object.keys(EMO).map(k => `<button type="button" data-k="${k}">${k}</button>`).join(""); verTab("😀");
+  tabs.onclick = e => { const b = e.target.closest("button"); if (b) verTab(b.dataset.k); };
+  grid.onclick = e => { const b = e.target.closest("button"); if (!b) return; const s = msgIn.selectionStart ?? msgIn.value.length, f = msgIn.selectionEnd ?? s;
+    if ((msgIn.value.length + b.textContent.length) > 220) return; msgIn.value = msgIn.value.slice(0, s) + b.textContent + msgIn.value.slice(f); const q = s + b.textContent.length; msgIn.setSelectionRange(q, q); };
+  document.getElementById("mu-emo-b").onclick = e => { e.stopPropagation(); panel.hidden = !panel.hidden; if (!panel.hidden) msgIn.focus(); };
+  document.addEventListener("click", e => { if (!panel.hidden && !e.target.closest("#mu-emo") && !e.target.closest("#mu-emo-b")) panel.hidden = true; });
   const nom = document.getElementById("mu-nombre"); nom.value = localStorage.getItem("mu_nombre") || "";
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const hace = f => { const s = (Date.now() - new Date(f)) / 1000; if (s < 60) return "ahora"; if (s < 3600) return `hace ${Math.floor(s/60)} min`; if (s < 86400) return `hace ${Math.floor(s/3600)} h`; return new Date(f).toLocaleDateString("es-ES", {day:"numeric", month:"short"}); };
