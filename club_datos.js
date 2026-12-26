@@ -1,5 +1,5 @@
 /* ===== CLUB «VANILLA WOLF» de WolfStreet97 (25-11-2026) =====
-   5 bailarinas y (3-12) 3 bailarines, todos inventados y adultos, con 4 conjuntos cada uno. Estilo «captura de GTA VI».
+   5 bailarinas (4 conjuntos) y 3 chicos (3 modelitos), todos inventados y adultos. Estilo «captura de GTA VI».
    Fotos: img/club/<id>_<n>.jpg (n = 1..4).
    (3-12, Wolf) Cada conjunto tiene SU baile, con esa misma ropa, de 20 s o más y sin bucle: img/club/<id>_<n>_baile.mp4
    (3 clips de Flow encadenados con guiones/baile_club_largo.py). Si aún no está, se dice que lo está ensayando.
@@ -18,13 +18,22 @@ window.CLUB = {
     {id: "scarlett", n: "Scarlett", d: "Irlandesa, pelirroja de rizos largos. La estrella del escenario principal.",
      conjuntos: ["Lencería negra de encaje con liguero y medias", "Body rojo de terciopelo", "Disfraz de policía de fantasía", "Bikini de cristales tornasolados"]}
   ],
-  // (3-12, Wolf) 3 bailarines, con lo mismo que ellas: 4 conjuntos y un baile de 20 s por conjunto
+  // (26-12, Wolf) Los chicos del club: personajes con historia, 3 modelitos cada uno y un capítulo (h) por modelito. Sin bailes.
   bailarines: [
-    {id: "dante", n: "Dante", d: "Italiano, moreno de barba cuidada y mirada de galán. El caballero más peligroso de Ocean Drive.",
-     conjuntos: ["Esmoquin con pajarita y camisa abierta", "Bombero de fantasía con tirantes", "Pantalón de cuero negro y chaleco abierto", "Traje blanco de los 80, sin camisa"]},
-    {id: "thiago", n: "Thiago", d: "Brasileño de rizos y sonrisa de anuncio. Lleva el ritmo del carnaval en las caderas.",
-     conjuntos: ["Lino blanco y camisa de flores abierta", "Policía de fantasía con gafas de aviador", "Socorrista con bañador rojo y silbato", "Pantalón de lentejuelas doradas de carnaval"]},
-    {id: "lars", n: "Lars", d: "Sueco, rubio y altísimo, de ojos azules. Un vikingo bajo las luces de neón.",
-     conjuntos: ["Marinero de fantasía con gorra blanca", "Vaquero con sombrero y chaparreras", "Pantalón de vinilo negro con tirantes de cuero", "Mono de mecánico abierto hasta la cintura"]}
+    {id: "leo", n: "Leo", d: "Rubio, tatuado y con gasolina en las venas. El piloto más rápido de Vice City.",
+     conjuntos: ["Piloto bajo la lluvia", "Camiseta blanca en el taller", "Camisa azul en el yate"],
+     h: ["De noche no tiene apellido, solo faros rojos. Corre en las carreras prohibidas de Vice City y todavía nadie lo ha visto por delante… porque siempre lo ven por detrás.",
+         "De día se mancha las manos. Cada motor que suena fuerte en la ciudad ha pasado por su taller, y él jura que sabe si alguien miente por cómo suena su coche.",
+         "El yate lo ganó en una apuesta: una carrera, doce curvas y un rival demasiado confiado. No sabe navegar, pero eso todavía no se lo ha dicho a nadie."]},
+    {id: "enzo", n: "Enzo", d: "Italiano, elegante y con una sonrisa que abre todas las puertas. El dueño del Vanilla Wolf.",
+     conjuntos: ["Traje negro en la escalera", "Atardecer en la azotea", "Motero en la gasolinera"],
+     h: ["Llegó a Vice City con una maleta y una camisa limpia. Diez años después, la escalera de mármol es suya. Si te sonríe desde arriba, esta noche invita la casa.",
+         "Cierra los tratos en la azotea, justo cuando se pone el sol. Dice que con esa luz nadie se atreve a mentir. Él, el que menos.",
+         "Una vez al mes desaparece sin avisar. Solo se lleva la moto y el depósito cargado. ¿Adónde va? Ni Thiago lo sabe, y Thiago lo sabe todo."]},
+    {id: "thiago", n: "Thiago", d: "Brasileño de ojos verdes y rizos imposibles. Exboxeador y jefe de seguridad del club.",
+     conjuntos: ["Exboxeador en el ring", "Jefe de seguridad", "Camisa de flores en el paseo"],
+     h: ["Veintitrés combates y ninguna derrota. Colgó los guantes la noche en que le ofrecieron dinero por caer. No cayó. Y se fue por la puerta grande.",
+         "Ahora la puerta es suya. No necesita levantar la voz: levanta una ceja y se acaban los problemas. Se sabe el nombre de todos los que entran.",
+         "Su día libre es sagrado: camisa de flores, mar y esa risa que se oye desde la otra acera. Medio paseo marítimo lo saluda. El otro medio, también."]}
   ]
 };

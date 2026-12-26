@@ -155,7 +155,7 @@ function estilos() {
   .fr-tactil button.on{background:rgba(255,79,163,.6);border-color:#ff4fa3}
   .fr-campo.tactil.jugando .fr-tactil{display:flex}
   @media (max-width:700px){.fr-marco{grid-template-columns:minmax(0,1fr)}.fr-lado{order:2;padding:10px}.fr-datos{grid-template-columns:repeat(3,1fr)}.fr-campo{aspect-ratio:4/5}.fr-lado .fr-nom{font-size:24px}
-    .fr-capa{gap:7px;padding:46px 10px 10px}.fr-capa p{font-size:.78rem}.fr-capa .fr-largo{display:none}.fr-capa .fr-teclas{font-size:.7rem}.fr-salir{font-size:16px;padding:12px 16px;min-height:48px}.fr-boca{font-size:13px;max-width:62vw}.mj-barra #fr-mudo,.mj-barra #fr-voz,.mj-barra #fr-cal,.mj-barra #fr-otra{min-height:48px;font-size:15px}}
+    .fr-capa{gap:7px;padding:62px 10px 10px}.fr-campo:not(.jugando) .fr-mini{display:none}.fr-marco:not(:fullscreen) #fr-voz2,.fr-marco:not(:fullscreen) #fr-mudo2{display:none}.fr-campo.jugando .fr-salir{font-size:13px;padding:8px 11px;min-height:44px}.fr-tactil .fr-zoom button{width:46px;height:46px}.fr-tactil:not(:has(#fr-t-mira.on)) .fr-zoom{display:none}.fr-capa p{font-size:.78rem}.fr-capa .fr-largo{display:none}.fr-capa .fr-teclas{font-size:.7rem}.fr-salir{font-size:16px;padding:12px 16px;min-height:48px}.fr-boca{font-size:13px;max-width:62vw}.mj-barra #fr-mudo,.mj-barra #fr-voz,.mj-barra #fr-cal,.mj-barra #fr-otra{min-height:48px;font-size:15px}}
   @media (min-width:701px){.fr-capa .fr-corto{display:none}}
   /* móvil en horizontal: el juego ocupa toda la pantalla, sin el panel lateral */
   @media (orientation:landscape) and (max-height:500px){.fr-marco{grid-template-columns:minmax(0,1fr)}.fr-lado{order:2}.fr-campo{aspect-ratio:auto;height:calc(100vh - 12px);height:calc(100dvh - 12px);max-height:460px}
@@ -1097,7 +1097,7 @@ export default function francotirador(caja) {
       GAVIOTAS.forEach(g => { const a = reloj * g.v + g.f; g.m.position.set(g.c.x + Math.cos(a) * g.r, g.c.y + Math.sin(reloj * .5 + g.f) * 2, g.c.z + Math.sin(a) * g.r * .4); g.m.rotation.y = -a + (g.v > 0 ? 0 : Math.PI); g.m.scale.y = 1 + Math.sin(reloj * 6 + g.f) * .6; });
       // bocadillo de Trevor
       if (T.boca) { if (reloj > T.bocaFin) { T.boca.remove(); T.boca = null; } else { (cabeza || T.g).getWorldPosition(v3); v3.y += .45; v3.project(camara);
-          const vis = v3.z < 1 && Math.abs(v3.x) < 1.1 && Math.abs(v3.y) < 1.1; T.boca.style.opacity = vis ? 1 : 0; T.boca.style.left = (v3.x * .5 + .5) * campo.clientWidth + 'px'; T.boca.style.top = (-v3.y * .5 + .5) * campo.clientHeight + 'px'; } }
+          const vis = v3.z < 1 && Math.abs(v3.x) < 1.1 && Math.abs(v3.y) < 1.1; T.boca.style.opacity = vis ? 1 : 0; const mb = T.boca.offsetWidth / 2 + 6; T.boca.style.left = Math.max(mb, Math.min(campo.clientWidth - mb, (v3.x * .5 + .5) * campo.clientWidth)) + 'px';   /* (26-12) el bocadillo nunca se corta por los lados */ T.boca.style.top = (-v3.y * .5 + .5) * campo.clientHeight + 'px'; } }
       if (fase === 'juego' && reloj - ultimaGaviota > 9) { ultimaGaviota = reloj + Math.random() * 8; SON.gaviota(); }
       if (fase === 'juego' && reloj - ultimaBocina > 40) { ultimaBocina = reloj + Math.random() * 20; SON.bocina(); }
       if (fase === 'juego') { const al = $('#fr-al'); if (al) al.style.width = Math.round(aliento * 100) + '%'; pon('#fr-d-t', Math.ceil(tiempo)); }

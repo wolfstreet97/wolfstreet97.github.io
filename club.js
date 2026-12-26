@@ -54,30 +54,32 @@
   }
   function pinta(){
     const B = L()[b], chico = g === "bailarines", listo = hayFoto[B.id] !== false;
-    const quien = chico ? "Pídele un baile a " + B.n : "Pídele un baile";
+    const quien = "Pídele un baile";
     caja.innerHTML = `
-      <div class="cl-grupos">${(C.bailarines ? ["bailarinas", "bailarines"] : ["bailarinas"]).map(x => `<button class="${x === g ? "on" : ""}" data-g="${x}">${x === "bailarinas" ? "💃 Bailarinas" : "🕺 Bailarines"}</button>`).join("")}</div>
+      <div class="cl-grupos">${(C.bailarines ? ["bailarinas", "bailarines"] : ["bailarinas"]).map(x => `<button class="${x === g ? "on" : ""}" data-g="${x}">${x === "bailarinas" ? "💃 Bailarinas" : "😎 Los chicos"}</button>`).join("")}</div>
       <div class="cl-chicas" style="--n:${L().length}">${L().map((x, i) => `<button class="cl-chica ${i === b ? "on" : ""} ${hayFoto[x.id] === false ? "pronto" : ""}" data-i="${i}" style="background-image:url('${img(i, 0)}')"><span>${x.n}</span></button>`).join("")}</div>
       <div class="cl-escenario">
         <div class="cl-foto ${listo ? "" : "pronto"}" id="cl-foto" style="${listo ? `background-image:url('${img(b, c)}')` : ""}"><div class="cl-luces"></div><video id="cl-video" playsinline preload="auto"></video>
           <div class="cl-aviso" id="cl-aviso">${listo ? "" : `🔜 <b>${B.n}</b> llega muy pronto al Vanilla Wolf.`}</div></div>
         <div class="cl-panel">
           <h3>${B.n}</h3><p>${B.d}</p>
-          <h4>${chico ? "🩳" : "👙"} Elige su conjunto</h4>
+          <h4>${chico ? "🕶️ Elige su modelito" : "👙 Elige su conjunto"}</h4>
           <div class="cl-conjuntos">${B.conjuntos.map((t, k) => `<button class="${k === c ? "on" : ""}" data-k="${k}"><img src="${img(b, k)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><span>${t}</span></button>`).join("")}</div>
-          <button class="btn pri cl-baile" id="cl-baile" ${listo ? "" : "disabled"}>${chico ? "🕺" : "💃"} ${quien}</button>
+          ${B.h ? `<div class="cl-historia"><b>📖 Capítulo ${c + 1} de ${B.h.length}</b><p>${B.h[c]}</p></div>` : ""}
+          <button class="btn pri cl-baile" id="cl-baile" ${listo ? "" : "disabled"}>${B.h ? (c + 1 < B.h.length ? "▶ Siguiente capítulo" : "⏮ Volver al principio") : "💃 " + quien}</button>
           <p class="nota">Club de fantasía · Solo para mayores de 18 años.</p>
         </div>
       </div>`;
     caja.querySelectorAll(".cl-grupos button").forEach(x => x.onclick = () => { g = x.dataset.g; b = 0; c = 0; pinta(); });
     caja.querySelectorAll(".cl-chica").forEach(x => x.onclick = () => { b = +x.dataset.i; c = 0; pinta(); });
     caja.querySelectorAll(".cl-conjuntos button").forEach(x => x.onclick = () => { c = +x.dataset.k; pinta(); });
-    $("#cl-baile").onclick = baila;
+    // (26-12) los chicos cuentan su historia, un capítulo por modelito; ellas bailan
+    $("#cl-baile").onclick = B.h ? () => { c = (c + 1) % B.h.length; pinta(); if (innerWidth < 761) $("#cl-foto").scrollIntoView({behavior: "smooth", block: "nearest"}); } : baila;
   }
   // (3-12, Wolf) el baile es el del conjunto elegido, con esa misma ropa, de 20 s o más, entero y SIN bucle
   function baila(){
     const B = L()[b], foto = $("#cl-foto"), v = $("#cl-video"), boton = $("#cl-baile"), aviso = $("#cl-aviso");
-    const icono = g === "bailarines" ? "🕺" : "💃", texto = g === "bailarines" ? "Pídele un baile a " + B.n : "Pídele un baile";
+    const icono = "💃", texto = "Pídele un baile";
     const fin = (msg) => { foto.classList.remove("baila", "con-video"); v.pause(); v.removeAttribute("src"); v.load();
       boton.textContent = msg ? `🔁 Otro baile` : `${icono} ${texto}`; aviso.innerHTML = msg || ""; };
     if (foto.classList.contains("baila")) return fin();

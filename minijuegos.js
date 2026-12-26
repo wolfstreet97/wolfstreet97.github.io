@@ -4,6 +4,8 @@
 (function(){
 const $ = s => document.querySelector(s);
 const caja = $("#mj-juego"); if (!caja) return;
+/* (26-12) si cambias de juego o empiezas otra partida, lo que quedaba pendiente de la anterior se cancela solo (antes daba errores o jugaba el rival de la partida vieja) */
+const setTimeout = (f, ms) => { const partida = caja.firstElementChild; return window.setTimeout(() => { if (caja.firstElementChild === partida) f(); }, ms); };
 const baraja = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
 /* ---------- 1) PUZLE: 10 NIVELES (25-11, Wolf) ----------
@@ -945,8 +947,8 @@ function golf(){
   const PJ = {chico: {n: "Rocco", img: "img/minijuegos/golf_chico.jpg", vid: "img/minijuegos/golf_chico.mp4", col: "#00f0ff", txt: "El golfista de Ocean Beach: polo abierto, gafas de sol y swing de campeón."},
               chica: {n: "Valentina", img: "img/minijuegos/golf_chica.jpg", vid: "img/minijuegos/golf_chica.mp4", col: "#ff4fa3", txt: "La reina del club de Vice City: falda de golf, gorra y puntería letal."}};
   const fotoPJ = new Image();
-  const eligePJ = () => { fin = true; $("#go-tarjeta").innerHTML = `<div class="go-pjs"><b>Elige con quién juegas</b><div class="go-fila">${Object.entries(PJ).map(([k, p]) => `<button class="go-pj" data-k="${k}" style="--c:${p.col}"><video src="${p.vid}" poster="${p.img}" autoplay muted loop playsinline aria-label="${p.n} haciendo el swing"></video><span>${p.n}</span><small>${p.txt}</small></button>`).join("")}</div></div>`;
-    document.querySelectorAll(".go-pj").forEach(b => b.onclick = () => { pj = PJ[b.dataset.k]; try { localStorage.setItem("golf_pj", b.dataset.k); } catch(e){} fotoPJ.src = pj.img; const sw = $("#go-swing"); sw.poster = pj.img; sw.src = pj.vid; try { sw.currentTime = 0.05; } catch(e){} $("#go-lado").style.setProperty("--c", pj.col); $("#go-nombre").textContent = pj.n;
+  const eligePJ = () => { fin = true; caja.classList.add("go-eligiendo"); $("#go-tarjeta").innerHTML = `<div class="go-pjs"><b>Elige con quién juegas</b><div class="go-fila">${Object.entries(PJ).map(([k, p]) => `<button class="go-pj" data-k="${k}" style="--c:${p.col}"><video src="${p.vid}" poster="${p.img}" autoplay muted loop playsinline aria-label="${p.n} haciendo el swing"></video><span>${p.n}</span><small>${p.txt}</small></button>`).join("")}</div></div>`;
+    document.querySelectorAll(".go-pj").forEach(b => b.onclick = () => { caja.classList.remove("go-eligiendo"); pj = PJ[b.dataset.k]; try { localStorage.setItem("golf_pj", b.dataset.k); } catch(e){} fotoPJ.src = pj.img; const sw = $("#go-swing"); sw.poster = pj.img; sw.src = pj.vid; try { sw.currentTime = 0.05; } catch(e){} $("#go-lado").style.setProperty("--c", pj.col); $("#go-nombre").textContent = pj.n;
       $("#go-tarjeta").innerHTML = ""; tarjeta = []; fin = false; carga(0); cv.scrollIntoView({behavior: "smooth", block: "center"}); }); };
   retrato = () => {}; const retratoViejo = () => { if (!pj) return; const x = B + 8, y = H - B - 96, w = 88, h = 88;
     cx.save(); rr(x, y, w, h, 14); cx.fillStyle = "rgba(10,5,20,.75)"; cx.fill(); cx.clip();
@@ -963,7 +965,7 @@ function golf(){
 function franco(){
   caja.dataset.j = "franco";
   caja.innerHTML = `<div class="mj-final"><b>🎯 Cargando el francotirador 3D…</b><br><span>Preparando el puerto y a Trevor, el turista.</span></div>`;
-  import("./francotirador.js?v=12092200").then(m => { if (caja.dataset.j === "franco") return m.default(caja); })
+  import("./francotirador.js?v=12261215").then(m => { if (caja.dataset.j === "franco") return m.default(caja); })
     .catch(e => { console.warn("Francotirador:", e); if (caja.dataset.j === "franco") caja.innerHTML = `<div class="mj-final"><b>😅 No se ha podido cargar el francotirador</b><br><span>Revisa tu conexión a internet y vuelve a pulsar la pestaña.</span></div>`; });
 }
 
@@ -985,7 +987,7 @@ function puerta(seguir){
 
 document.querySelectorAll("#mj-tabs button").forEach(b => b.onclick = () => {
   document.querySelectorAll("#mj-tabs button").forEach(x => x.classList.toggle("on", x === b));
-  caja.dataset.j = b.dataset.j;
+  caja.dataset.j = b.dataset.j; caja.classList.remove("go-eligiendo");
   puerta(() => { ponFondo(b.dataset.j); JUEGOS[b.dataset.j](); });
 });
 puerta(() => { ponFondo("trivial"); trivial(); });
