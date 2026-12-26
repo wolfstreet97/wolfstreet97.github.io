@@ -5,6 +5,7 @@
 <script>/* (3-12, Ciberseguridad) nadie puede meter esta web dentro de otra página (protección también en la copia de GitHub, que no lee _headers) */ if (window.top !== window.self) { try { window.top.location = window.self.location.href; } catch (e) { document.documentElement.style.display = "none"; } }</script>
 <meta charset="utf-8">
 <meta name="viewport" id="vp" content="width=device-width, initial-scale=1">
+<meta name="ws-version" content="2a73bfb8f535">
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"><!-- (3-12, Ciberseguridad) reglas básicas, también válidas en la copia de GitHub -->
 <script>/* (1-12, Wolf) en el móvil se puede ver la web exactamente como en el ordenador */
 try { if (localStorage.getItem("vista") === "pc") document.getElementById("vp").setAttribute("content", "width=1400"); } catch(e){}</script>
@@ -3682,6 +3683,51 @@ function faseLunar(f = new Date()){
   ["wheel", "touchstart", "keydown"].forEach(ev => addEventListener(ev, corta, {passive: true}));
   document.addEventListener("click", e => { const a = e.target.closest('a[href^="#"]'); if (!a) return; const id = a.getAttribute("href").slice(1); if (id && document.getElementById(id)) setTimeout(() => fija(id), 0); });
   if (location.hash.length > 1) addEventListener("load", () => fija(decodeURIComponent(location.hash.slice(1))));
+})();
+</script>
+<script>
+/* (26-12, Wolf: seguía viendo la página vieja) Aviso «hay novedades»: publicar_web.py pone un sello en <meta name="ws-version"> y en
+   version.json. Si la página abierta tiene un sello distinto al publicado, sale el aviso. Nunca recarga sola: decide la persona. */
+(() => {
+  const mia = document.querySelector('meta[name="ws-version"]')?.content || "dev";
+  if (mia === "dev" || !/^https?:$/.test(location.protocol)) return;
+  const TX = {
+    es: ["✨ ¡Hay novedades en la web!", "Actualizar", "Cerrar aviso"], en: ["✨ There's something new!", "Refresh", "Close notice"],
+    pt: ["✨ Há novidades no site!", "Atualizar", "Fechar aviso"], fr: ["✨ Il y a du nouveau !", "Actualiser", "Fermer l'avis"],
+    it: ["✨ Ci sono novità sul sito!", "Aggiorna", "Chiudi avviso"], de: ["✨ Es gibt Neuigkeiten!", "Aktualisieren", "Hinweis schließen"]};
+  const lee = k => { try { return JSON.parse(sessionStorage.getItem(k)) || {}; } catch(e){ return {}; } };
+  const pon = (k, v) => { try { sessionStorage.setItem(k, JSON.stringify(v)); } catch(e){} };
+  const st = document.createElement("style");
+  st.textContent = `#aviso-nuevo{position:fixed;left:50%;top:76px;transform:translateX(-50%);z-index:9998;display:flex;align-items:center;gap:12px;box-sizing:border-box;max-width:calc(100vw - 20px);padding:9px 10px 9px 18px;border-radius:999px;color:#fff;font:600 .95rem/1.25 system-ui,sans-serif;background:rgba(18,8,36,.95);border:1px solid rgba(255,61,139,.75);box-shadow:0 8px 30px rgba(0,0,0,.5),0 0 22px rgba(255,61,139,.4)}#aviso-nuevo button{cursor:pointer;border:0;color:#fff;font:700 .92rem/1 system-ui,sans-serif;min-height:40px;border-radius:999px}#aviso-nuevo .an-si{padding:0 18px;color:#1a0620;background:linear-gradient(90deg,#ff9a4a,#ff6fae)}#aviso-nuevo .an-no{width:40px;flex:none;background:rgba(255,255,255,.1)}@media(max-width:560px){#aviso-nuevo{width:calc(100vw - 20px);justify-content:space-between;gap:8px;padding-left:14px;font-size:.86rem}#aviso-nuevo .an-si{padding:0 14px}}`;
+  document.head.appendChild(st);
+  const pinta = v => {
+    if (document.getElementById("aviso-nuevo")) return;
+    const x = TX[(document.documentElement.lang || "es").slice(0, 2)] || TX.es, d = document.createElement("div");
+    d.id = "aviso-nuevo"; d.setAttribute("role", "status");
+    d.innerHTML = `<span>${x[0]}</span><button type="button" class="an-si">${x[1]}</button><button type="button" class="an-no" aria-label="${x[2]}">✕</button>`;
+    d.querySelector(".an-no").onclick = () => { pon("ws_no", {v}); d.remove(); };
+    d.querySelector(".an-si").onclick = async () => {
+      pon("ws_act", {v, t: Date.now()});   // si la copia nueva aún se está repartiendo, no se insiste durante 15 minutos
+      try { await fetch(location.pathname, {cache: "reload"}); } catch(e){}
+      location.reload();
+    };
+    document.body.appendChild(d);
+    // siempre debajo del menú, que en el móvil tiene varias filas
+    const menu = document.querySelector("nav"), baja = () => { const m = menu ? menu.getBoundingClientRect() : null; d.style.top = Math.max(10, m && m.top <= 5 && m.height < 260 ? m.bottom + 8 : 10) + "px"; };
+    baja(); addEventListener("resize", baja); addEventListener("scroll", baja, {passive: true});
+  };
+  let ultima = 0;
+  const mira = async () => {
+    if (document.hidden || Date.now() - ultima < 60000) return; ultima = Date.now();
+    try {
+      const r = await fetch("version.json?t=" + Date.now(), {cache: "no-store"}); if (!r.ok) return;
+      const v = (await r.json()).v; if (!/^[0-9a-f]{12}$/.test(v || "") || v === mia || lee("ws_no").v === v) return;
+      const a = lee("ws_act"); if (a.v === v && Date.now() - a.t < 9e5) return;
+      pinta(v);
+    } catch(e){}
+  };
+  setTimeout(mira, 4000); setInterval(mira, 6e5);
+  document.addEventListener("visibilitychange", mira); addEventListener("pageshow", mira);
 })();
 </script>
 </body>
