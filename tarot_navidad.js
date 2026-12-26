@@ -1,12 +1,12 @@
 // Baraja especial de Navidad de Vice City (Sala de la Vidente · Selene, Aurora y Orión, 5-12-2026).
-// Solo se usa del 1 de diciembre al 7 de enero (Reyes incluidos). Claves "0"…"21" = número del arcano en ARCANOS.
+// Solo se usa del 1 de diciembre al 8 de enero, incluido (Wolf, 26-12). Claves "0"…"21" = número del arcano en ARCANOS.
 // La Navidad y la ciudad de neón son la ambientación: el significado de cada carta es el clásico.
 window.TAROT_NAVIDAD = {
-  desde: "12-01", hasta: "01-07",
+  desde: "12-01", hasta: "01-08",
   nombre: {es:"Baraja de Navidad de Vice City", en:"Vice City Christmas Deck"},
   aviso: {
-    es:"Esta baraja solo sale en estas fiestas, del 1 de diciembre al 7 de enero (Reyes incluidos). Después vuelve a dormir hasta la próxima Navidad.",
-    en:"This deck only comes out for the holidays, from December 1st to January 7th. Then it goes back to sleep until next Christmas."
+    es:"Esta baraja solo sale en estas fiestas, del 1 de diciembre al 8 de enero. Después vuelve a dormir hasta la próxima Navidad.",
+    en:"This deck only comes out for the holidays, from December 1st to January 8th. Then it goes back to sleep until next Christmas."
   },
   cartas: {
     "0": {
