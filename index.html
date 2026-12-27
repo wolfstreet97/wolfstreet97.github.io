@@ -5,7 +5,7 @@
 <script>/* (3-12, Ciberseguridad) nadie puede meter esta web dentro de otra página (protección también en la copia de GitHub, que no lee _headers) */ if (window.top !== window.self) { try { window.top.location = window.self.location.href; } catch (e) { document.documentElement.style.display = "none"; } }</script>
 <meta charset="utf-8">
 <meta name="viewport" id="vp" content="width=device-width, initial-scale=1">
-<meta name="ws-version" content="53716c445ec9">
+<meta name="ws-version" content="b2e31e19698f">
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"><!-- (3-12, Ciberseguridad) reglas básicas, también válidas en la copia de GitHub -->
 <script>/* (1-12, Wolf) en el móvil se puede ver la web exactamente como en el ordenador */
 try { if (localStorage.getItem("vista") === "pc") document.getElementById("vp").setAttribute("content", "width=1400"); } catch(e){}</script>
@@ -1693,7 +1693,7 @@ try { if (localStorage.getItem("vista") === "pc") document.getElementById("vp").
 
 <footer>
   <div class="titulo grad" data-i18n="foot_h">Únete a la manada</div>
-  <p><span data-i18n="foot_act">Actualizado el</span> <span id="actualizado">26-12-2026</span> · WolfStreet97 · <span data-i18n="foot_legal">Canal de fans, sin relación oficial con Rockstar Games ni Take-Two. GTA y Grand Theft Auto son marcas de Take-Two Interactive.</span> · <span data-i18n="foot_ia">Algunas imágenes, vídeos y personajes de esta web están creados con inteligencia artificial y son ficticios.</span> · © 2026 WolfStreet97</p>
+  <p><span data-i18n="foot_act">Actualizado el</span> <span id="actualizado">27-12-2026</span> · WolfStreet97 · <span data-i18n="foot_legal">Canal de fans, sin relación oficial con Rockstar Games ni Take-Two. GTA y Grand Theft Auto son marcas de Take-Two Interactive.</span> · <span data-i18n="foot_ia">Algunas imágenes, vídeos y personajes de esta web están creados con inteligencia artificial y son ficticios.</span> · © 2026 WolfStreet97</p>
   <p style="margin-top:10px"><button class="btn sec" id="cambia-vista" type="button" style="padding:8px 14px;font-size:.85rem"></button></p>
   <p style="margin-top:8px;font-size:.85rem">✉️ Contacto y colaboraciones: <a class="email-manada" href="#contacto">el correo de la manada</a> · <a href="legal/aviso-legal.html">Aviso legal</a> · <a href="legal/privacidad.html">Privacidad</a> · <a href="legal/cookies.html">Cookies</a> · <a href="#" onclick="avisoCookies(true);return false">🍪 Cambiar mis cookies</a></p>
 </footer>
@@ -1705,7 +1705,7 @@ try { if (localStorage.getItem("vista") === "pc") document.getElementById("vp").
    - NOTICIAS: solo cosas COMPROBADAS y con fuente. Los rumores, con cat:"rumor".
    - Cada texto lleva "es" y "en". Los demás idiomas usan el inglés si falta su traducción.
    ===================================================================== */
-const ACTUALIZADO = "26-12-2026";
+const ACTUALIZADO = "27-12-2026";
 let ULTIMO_VIDEO = "27TUEEoh1B8"; // código del último vídeo de YouTube (lo que va después de youtu.be/)
 let ULTIMO = {
   es:{t:'Jason y Lucía: <span class="grad">amor en el caos</span>', d:"Un amor nacido en el caos de Vice City. El nuevo vídeo de la manada, recién salido."},
@@ -1715,6 +1715,21 @@ const LANZAMIENTO = new Date(2026, 10, 19, 0, 0, 0);
 const ALFACHEF_CANAL = ""; // enlace del canal de YouTube de Alfa Chef cuando Wolf lo cree
 
 const NOTICIAS = [ // lo más nuevo primero
+  {f:"27-12", cat:"rumor", url:"https://generacionxbox.com/si-tienes-gta-6-marca-el-4-de-enero-de-2027-en-tu-calendario/", fuente:"Generación Xbox",
+   es:{t:"¿Próximo parche de GTA 6 el 4 de enero?", d:"Es una suposición, no un anuncio. Generación Xbox ha mirado el calendario: los tres parches salieron a principios de semana y no hay ninguno desde el 8 de diciembre. El 4 de enero es el primer lunes de 2027 y le parece una buena candidata. Rockstar no ha dado ninguna fecha."},
+   en:{t:"Next GTA 6 patch on January 4?", d:"It is a guess, not an announcement. Generación Xbox looked at the calendar: all three patches landed early in the week and there has been none since December 8. January 4 is the first Monday of 2027, so it looks like a good candidate. Rockstar has given no date."}},
+  {f:"27-12", cat:"tendencia", url:"https://www.hobbyconsolas.com/videojuegos/gta-6-un-test-embarazo-un-youtuber-consigue-jugar-aaa-rockstar-un-predictor-aunque-tiene-truco_7077993_0.html", fuente:"HobbyConsolas · LevelUp",
+   es:{t:"GTA 6… en un test de embarazo (con truco)", d:"El youtuber MORPH ha cambiado la pantallita de un test digital por una a color de 160 x 80 píxeles y se ha puesto a jugar en ella. El truco: el juego corre en su Xbox Series X y el test solo hace de monitor, a unos 12 fps. Llegó a confundir un cubo de basura con un peatón."},
+   en:{t:"GTA 6… on a pregnancy test (with a catch)", d:"YouTuber MORPH swapped the tiny screen of a digital test for a 160 x 80 colour one and played on it. The catch: the game runs on his Xbox Series X and the test is just a monitor, at about 12 fps. He even mistook a trash can for a pedestrian."}},
+  {f:"26-12", cat:"coche", url:"https://www.todocircuito.com/noticias/43873-gta-6-esconde-las-motos-de-marc-marquez-y-jorge-martin-y-una-de-ellas-esta-colgada-de-un-arbol.html", fuente:"TodoCircuito · Crash.net",
+   es:{t:"Las motos de Márquez y Jorge Martín, a tu alcance en GTA 6", d:"La Principe Alvino V1 espera delante de una mansión de Starfish Island: con el diseño «Rippa Racer» queda como la Ducati del 93. La Nagasaki Carbon RS cuelga de un árbol en el condado de Leonard: dispara a las dos cadenas para bajarla. Se preparan en Two Wheel Fury Motorsports, en Southside. Ojo: pon antes el kit de carreras, porque si lo montas después pierdes el diseño."},
+   en:{t:"Márquez's and Jorge Martín's bikes, within reach in GTA 6", d:"The Principe Alvino V1 waits outside a Starfish Island mansion: with the «Rippa Racer» livery it looks like the number 93 Ducati. The Nagasaki Carbon RS hangs from a tree in Leonard County: shoot both chains to drop it. Customise them at Two Wheel Fury Motorsports in Southside. Fit the racing kit first, because adding it later removes the livery."}},
+  {f:"26-12", cat:"tendencia", url:"https://www.hobbyconsolas.com/videojuegos/jacqueline-senora-82-anos-que-disfrutaba-gta-6-una-residencia-le-han-regalado-una-xbox-series-s-para-que-juegue-todo-que-quiera_7077871_0.html", fuente:"HobbyConsolas · GTA BOOM",
+   es:{t:"Jacqueline, de 82 años, ya tiene su propia consola para GTA 6 🎁", d:"La abuela francesa que se hizo viral jugando en su residencia pidió una consola por la radio, y ha llegado por Navidad: Microsoft le ha regalado una Xbox con GTA 6 instalado, tres mandos extra y unos auriculares. «A mi edad, Papá Noel todavía existe», dijo."},
+   en:{t:"Jacqueline, 82, now has her own console for GTA 6 🎁", d:"The French grandmother who went viral playing at her retirement home asked for a console on the radio, and it arrived for Christmas: Microsoft gave her an Xbox with GTA 6 installed, three extra controllers and a headset. «At my age, Santa Claus still exists», she said."}},
+  {f:"22-12", cat:"noticia", url:"https://www.ondavasca.com/oniricottt-el-tatuador-vasco-que-ha-creado-130-disenos-para-gta-vi-y-tiene-su-propio-estudio-en-el-videojuego/", fuente:"Onda Vasca · El HuffPost",
+   es:{t:"Un tatuador de Bilbao firma unos 130 tatuajes de GTA 6", d:"Adrián, conocido como Oniricottt, pasó de cargar muebles en IKEA a trabajar para Rockstar. Todo empezó con un mensaje de Instagram: primero diseñó tatuajes para una banda y después para los protagonistas. Hasta tiene su propio estudio dentro del juego. ¡Orgullo de aquí!"},
+   en:{t:"A tattoo artist from Bilbao is behind some 130 GTA 6 tattoos", d:"Adrián, known as Oniricottt, went from hauling furniture at IKEA to working for Rockstar. It all began with an Instagram message: first he designed tattoos for a gang, then for the main characters. He even has his own studio inside the game."}},
   {f:"26-12", cat:"rumor", url:"https://rockstarintel.com/hidden-gta-vi-setting-revealed-rockstar-to-fix-a-major-complaint", fuente:"RockstarINTEL · Game Rant",
    es:{t:"GTA 6 esconde una opción para aclarar los bordes de la pantalla", d:"El minero de datos Tex2 ha encontrado en los archivos del juego un ajuste llamado «Reduce Vignetting», que suaviza el oscurecimiento de las esquinas. Llegó con uno de los parches, pero no se ve en el menú. Rockstar podría activarlo sin otra descarga, aunque no lo ha anunciado."},
    en:{t:"GTA 6 hides a setting to brighten the screen edges", d:"Dataminer Tex2 found a «Reduce Vignetting» option in the game files that softens the darkened corners. It arrived with one of the patches, but it isn't visible in the menu. Rockstar could switch it on without another download, though it hasn't announced it."}},
@@ -2086,6 +2101,7 @@ const VIDEOS_GTA = [
 ];
 // VERIFICADOR: e = falso | verdad | sinconf | enganoso. f = fecha de la última comprobación. Lo más nuevo primero.
 const VERIFICADOR = [
+  {e:"sinconf", f:"27-12-2026", es:{b:"«En enero de 2027 llegan cinco capítulos nuevos a la historia de GTA 6»", r:"Sin confirmar. El rumor salió de publicaciones de fans en redes y no tiene ninguna fuente identificada. Rockstar ha dejado la puerta abierta a seguir ampliando el juego, pero no ha anunciado ningún DLC de historia ni fecha alguna."}, en:{b:"“Five new GTA 6 story chapters are coming in January 2027”", r:"Unconfirmed. The rumour comes from fan posts on social media, with no identified source. Rockstar has left the door open to growing the game, but it has not announced any story DLC or date."}, src:[["The Tab","https://thetab.com/2026/12/16/is-gta-6-really-getting-more-chapters-everything-rockstar-has-confirmed"],["DLCompare","https://www.dlcompare.com/gaming-news/gta-6-rumors-claim-five-new-chapters-rockstar-hasn-t-confirmed"]]},
   {e:"enganoso", f:"26-12-2026", es:{b:"«Los archivos de GTA 6 confirman el Online con juego cruzado, Shark Cards y lingotes de oro»", r:"Engañoso. Tex2, conocido minero de datos de Rockstar, asegura que en los archivos no hay ni Shark Cards ni lingotes, y que los textos sobre juego cruzado son del kit de desarrollo de Xbox, no de GTA 6 Online. Eso tampoco descarta que lo haya algún día: Rockstar todavía no ha presentado el Online."},
    en:{b:"“GTA 6 files confirm Online with crossplay, Shark Cards and gold bars”", r:"Misleading. Tex2, a well-known Rockstar dataminer, says the files contain no Shark Cards or gold bars, and that the crossplay strings belong to Xbox's development kit, not to GTA 6 Online. That doesn't rule it out for the future: Rockstar hasn't unveiled the online mode yet."},
    src:[["VICE","https://www.vice.com/en/article/gta-6-online-leaks-debunked-rockstar-insider/"],["Shattered","https://shattered.io/gta-6-online-crossplay-leak-12-co-op-configurations-tex2-denial-dec-23/"]]},
@@ -2234,6 +2250,7 @@ const FOTOS_18 = [9];  // (27-11, Wolf) fotos sensuales del club: desenfocadas h
 
 // PRODUCTOS REALES OFICIALES DE GTA 6 (25-11): solo confirmados con fuente; enlace de compra solo si es la tienda oficial
 const PRODUCTOS_GTA = [
+  {ico:"🗿", t:"Figuras oficiales de Sideshow · escala 1/6", d:"Rockstar y Sideshow preparan figuras de colección de GTA VI a escala 1/6. Anunciadas el 17-12; aún sin personajes, precio ni fecha.", compra:"", fuente:"https://rockstarintel.com/official-gta-vi-collectible-figures-are-coming-from-sideshow-and-rockstar/"},
   {ico:"👕", t:"Colección de ropa oficial de GTA VI", d:"Camisetas (29,99 $), gorras, bolsas y el mechero Zippo de Vice City, en la tienda oficial de Rockstar.", compra:"https://store.rockstargames.com/", fuente:"https://gta6-life.com/en/news/gta-6-collection-rockstar-store/"},
   {ico:"📦", t:"The Goodtime State – Vice City Collection", d:"La caja de coleccionista oficial: 11 objetos por 399,99 $. No incluye el juego. Solo en la tienda de Rockstar y con existencias limitadas.", compra:"https://store.rockstargames.com/", fuente:"https://timesaver.gg/blog/gta-6-collectors-edition-vice-city-collection"},
   {ico:"🃏", t:"Cromos oficiales Panini · GTAVI Sports Trading Cards", d:"Los cromos deportivos del juego, en papel y oficiales. Anunciados el 24-11; salen en diciembre de 2026, con precio y tiendas aún sin anunciar.", compra:"", fuente:"https://www.dexerto.com/gta/rockstar-is-turning-gta-6s-in-game-trading-cards-into-real-collectibles-3431102/"},
@@ -2315,18 +2332,18 @@ const SHORT_LARGO = {
 // Los nombres son los del juego (sin marcas reales ni de películas, por la norma legal del 26-11).
 const COCHES = [
   {yt:"KYrfW1dzBAM", v:"141", es:{t:"Pegassi Vitello · Coche secreto #1", d:"El primero de la serie: edición especial de piloto, de día y de noche."}, en:{t:"Pegassi Vitello · Secret car #1", d:"The first of the series: special racer edition, by day and by night."}},
-  {vid:"7711089366298578179", v:"27,3 mil", es:{t:"Benefactor Schutzen", d:"Coche exclusivo y único: la ruta en el mapa y el coche de cerca."}, en:{t:"Benefactor Schutzen", d:"Exclusive one-of-a-kind car: the route on the map and the car up close."}},
-  {vid:"7711921426101521686", v:"5.032", es:{t:"Príncipe Albino Pulida", d:"La moto más exclusiva de GTA 6. ¡No la dejes pasar!"}, en:{t:"Príncipe Albino Pulida", d:"The most exclusive bike in GTA 6. Don't miss it!"}},
+  {vid:"7711089366298578179", v:"27,4 mil", es:{t:"Benefactor Schutzen", d:"Coche exclusivo y único: la ruta en el mapa y el coche de cerca."}, en:{t:"Benefactor Schutzen", d:"Exclusive one-of-a-kind car: the route on the map and the car up close."}},
+  {vid:"7711921426101521686", v:"5.048", es:{t:"Príncipe Albino Pulida", d:"La moto más exclusiva de GTA 6. ¡No la dejes pasar!"}, en:{t:"Príncipe Albino Pulida", d:"The most exclusive bike in GTA 6. Don't miss it!"}},
   {vid:"7711154482301783318", v:"1.051", es:{t:"Pfister Growler rosa", d:"Gratis en GTA 6: dónde está y cómo llevártelo."}, en:{t:"Pink Pfister Growler", d:"Free in GTA 6: where it is and how to take it."}},
-  {vid:"7712145788708637974", v:"1.510", es:{t:"Vapid Marshall «Monstruo de la Cerveza»", d:"El monster truck más loco de Leonida."}, en:{t:"Vapid Marshall «Beer Monster»", d:"The craziest monster truck in Leonida."}},
-  {vid:"7712557007949040919", v:"2.120", es:{t:"Dubsta de oro", d:"Todo de oro y con matrícula especial. Se puede llevar."}, en:{t:"Golden Dubsta", d:"All gold with a special plate. You can keep it."}},
+  {vid:"7712145788708637974", v:"1.515", es:{t:"Vapid Marshall «Monstruo de la Cerveza»", d:"El monster truck más loco de Leonida."}, en:{t:"Vapid Marshall «Beer Monster»", d:"The craziest monster truck in Leonida."}},
+  {vid:"7712557007949040919", v:"2.133", es:{t:"Dubsta de oro", d:"Todo de oro y con matrícula especial. Se puede llevar."}, en:{t:"Golden Dubsta", d:"All gold with a special plate. You can keep it."}},
   {vid:"7712571541149486358", v:"705", es:{t:"El coche fantasma", d:"La ranchera de los cazadores de fantasmas, escondida en un barrio de Halloween."}, en:{t:"The ghost car", d:"The ghost hunters' wagon, hidden in a Halloween street."}},
   // (Wolf, 8-12) los últimos shorts de coches de sus redes
-  {vid:"7713736382514040086", v:"1.213", es:{t:"Cheetah Classic", d:"El Cheetah Classic más exclusivo de GTA 6."}, en:{t:"Cheetah Classic", d:"The most exclusive Cheetah Classic in GTA 6."}},
-  {vid:"7715181762137050390", v:"6.589", es:{t:"Maibatsu Sánchez Realeza", d:"¡Exclusiva! Una moto de realeza en Leonida."}, en:{t:"Maibatsu Sanchez Royalty", d:"Exclusive! A royal bike in Leonida."}},
-  {vid:"7715352247147810070", v:"1.306", es:{t:"Ocelot Jugular Exangüe", d:"¡Único! Uno de los coches más especiales de GTA 6."}, en:{t:"Ocelot Jugular Exangüe", d:"One of a kind! One of the most special cars in GTA 6."}},
+  {vid:"7713736382514040086", v:"1.222", es:{t:"Cheetah Classic", d:"El Cheetah Classic más exclusivo de GTA 6."}, en:{t:"Cheetah Classic", d:"The most exclusive Cheetah Classic in GTA 6."}},
+  {vid:"7715181762137050390", v:"6.626", es:{t:"Maibatsu Sánchez Realeza", d:"¡Exclusiva! Una moto de realeza en Leonida."}, en:{t:"Maibatsu Sanchez Royalty", d:"Exclusive! A royal bike in Leonida."}},
+  {vid:"7715352247147810070", v:"1.311", es:{t:"Ocelot Jugular Exangüe", d:"¡Único! Uno de los coches más especiales de GTA 6."}, en:{t:"Ocelot Jugular Exangüe", d:"One of a kind! One of the most special cars in GTA 6."}},
   // Ubicación dicha por Wolf (8-12): Crosstown, al lado de la comisaría (antes estaba en «Próximos en mi ruta»)
-  {vid:"7717058808798874902", v:"470", z:"vicecity", xy:[338,330], es:{t:"Pegassi Vitello «Lip Gloss» 💄💋", d:"En Crosstown, al lado de la comisaría."}, en:{t:"Pegassi Vitello «Lip Gloss» 💄💋", d:"In Crosstown, right next to the police station."}},
+  {vid:"7717058808798874902", v:"474", z:"vicecity", xy:[338,330], es:{t:"Pegassi Vitello «Lip Gloss» 💄💋", d:"En Crosstown, al lado de la comisaría."}, en:{t:"Pegassi Vitello «Lip Gloss» 💄💋", d:"In Crosstown, right next to the police station."}},
   // (26-12) publicados por Wolf en YouTube el 16-12; sin ubicación hasta que él la diga
   {yt:"wgwRP2Q2iRU", v:"1.284", es:{t:"Progen Emerus «Colmena» 🐝", d:"El superdeportivo con piel de panal."}, en:{t:"Progen Emerus «Beehive» 🐝", d:"The supercar dressed as a honeycomb."}},
   {yt:"XWFMTgZIKqo", v:"1.126", es:{t:"Invetero Coquette «Telaraña» 🕸️", d:"Un clásico con mucha tela… de araña."}, en:{t:"Invetero Coquette «Spiderweb» 🕸️", d:"A classic with quite a web."}},
